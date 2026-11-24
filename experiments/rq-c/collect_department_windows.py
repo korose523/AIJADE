@@ -17,7 +17,8 @@ from collect_department_journal import CAPTURE, EPOCH, config_bytes, decode, iso
 
 CONFIG = "aijade.p2-r.windows-event-collector.v1"
 NATIVE = "aijade.p2-r.windows-event-native-export.v1"
-HELPER = Path(__file__).with_suffix(".ps1").resolve()
+LOCAL_HELPER = Path("/mnt/c/aijade-p2r/collector/collect_department_windows.ps1")
+HELPER = LOCAL_HELPER if LOCAL_HELPER.is_file() else Path(__file__).with_suffix(".ps1").resolve()
 SHA256 = re.compile(r"[0-9a-f]{64}")
 UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 CHANNELS = ("System", "Application")
