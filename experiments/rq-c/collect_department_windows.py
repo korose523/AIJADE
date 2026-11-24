@@ -35,8 +35,15 @@ def fields(value, names, label):
 
 
 def config_from(raw):
-    cfg = fields(decode(raw), "schema allocation powerShell powerShellSha256 nativeHelperSha256 nvidiaSmi "
-                            "nvidiaSmiSha256 gpuUuid serviceNames applicationExecutables applicationProviders",
+    value = decode(raw)
+    need(type(value) is dict, "invalid Windows collector configuration")
+    pins = value.get("historicalAnchorSha256", {})
+    need(type(pins) is dict and set(pins) <= set(CHANNELS) and all(
+        type(item) is str and SHA256.fullmatch(item) for item in pins.values()),
+        "invalid historical retention-anchor pins")
+    cfg = fields(value, "schema allocation powerShell powerShellSha256 nativeHelperSha256 nvidiaSmi "
+                            "nvidiaSmiSha256 gpuUuid serviceNames applicationExecutables applicationProviders"
+                            + (" historicalAnchorSha256" if "historicalAnchorSha256" in value else ""),
                  "Windows collector configuration")
     need(cfg["schema"] == CONFIG, "unknown Windows collector configuration schema")
     allocation = cfg["allocation"]
@@ -154,12 +161,24 @@ def xpath_for(since, until):
     return f"*[System[TimeCreated[@SystemTime >= '{fixed_time(since)}' and @SystemTime < '{fixed_time(until)}']]]"
 
 
-def anchor(value, channel, computer, since):
+def anchor(value, channel, computer, since, boot=None, historical_sha=None):
     fields(value, "oldestRecordId recordCount logFilePath logMode xml", "Windows retention anchor")
     need(type(value["oldestRecordId"]) is int and type(value["recordCount"]) is int and value["recordCount"] > 0
          and type(value["logFilePath"]) is str and value["logFilePath"].strip()
          and value["logMode"] in ("Circular", "AutoBackup", "Retain"), "invalid Windows log retention metadata")
-    _, _, record_id, _, when, _ = event_from(value["xml"], channel, computer)
+    # Only an independently pinned retention witness may predate a host rename.
+    # Window events always retain the strict current-host check below.
+    anchor_computer = computer
+    if historical_sha is not None:
+        need(sha(value["xml"].encode()) == historical_sha, "historical retention anchor differs from its pin")
+        need(type(value["xml"]) is str and "<!" not in value["xml"], "invalid Windows event XML")
+        parsed = ElementTree.fromstring(value["xml"])
+        anchor_computer = parsed.findtext("e:System/e:Computer", namespaces=NAMESPACE) or ""
+        need(bool(re.fullmatch(r"[a-zA-Z0-9._-]{1,253}", anchor_computer)), "invalid historical anchor computer")
+    _, _, record_id, _, when, _ = event_from(value["xml"], channel, anchor_computer)
+    if historical_sha is not None:
+        need(boot is not None and when < boot and when < since,
+             "historical retention anchor must precede the current boot and query")
     need(record_id == value["oldestRecordId"] and when <= since, "Windows log has no readable start boundary")
     return when
 
@@ -183,8 +202,9 @@ def capture(native, cfg, since, until, config_sha, collector_sha, argv):
         data = fields(channel_rows[channel], "xpath before events after", "Windows event channel export")
         need(data["xpath"] == xpath_for(since, until), "native Windows XPath differs from the reviewed interval query")
         before, after, records = data["before"], data["after"], data["events"]
-        before_at = anchor(before, channel, computer, since)
-        after_at = anchor(after, channel, computer, since)
+        historical_sha = cfg.get("historicalAnchorSha256", {}).get(channel)
+        before_at = anchor(before, channel, computer, since, boot, historical_sha)
+        after_at = anchor(after, channel, computer, since, boot, historical_sha)
         start = max(start, before_at, after_at)
         stable = ("oldestRecordId", "logFilePath", "logMode", "xml")
         need(all(before[name] == after[name] for name in stable) and after["recordCount"] >= before["recordCount"],
@@ -213,6 +233,8 @@ def capture(native, cfg, since, until, config_sha, collector_sha, argv):
               "interval": "half-open UTC TimeCreated", "serviceNames": sorted(map(str.casefold, cfg["serviceNames"])),
               "applicationExecutables": sorted(map(str.casefold, cfg["applicationExecutables"])),
               "applicationProviders": sorted(map(str.casefold, cfg["applicationProviders"]))}
+    if "historicalAnchorSha256" in cfg:
+        common["historicalAnchorSha256"] = cfg["historicalAnchorSha256"]
     sources = {}
     for label in events:
         scope = {**common, "source": label}
