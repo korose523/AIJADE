@@ -5,7 +5,7 @@ using Aijade.Providers.Substrate;
 
 // L0 substrate determinism verification:
 //   dotnet run --project tools/Aijade.Substrate -- verify --model <tag> [--runs N] [--seed-strategy fixed|varied] [--control] [--base-url URL] [--out audit.json]
-const string Usage = "Usage: verify --model <tag> [--runs N] [--seed-strategy fixed|varied] [--control] [--base-url URL] [--out audit.json]";
+const string Usage = "Usage: verify --model <tag> [--runs N] [--seed-strategy fixed|varied] [--control] [--base-url URL] [--out audit.json] [--no-warmup]";
 const string Probe = "In about 120 words, explain the water cycle to a student. Write connected prose; do not use bullet points or lists.";
 const string Rule = "──────────────────────────────────────────────";
 
@@ -38,6 +38,12 @@ var strategy = opts.GetValueOrDefault("seed-strategy") == "varied" ? SeedStrateg
 var baseUrl = opts.GetValueOrDefault("base-url", "http://127.0.0.1:11434");
 var withControl = opts.GetValueOrDefault("control") is "true" or "1";
 
+// The first request after a model load is not steady state: it can differ from every later one while
+// the later ones agree with each other (Aijade.Research.RqC.Backends.WarmUpAsync records the same
+// effect for the RQ-C runner). Measuring run 0 cold therefore reports non-determinism that belongs to
+// the load, not to the substrate. A discarded request first makes every measured run a warm one.
+var warmUp = !(opts.GetValueOrDefault("no-warmup") is "true" or "1");
+
 try
 {
     using var http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
@@ -58,8 +64,11 @@ try
     Console.WriteLine($" fingerprint  {fp.Fingerprint}");
     Console.WriteLine($" runs         {runs} (seed strategy: {WireName.Of(strategy)})");
     Console.WriteLine($" control      {(withControl ? "ENABLED (positive control + audit verdict)" : "off (passing here does NOT prove greedy decoding)")}");
+    Console.WriteLine($" warm-up      {(warmUp ? "one discarded request before measurement" : "SKIPPED (--no-warmup: run 0 is measured cold)")}");
     Console.WriteLine(Rule);
     ChatMessage[] messages = [new(ChatRole.User, Probe)];
+    if (warmUp)
+        await substrate.GenerateAsync(new GenerateOptions(messages, fp.Sampling), CancellationToken.None);   // output discarded
     if (!withControl)
     {
         var report = await Determinism.MeasureAsync(substrate, messages, runs, strategy);
@@ -101,6 +110,7 @@ try
             ["experiment"] = "determinism pre-check with a positive control (sampling deliberately opened)",
             ["model"] = identity.Tag, ["digest"] = identity.Digest, ["serverVersion"] = fp.ServerVersion, ["fingerprint"] = fp.Fingerprint,
             ["verdict"] = Determinism.Kebab(audit.Verdict), ["discriminative"] = audit.Discriminative, ["falsePositiveRisk"] = audit.FalsePositiveRisk,
+            ["warmUp"] = warmUp,
             ["reason"] = audit.Reason,
             ["check"] = new System.Text.Json.Nodes.JsonObject
             {
