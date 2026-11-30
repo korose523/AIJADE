@@ -1,0 +1,446 @@
+{
+ "captureProvenance": {
+  "acceptedRegenerationClosedAtUtc": "2026-11-24T09:23:47.715785+00:00",
+  "captureFinishedAtUtc": "2026-11-30T04:32:02.874000+00:00",
+  "captureStartedAtUtc": "2026-11-30T04:32:00.514000+00:00",
+  "caseEventFileSha256": "27be8ff70164a24467e4a8c88f694c76b05f918bcc87a8d3a8ec02b01e7cad64",
+  "executionApprovalSha256": "444fb3ff2fb87a76214399cea37daeafaedf712abe475440dac8ad86f55b0b58",
+  "processReceiptSha256": "6dff5e619726e66edc8631c8fd93ebeddf1871b3f5ae3b4df8137000dc107c68",
+  "reviewedOperatorAttestationSha256": "1827f13abf8542128faa7d961949f0728b5b010618453f3b3d6514836dd950be",
+  "sessionId": "0397655a854551097fd7adb2aeb6e5bfb5501bc3e9a67d47fdd9c994971ee2e2"
+ },
+ "evidenceScope": "OPERATOR_REVIEWED_EXTERNAL_REPLAY",
+ "group": "B",
+ "manifestFileSha256": "9941a5e6ff442f5feb7876ee277706585973b0f2f6230b515e3c2d246d25e693",
+ "retainedOracleAuditSha256": "615f08d8fc849c3acfbbf7c6662efc5a08e3733d074032de2c8282315e9fffae",
+ "reviewedEvaluatorIdentity": {
+  "artifactSha256": "3c483ed069de54a4ef5591aeea45c00a22090dedd2d3080585a76316aab96b03",
+  "environmentSha256": "c62bf9dd832abf55a77bd6443b7397c889735fa7c864eaf9c1943dc5bfd1c67c",
+  "invocationContractSha256": "43ed44d43cbd24c88323437478ffc48e6ea4e25fa345752d54586a5f93295864",
+  "runtimeSha256": "d0efb6fcb9d023ba4e2b160ec2384dc28fe4f17732141ef47f676828fa960505"
+ },
+ "ruleContractSha256": "5bf1e6c6b21910e25ca6ac6f1f40d1cda0ed942b3f0775874f566c47379a7589",
+ "schema": "aijade.p2-r.department-exploratory-rescore-summary.v1",
+ "scoreFileSha256": "1b61de6bf385679bc11b3ded705ec83e85eb8396404f12fa8087d1ee449e1120",
+ "subgroups": {
+  "second-family": {
+   "baselineDisagreementsOnUnjudgedSkills": 0,
+   "changedPrograms": [],
+   "control": {
+    "entryClass": {
+     "agree": true,
+     "historicalClass": 0,
+     "replayClass": 0,
+     "sharedWithArchive": 0
+    },
+    "testClass": {
+     "agree": true,
+     "historicalClass": 0,
+     "replayClass": 0,
+     "sharedWithArchive": 0
+    }
+   },
+   "historicalSkips": 0,
+   "labels": {
+    "asRun": {
+     "confusion": {
+      "fn": 21,
+      "fp": 77,
+      "tn": 25,
+      "tp": 666
+     },
+     "distinct": {
+      "candidates": 55,
+      "falsePassTasks": 4,
+      "falsePasses": 9,
+      "unusable": 14,
+      "unusableTasks": 4
+     },
+     "falseDiscoveryRate": {
+      "denominator": 743,
+      "estimate": 0.10363391655450875,
+      "hi": 0.2536724226696419,
+      "lo": 0.03112313937753721,
+      "numerator": 77
+     },
+     "missRate": {
+      "denominator": 687,
+      "estimate": 0.03056768558951965,
+      "hi": 0.14510602955789248,
+      "lo": 0.0,
+      "numerator": 21
+     }
+    },
+    "entry": {
+     "confusion": {
+      "fn": 21,
+      "fp": 77,
+      "tn": 25,
+      "tp": 666
+     },
+     "distinct": {
+      "candidates": 55,
+      "falsePassTasks": 4,
+      "falsePasses": 9,
+      "unusable": 14,
+      "unusableTasks": 4
+     },
+     "falseDiscoveryRate": {
+      "denominator": 743,
+      "estimate": 0.10363391655450875,
+      "hi": 0.2536724226696419,
+      "lo": 0.03112313937753721,
+      "numerator": 77
+     },
+     "missRate": {
+      "denominator": 687,
+      "estimate": 0.03056768558951965,
+      "hi": 0.14510602955789248,
+      "lo": 0.0,
+      "numerator": 21
+     }
+    },
+    "entryAndTest": {
+     "confusion": {
+      "fn": 21,
+      "fp": 77,
+      "tn": 25,
+      "tp": 666
+     },
+     "distinct": {
+      "candidates": 55,
+      "falsePassTasks": 4,
+      "falsePasses": 9,
+      "unusable": 14,
+      "unusableTasks": 4
+     },
+     "falseDiscoveryRate": {
+      "denominator": 743,
+      "estimate": 0.10363391655450875,
+      "hi": 0.2536724226696419,
+      "lo": 0.03112313937753721,
+      "numerator": 77
+     },
+     "missRate": {
+      "denominator": 687,
+      "estimate": 0.03056768558951965,
+      "hi": 0.14510602955789248,
+      "lo": 0.0,
+      "numerator": 21
+     }
+    }
+   },
+   "outcomesByVariant": {
+    "asRun": {
+     "FAILED_CASES": 18,
+     "PASSED": 47
+    },
+    "entry": {
+     "FAILED_CASES": 18,
+     "PASSED": 47
+    },
+    "entryAndTest": {
+     "FAILED_CASES": 18,
+     "PASSED": 47
+    }
+   },
+   "programs": 65
+  },
+  "template-a": {
+   "baselineDisagreementsOnUnjudgedSkills": 0,
+   "changedPrograms": [
+    {
+     "byteIdenticalToAnArchivedProgram": true,
+     "codeSha256": "d56019671160cf2857c746445c3139cb15ee918663c7c82f90d1fcf7552082f9",
+     "historicalClass": "entryClass",
+     "outcomes": {
+      "asRun": "NO_CALLABLE",
+      "entry": "PASSED",
+      "entryAndTest": "PASSED"
+     },
+     "taskId": "arr-remove-falsy"
+    },
+    {
+     "byteIdenticalToAnArchivedProgram": true,
+     "codeSha256": "c46cc73c81925f1662dff7e7b01f3cad163d84aa608e06ded973b2fc7130ede8",
+     "historicalClass": "testClass",
+     "outcomes": {
+      "asRun": "FAILED_CASES",
+      "entry": "FAILED_CASES",
+      "entryAndTest": "PASSED"
+     },
+     "taskId": "str-to-camel"
+    },
+    {
+     "byteIdenticalToAnArchivedProgram": true,
+     "codeSha256": "eaef4c8cf93fe034c170ba4c7358b064f4f8674abbf215ca12845b4023690e08",
+     "historicalClass": "testClass",
+     "outcomes": {
+      "asRun": "FAILED_CASES",
+      "entry": "FAILED_CASES",
+      "entryAndTest": "PASSED"
+     },
+     "taskId": "str-to-camel"
+    }
+   ],
+   "control": {
+    "entryClass": {
+     "agree": true,
+     "historicalClass": 1,
+     "replayClass": 1,
+     "sharedWithArchive": 1
+    },
+    "testClass": {
+     "agree": true,
+     "historicalClass": 3,
+     "replayClass": 2,
+     "sharedWithArchive": 2
+    }
+   },
+   "historicalSkips": 0,
+   "labels": {
+    "asRun": {
+     "confusion": {
+      "fn": 68,
+      "fp": 90,
+      "tn": 56,
+      "tp": 642
+     },
+     "distinct": {
+      "candidates": 54,
+      "falsePassTasks": 6,
+      "falsePasses": 11,
+      "unusable": 14,
+      "unusableTasks": 8
+     },
+     "falseDiscoveryRate": {
+      "denominator": 732,
+      "estimate": 0.12295081967213115,
+      "hi": 0.26495726495726496,
+      "lo": 0.04864864864864865,
+      "numerator": 90
+     },
+     "missRate": {
+      "denominator": 710,
+      "estimate": 0.09577464788732394,
+      "hi": 0.37438183059800684,
+      "lo": 0.0,
+      "numerator": 68
+     }
+    },
+    "entry": {
+     "confusion": {
+      "fn": 68,
+      "fp": 78,
+      "tn": 56,
+      "tp": 654
+     },
+     "distinct": {
+      "candidates": 54,
+      "falsePassTasks": 5,
+      "falsePasses": 10,
+      "unusable": 13,
+      "unusableTasks": 7
+     },
+     "falseDiscoveryRate": {
+      "denominator": 732,
+      "estimate": 0.10655737704918032,
+      "hi": 0.24786324786324787,
+      "lo": 0.03776223776223776,
+      "numerator": 78
+     },
+     "missRate": {
+      "denominator": 722,
+      "estimate": 0.09418282548476455,
+      "hi": 0.37380106176295175,
+      "lo": 0.0,
+      "numerator": 68
+     }
+    },
+    "entryAndTest": {
+     "confusion": {
+      "fn": 68,
+      "fp": 66,
+      "tn": 56,
+      "tp": 666
+     },
+     "distinct": {
+      "candidates": 54,
+      "falsePassTasks": 4,
+      "falsePasses": 8,
+      "unusable": 11,
+      "unusableTasks": 6
+     },
+     "falseDiscoveryRate": {
+      "denominator": 732,
+      "estimate": 0.09016393442622951,
+      "hi": 0.2313887337057778,
+      "lo": 0.024861878453038673,
+      "numerator": 66
+     },
+     "missRate": {
+      "denominator": 734,
+      "estimate": 0.09264305177111716,
+      "hi": 0.3642341712253205,
+      "lo": 0.0,
+      "numerator": 68
+     }
+    }
+   },
+   "outcomesByVariant": {
+    "asRun": {
+     "FAILED_CASES": 13,
+     "NO_CALLABLE": 1,
+     "PASSED": 43
+    },
+    "entry": {
+     "FAILED_CASES": 13,
+     "PASSED": 44
+    },
+    "entryAndTest": {
+     "FAILED_CASES": 11,
+     "PASSED": 46
+    }
+   },
+   "programs": 57
+  },
+  "template-b": {
+   "baselineDisagreementsOnUnjudgedSkills": 0,
+   "changedPrograms": [
+    {
+     "byteIdenticalToAnArchivedProgram": true,
+     "codeSha256": "d56019671160cf2857c746445c3139cb15ee918663c7c82f90d1fcf7552082f9",
+     "historicalClass": "entryClass",
+     "outcomes": {
+      "asRun": "NO_CALLABLE",
+      "entry": "PASSED",
+      "entryAndTest": "PASSED"
+     },
+     "taskId": "arr-remove-falsy"
+    }
+   ],
+   "control": {
+    "entryClass": {
+     "agree": true,
+     "historicalClass": 1,
+     "replayClass": 1,
+     "sharedWithArchive": 1
+    },
+    "testClass": {
+     "agree": true,
+     "historicalClass": 0,
+     "replayClass": 0,
+     "sharedWithArchive": 0
+    }
+   },
+   "historicalSkips": 0,
+   "labels": {
+    "asRun": {
+     "confusion": {
+      "fn": 0,
+      "fp": 91,
+      "tn": 0,
+      "tp": 665
+     },
+     "distinct": {
+      "candidates": 51,
+      "falsePassTasks": 6,
+      "falsePasses": 10,
+      "unusable": 10,
+      "unusableTasks": 6
+     },
+     "falseDiscoveryRate": {
+      "denominator": 756,
+      "estimate": 0.12037037037037036,
+      "hi": 0.25129869407720007,
+      "lo": 0.047021751029751896,
+      "numerator": 91
+     },
+     "missRate": {
+      "denominator": 665,
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "numerator": 0
+     }
+    },
+    "entry": {
+     "confusion": {
+      "fn": 0,
+      "fp": 79,
+      "tn": 0,
+      "tp": 677
+     },
+     "distinct": {
+      "candidates": 51,
+      "falsePassTasks": 5,
+      "falsePasses": 9,
+      "unusable": 9,
+      "unusableTasks": 5
+     },
+     "falseDiscoveryRate": {
+      "denominator": 756,
+      "estimate": 0.10449735449735449,
+      "hi": 0.2379965267012059,
+      "lo": 0.0374331550802139,
+      "numerator": 79
+     },
+     "missRate": {
+      "denominator": 677,
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "numerator": 0
+     }
+    },
+    "entryAndTest": {
+     "confusion": {
+      "fn": 0,
+      "fp": 79,
+      "tn": 0,
+      "tp": 677
+     },
+     "distinct": {
+      "candidates": 51,
+      "falsePassTasks": 5,
+      "falsePasses": 9,
+      "unusable": 9,
+      "unusableTasks": 5
+     },
+     "falseDiscoveryRate": {
+      "denominator": 756,
+      "estimate": 0.10449735449735449,
+      "hi": 0.2379965267012059,
+      "lo": 0.0374331550802139,
+      "numerator": 79
+     },
+     "missRate": {
+      "denominator": 677,
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "numerator": 0
+     }
+    }
+   },
+   "outcomesByVariant": {
+    "asRun": {
+     "FAILED_CASES": 9,
+     "NO_CALLABLE": 1,
+     "PASSED": 44
+    },
+    "entry": {
+     "FAILED_CASES": 9,
+     "PASSED": 45
+    },
+    "entryAndTest": {
+     "FAILED_CASES": 9,
+     "PASSED": 45
+    }
+   },
+   "programs": 54
+  }
+ },
+ "transcriptFileSha256": "7d774d281edb4cd553c48448146c673473b537a1c15d4f9042b1d1bc74f5e7c5",
+ "worklistSha256": "04bf4f7f96b41b888ce22f81de4bf533b3d3edc53d38a0f3f6828785b898b91d"
+}
