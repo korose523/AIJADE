@@ -377,6 +377,18 @@ static JsonObject P2Models(string root, IReadOnlyList<(string Name, string Dir)>
         models["slotLevel"] = RqcModels.AnalyzeSlots(skills);
         models["clusteredMcNemar"] = RqcModels.ClusteredMcNemar(skills);
         models["diagnostics"] = RqcModels.Diagnostics(skills);
+        // The plan's precision target is one cell's false-pass rate, so the same estimator is applied to each cell's skills.
+        // Only for a run passed with --run: the papers' artefact keeps exactly the fields it had.
+        if (extra is not null && extra.Any(e => e.Dir == dir))
+        {
+            var byCell = new JsonObject();
+            foreach (var (sv, ef) in RqcAnalysis.Conditions)
+            {
+                var cellSkills = skills.Where(s => s.SelfVerificationCondition == sv && s.EnvFeedback == ef).ToList();
+                byCell[RqcAnalysis.ConditionId(sv, ef)] = RqcModels.Diagnostics(cellSkills);
+            }
+            models["diagnosticsByCell"] = byCell;
+        }
         models["harnessInteraction"] = new JsonObject
         {
             ["what"] = "log(S00·S11 / (S01·S10)) over each cell's count of successful executions",
