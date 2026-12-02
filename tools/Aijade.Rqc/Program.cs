@@ -19,6 +19,15 @@ try
         Console.Out.WriteLine($"receipt: {dir}/receipt.json");
         return pass ? 0 : 1;
     }
+    if (args.Length > 0 && args[0] == "select")
+    {
+        var selection = SelectionOptions.Parse(args[1..]);
+        var (dir, report) = Selection.Run(selection, Console.Out);
+        var design = report["design"]!;
+        Console.Out.WriteLine($"N={design["N"]} T={design["T"]} q={design["q"]} p={design["p"]} expectedHalfWidth={design["expectedHalfWidth"]} meetsTarget={design["meetsTarget"]}");
+        Console.Out.WriteLine($"artifacts: {dir}/{{selection.json,selected-tasks.txt}}");
+        return 0;
+    }
     if (args.Length > 0 && args[0] == "pilot")
     {
         var pilot = PilotOptions.Parse(args[1..]);

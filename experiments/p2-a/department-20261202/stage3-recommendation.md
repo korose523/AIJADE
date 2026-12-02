@@ -33,33 +33,44 @@ was not selected for difficulty. After stage 4 the selected set is selected for 
 pilot: of the 89 mixed tasks, 35 have an unusable candidate at temperature 0, the temperature the main run decodes at.
 **p = 0.393.**
 
-**N.** N = ⌈M / p⌉ = ⌈39 / 0.393⌉ = **100 tasks**. After a 20% development split the pool holds about **71**, so the plan's
-rule applies: N cannot exceed what the rule keeps, N takes that number, and the half-width expected there is reported with
-the design. **N = 71** (the exact count is fixed at stage 4 by the seed).
+**N.** N = ⌈M / p⌉ = ⌈39 / 0.393⌉ = **100 tasks**. After a 20% development split the pool holds 338 of the 422, of which
+**73** are neither all-usable nor all-unusable, so the plan's rule applies: N cannot exceed what the rule keeps, N takes that
+number, and the half-width expected there is reported with the design. `select` computes it exactly rather than by estimate:
+seed 42, 20% share, q = 8 gives **N = 73**, 26 of them carrying an unusable first candidate, **T = 49**.
 
-**q and T.** T is the smallest value with ⌊12T / N⌋ ≥ q. With N = 71 and q = 8, 12T ≥ 568, so **T = 48**.
+**q and T.** T is the smallest value with ⌊12T / N⌋ ≥ q. With N = 73 and q = 8, 12T ≥ 584, so **T = 49**, which is 8.05
+slots per task per round.
 
-**Calls.** At the plan's measured 0.35 calls per slot, one template needs 0.35 × 240 × 48 ≈ **4,000 calls**; both templates
-about 8,000. At the 1 to 3 seconds per call this machine showed in stages 1 and 2, that is one working day, not one night.
+**Calls.** At the plan's measured 0.35 calls per slot, one template needs 0.35 × 240 × 49 ≈ **4,100 calls**; both templates
+about 8,200. At the 1 to 3 seconds per call this machine showed in stages 1 and 2, that is one working day.
+
+### What the three plausible splits give
+
+`select` was run for three development shares, all at seed 42 and q = 8. The tool is in the repository; the numbers are what
+it printed, not estimates.
+
+| Development share | Pool | N | Carrying an unusable first candidate | p | T | Expected half-width | Meets 0.15 |
+|---|---|---|---|---|---|---|---|
+| 20% (the plan's example) | 338 | 73 | 26 | 0.356 | 49 | 0.185 | no |
+| 10% | 380 | 81 | 29 | 0.358 | 54 | 0.175 | no |
+| 0% | 422 | 89 | 35 | 0.393 | 60 | 0.159 | no |
 
 ## 4 What the arithmetic says about the target
 
-At N = 71 the expected number of tasks carrying an unusable skill is 0.393 × 71 ≈ 28, and the expected half-width is
-0.421 × √(5 / 28) ≈ **0.18**.
-
 **The 0.15 target is not reachable on this frame with this model**, and not because of the split: with no development share
-at all the pool is the full 89 mixed tasks, 35 carrying the event, and the half-width is 0.421 × √(5 / 35) ≈ 0.16 — still
-above 0.15. The limit is the 187 tasks the model cannot solve at any temperature and the 146 it solves at every one; the
-rule keeps neither, and what is left cannot carry a 0.15 interval.
+at all the pool is the full 89 mixed tasks, 35 carrying the event, and the expected half-width is 0.159 — still above 0.15.
+Reaching 0.15 at p = 0.356 would need 110 selected tasks; the rule leaves 73. The limit is the 187 tasks the model cannot
+solve at any temperature and the 146 it solves at every one; the rule keeps neither, and what is left cannot carry a 0.15
+interval.
 
 So the recommendation is to run to the plan's **"target missed"** branch and say so in the prespecified words, reporting
-N = 71, the observed interval and its half-width. Two alternatives exist and both cost more than they return:
+N = 73, the observed interval and its half-width. Two alternatives exist and both cost more than they return:
 
 - **Widen the frame.** The bank already holds both HumanEval+ (116) and MBPP+ (306); the shortfall is model difficulty, not
   frame coverage. A bigger frame would mean porting more benchmarks, which the plan requires permission for and which would
   change the task population after stage 2 measured it.
-- **Drop the development share to reach 89.** It buys 0.159 instead of 0.178 and costs the plan's guarantee that no task
-  whose candidate shaped the design enters an estimate.
+- **Drop the development share.** It buys 0.159 instead of 0.185 and costs the plan's guarantee that no task whose candidate
+  shaped the design enters an estimate. The recommendation keeps the guarantee.
 
 ## 5 What this does not decide
 
