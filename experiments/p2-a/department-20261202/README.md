@@ -143,11 +143,27 @@ a share), the interval type, the target half-width and q. All four are `[DECIDE 
 89 tasks the arithmetic that produced the plan's N = 344 no longer applies, so the choice is now between a smaller N with the
 half-width reported at it, and a wider task frame.
 
-## 7 State of the sequence
+## 7 The approval record
+
+The hashes of the gate receipt and of the two qualification receipts are entered in
+`.research/runs/p2a-department-20261202/approval.json` (SHA-256 `abbb3c3a6c43b904a84ef7c94c82353a1cae19dfce33756258e5f6202a7791fb`), which stays out of this repository because it
+carries the machine name. Section 5 of the control standard makes that entry the author's: the values were copied from the
+receipts at the author's instruction on 2 December 2026 at 14:40, and the signature line is the author's and is blank.
+
+## 8 State of the sequence
 
 - Stage 0, 1: done before this record (compatibility screen, MultiPL-E desk check, 422 ported tasks).
 - Stage 2: done, above.
+- Stage 3: a recommendation is in `stage3-recommendation.md` — split seed 42 with a 20% development share, BCa, the 0.15
+  target kept, q = 8, giving N = 71 and T = 48 and about 4,000 calls per template. It also shows that 0.15 is not reachable
+  on this frame: even with no development share the expected half-width is 0.16, because the rule keeps neither the 187 tasks
+  the model cannot solve nor the 146 it always solves. The plan's "target missed" branch is the honest outcome.
+- Stage 4: needs the four fields agreed; the seed then fixes the exact N.
 - Stage 3, 4: blocked on the four fields of the plan.
 - Stage 5, the main run: blocked on stages 3 and 4, and on a second gate receipt within 15 minutes of its start.
-- P2-B: blocked on P2-A's task set, on its own plan being pushed, and on a model above 8B. No such model is on this
-  machine; the plan says a weight download needs permission.
+- P2-B: the model is now on the machine. `qwen2.5-coder:14b-instruct`, 14.8B, digest
+  `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`, 9.0 GB of weights, downloaded on 2 December 2026 with
+  the author's permission. The verdict-format pre-check of the P2-B plan passed 5 of 5 at 4096 context
+  (`format-precheck/qwen2.5-coder-14b-instruct.json`), which is the condition the plan sets before any P2-B run. It sits at
+  9.87 GB of the card's 11.26 GB while resident, so the context window cannot grow much beyond the 4096 the earlier runs use.
+  P2-B still waits on P2-A's task set and on its own plan being pushed.
