@@ -118,9 +118,36 @@ it.
 A third defect was in the control's prompt, not its seed: the first version asked for the single word READY, which cannot
 diverge however open the sampling is. Fixed before the first full run; section 1 records it.
 
-## 6 Stage 2: the difficulty pilot
+## 6 Stage 2: the difficulty pilot, done
 
-Running. 422 tasks, three temperatures (0, 0.4, 0.8), greedy at the first, one candidate per task and temperature, the
-oracle alone deciding usability. It is resumable: a task whose row is on disk is not generated again. `pilot.jsonl` holds
-the candidate code, its SHA-256, the oracle outcome, the timing and the token counts; `summary.json` gives the usable share
-per temperature and the histogram of distinct candidates.
+422 tasks, 1266 generations, `llama3.1:8b` at commit `342ff6e`, server 0.40.16. `difficulty-pilot/pilot.jsonl` holds every
+candidate, its SHA-256, the oracle outcome, the timing and the token counts; `summary.json` is the summary.
+
+| Temperature | First candidate usable | Share |
+|---|---|---|
+| 0 (the run's decoding) | 200 / 422 | 0.474 |
+| 0.4 | 195 / 422 | 0.462 |
+| 0.8 | 180 / 422 | 0.427 |
+
+Distinct candidates per task: 342 tasks produced three different candidates, 73 produced two, 7 produced one. Opening the
+temperature changes usability little (0.474 to 0.427) and diversity a great deal, which is what stage 2 was for.
+
+**What this does to the design.** 146 tasks are usable at every temperature and 187 at none. Stage 4 keeps only the tasks
+that are neither, so the selection pool is 89 tasks, not the 425 that stage 0 classed as direct nor the ~340 the plan
+assumed after a development share. The plan provides for exactly this: N cannot exceed what the rule keeps, N takes that
+number, and the half-width expected at that N is reported with the design. The number is now known; the design that uses it
+is stage 3, which needs the four fields the plan leaves to the author and the supervisor.
+
+**What stage 2 cannot decide on its own.** Stage 3 fixes N, T and q, and it needs the development/selection split (a seed and
+a share), the interval type, the target half-width and q. All four are `[DECIDE WITH ADVISOR]` in the plan. With the pool at
+89 tasks the arithmetic that produced the plan's N = 344 no longer applies, so the choice is now between a smaller N with the
+half-width reported at it, and a wider task frame.
+
+## 7 State of the sequence
+
+- Stage 0, 1: done before this record (compatibility screen, MultiPL-E desk check, 422 ported tasks).
+- Stage 2: done, above.
+- Stage 3, 4: blocked on the four fields of the plan.
+- Stage 5, the main run: blocked on stages 3 and 4, and on a second gate receipt within 15 minutes of its start.
+- P2-B: blocked on P2-A's task set, on its own plan being pushed, and on a model above 8B. No such model is on this
+  machine; the plan says a weight download needs permission.
