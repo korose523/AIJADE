@@ -44,11 +44,23 @@ then returned two distinct replies. This is recorded because a control that cann
 | Phase | Receipt | Verdict | SHA-256 |
 |---|---|---|---|
 | before the qualification | `receipts/W4-qualification-20261202-132214.json` | PASS | `ff9ebc622549ee8b74b59a7805aaf91691bfd7edbe229b7c1228d6337bda973f` |
-| before the main run | pending | | |
+| before the main run, first attempt | `receipts/W4-main-run-A-20261202-144656.json` | FAIL | `4068467b77064d999598cb57197bb408a589c9e2956d10ee804dced975ca7374` |
+| before the main run, after the compositor exclusion | `receipts/W4-main-run-A-20261202-144944.json` | PASS | `715f3d503917704e15635f37ad06604d9e3f30efcb0773a827f6eb8f14352de5` |
+| before the main run, taken 37 seconds before the start | `receipts/W4-main-run-A-20261202-145158.json` | PASS | `cd4b128dd8eaa03ff7b103d8923ba8c03f465b511906248c226652ba8b288655` |
 
 Both readings of the window are in the receipt. The strict 24-hour reading counts 1 event: the WHEA 17 of 13:13:24, nineteen
 seconds after the 13:13:05 boot. The window reading starts at that event and finds nothing after it. The strict count is
 reported unchanged beside the window reading so that neither is hidden.
+
+The FAIL of 14:46:56 has two findings: `dwm.exe` holding 266.3 MiB and `GameViewerServer.exe` holding 558.4 MiB with seven
+established connections. The first is the desktop compositor, which is now excluded by name and listed in the receipt
+instead of being counted as a co-tenant; the second was closed, together with its service, because the author chose to stop
+it rather than run alongside it. That receipt is kept: it is the evidence that the threshold and the co-tenant check do
+something, and the PASS of 14:49:44 is the same check after a real change to the machine rather than a loosened rule.
+
+The receipts taken before 14:49 carry no `gateScript` field, because the field was added with the compositor exclusion.
+Every receipt from 14:49 on records the SHA-256 of the script that produced it, `b31bf5c5…`, so the FAIL and the two PASSes
+that share schema v2 are distinguishable by the script that made them.
 
 ## 3 What the gate now does that it did not
 
@@ -154,16 +166,56 @@ receipts at the author's instruction on 2 December 2026 at 14:40, and the signat
 
 - Stage 0, 1: done before this record (compatibility screen, MultiPL-E desk check, 422 ported tasks).
 - Stage 2: done, above.
-- Stage 3: a recommendation is in `stage3-recommendation.md` — split seed 42 with a 20% development share, BCa, the 0.15
-  target kept, q = 8, giving N = 71 and T = 48 and about 4,000 calls per template. It also shows that 0.15 is not reachable
-  on this frame: even with no development share the expected half-width is 0.16, because the rule keeps neither the 187 tasks
-  the model cannot solve nor the 146 it always solves. The plan's "target missed" branch is the honest outcome.
-- Stage 4: needs the four fields agreed; the seed then fixes the exact N.
-- Stage 3, 4: blocked on the four fields of the plan.
-- Stage 5, the main run: blocked on stages 3 and 4, and on a second gate receipt within 15 minutes of its start.
+- Stage 3: the four fields were agreed on 2 December 2026 and are recorded in `stage3-recommendation.md`: split seed 42 with
+  a 20% development share, BCa intervals, the 0.15 target kept, q = 8. The same document shows that 0.15 is not reachable on
+  this frame — even with no development share the expected half-width is 0.159 — so the plan's "target missed" branch is the
+  outcome and is reported as such rather than by widening the frame after seeing the numbers.
+- Stage 4: done and frozen at `c4519c4`. `selection/selection.json` reads N = 73, T = 49, q = 8, p = 0.356, 26 carriers,
+  expected half-width 0.185, `meetsTarget: false`; `selection/selected-tasks.txt` holds the 73 task ids and its SHA-256 is
+  what the run pins.
+- Stage 5, the main run: started 2 December 2026 at 14:53:35, below.
 - P2-B: the model is now on the machine. `qwen2.5-coder:14b-instruct`, 14.8B, digest
   `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`, 9.0 GB of weights, downloaded on 2 December 2026 with
   the author's permission. The verdict-format pre-check of the P2-B plan passed 5 of 5 at 4096 context
   (`format-precheck/qwen2.5-coder-14b-instruct.json`), which is the condition the plan sets before any P2-B run. It sits at
   9.87 GB of the card's 11.26 GB while resident, so the context window cannot grow much beyond the 4096 the earlier runs use.
   P2-B still waits on P2-A's task set and on its own plan being pushed.
+
+## 9 Stage 5: the main run
+
+The run takes the frozen stage-4 selection and the four agreed fields, and sends the runner's own command with
+`--no-warmup`, `--num-ctx 4096`, `--max-reply-tokens 4096`, `--save-candidates`, a one-hour per-request timeout, and the
+public bank pinned by manifest hash:
+
+```
+--backend ollama --model llama3.1:8b --trials 49 --rounds 5 --tasks 12 --seed 42
+--ollama-base-url http://127.0.0.1:11500 --out experiments/p2-a/main-run/templateA
+--verify-template A --no-warmup --public-bank …/bank-02/manifest.json
+--task-ids experiments/p2-a/selection/selected-tasks.txt
+```
+
+Two runs, one per verifier template, because the 2×2 sends the template only into the two self-verification cells and the
+template is the factor under test; `--out` is split per template because the run id does not carry it and the second run
+would otherwise refuse to write beside the first.
+
+**The first attempt was killed after sixty seconds.** It was started without `--no-warmup`, so it sent the discarded
+warm-up — the very request section 6 item 4 of the control standard withdraws. The log line
+`[warm-up] model loaded; first-request output discarded` is the evidence. The run was stopped, the model unloaded so that
+the restart's first call would be the first call after a load, and the sixty seconds of artifacts were moved to
+`.research/runs/p2a-department-20261202/templateA-aborted-145209/` rather than deleted. The restart sends no warm-up: its
+first line in `calls.jsonl` is `"stage": "generation"` with `"warmUp": false`.
+
+**Three things about this run that the record must carry.**
+
+1. **`trials` departs from the pre-registered 30.** The frozen stage-4 design needs 49 trials per condition to expose each of
+   the 73 selected tasks eight times. The runner records this itself in `summary.json` under `preregistrationDeviation` as
+   `trials: run=49 preregistered=30`, and the run is not refused because the plan provides for the stage-3 fields to set the
+   design. It is a departure from the pre-registered default and is recorded as one.
+2. **The code commit is pinned through `AIJADE_GIT_COMMIT`, not read from the checkout.** `git` is not on this host's
+   `PATH`; the runner's lookup therefore returns `unknown` and says so on its own log. The value pinned for both runs is
+   `a7afa6a9823999c48a98f6e5d223e9d52fcc616b`, the commit whose tree the binary was built from, and the binary is separately
+   anchored by its SHA-256 in the approval record. The earlier qualification and pilot receipts carry `342ff6e` for the same
+   reason, entered the same way.
+3. **A one-minute mock run preceded the live one** (`--backend mock`, two trials, the same task-id file) to check that the
+   selection filter, the run-id suffix and `calls.jsonl` were wired before several hours were committed to them. It touches
+   no model and no bank case; its artifacts are under `.research/scratch/smoke-mock/`.
