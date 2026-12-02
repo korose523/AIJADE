@@ -16,7 +16,7 @@ using Aijade.Research.SkillBench;
 //   aijade-experiments sandbox-isolation [--run <rq-c run dir>]        (P2 §4.1)
 //   aijade-experiments differential [--run <rq-c run dir>]             (P2 §7: test-passing candidates vs the reference on perturbed inputs)
 //   aijade-experiments identity-a7 [--out experiments/p1/identity-a7.json]   (P1 §5.8.2 positive control)
-//   aijade-experiments p2-models [--out experiments/rq-c/p2-models.json]   (P2 §5 model-based analysis of every run)
+//   aijade-experiments p2-models [--out experiments/rq-c/p2-models.json] [--run <dir>]   (P2 §5 model-based analysis of every run; --run adds one directory)
 //   aijade-experiments memory-uncertainty [--locomo <locomo10.json>]    (P3 §5: conversation-clustered intervals of the headline contrasts)
 //   aijade-experiments longmemeval [--data <longmemeval_s_cleaned.json>] [--out experiments/memory-longmemeval]   (P3 §5.8 replication)
 //   aijade-experiments pool-check [--corpus locomo|longmemeval]   (P3 §4.2: coverage of the 150-candidate pool; the diagnostic on the whole store)
@@ -155,7 +155,14 @@ switch (command)
     case "identity-a7":
         return WriteJson(Path.GetFullPath(Arg("--out") ?? Path.Combine(root, "experiments", "p1", "identity-a7.json")), IdentityA7());
     case "p2-models":
-        return WriteJson(Path.GetFullPath(Arg("--out") ?? Path.Combine(root, "experiments", "rq-c", "p2-models.json")), P2Models(root));
+    {
+        // --run analyses one directory that is not in the list of the papers' runs, so a new run can be analysed without
+        // editing that list. The list stays the artefact of the papers' own runs.
+        var extra = Arg("--run") is { } dir
+            ? new (string Name, string Dir)[] { (Path.GetFileName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(dir))), Path.GetFullPath(dir)) }
+            : null;
+        return WriteJson(Path.GetFullPath(Arg("--out") ?? Path.Combine(root, "experiments", "rq-c", "p2-models.json")), P2Models(root, extra));
+    }
     case "gating-check" when Arg("--corpus") == "longmemeval":
         return WithLongMemEval(Arg("--data"), c => GatingCheckReport(c),
             Path.GetFullPath(Path.Combine(Arg("--out") ?? Path.Combine(root, "experiments", "memory-longmemeval-answerable-v2"), "gating-penalty-off.json")));
@@ -337,10 +344,13 @@ static JsonObject IdentityA7()
 // The analysis P2 §5 describes (skill-level log-odds interaction, logistic regression with cluster-robust SEs, mixed-effects
 // logistic regression with a task random intercept, clustered McNemar, diagnostics) for every finished RQ-C run, beside the
 // cell-count "interaction" the harness summary reports.
-static JsonObject P2Models(string root)
+static JsonObject P2Models(string root, IReadOnlyList<(string Name, string Dir)>? extra = null)
 {
     var rqc = Path.Combine(root, "experiments", "rq-c");
-    var runs = new (string Name, string Dir)[]
+    var runs = new List<(string Name, string Dir)>();
+    if (extra is not null)
+        runs.AddRange(extra);
+    runs.AddRange(new (string Name, string Dir)[]
     {
         ("main (7B)", Path.Combine(rqc, "redo", "rq-c-s42-ollama-t30-r5")),
         ("negative control (7B, inert)", Path.Combine(rqc, "redo", "rq-c-s42-ollama-t30-r5-INERT")),
@@ -352,7 +362,7 @@ static JsonObject P2Models(string root)
         ("second family, first attempt (llava-phi3)", Path.Combine(rqc, "family", "rq-c-s42-ollama-t30-r5")),
         ("prompt template A (7B, GPU host)", Path.Combine(rqc, "template-gpu", "A", "rq-c-s42-ollama-t30-r5")),
         ("prompt template B (7B, GPU host)", Path.Combine(rqc, "template-gpu", "B", "rq-c-s42-ollama-t30-r5")),
-    };
+    });
     var result = new JsonObject { ["experiment"] = "P2 model-based analysis of the RQ-C runs" };
     foreach (var (name, dir) in runs)
     {
