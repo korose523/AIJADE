@@ -1,0 +1,174 @@
+{
+  "schema": "aijade.p2-a.device-qualification.v1",
+  "configuration": {
+    "model": "llama3.1:8b",
+    "verifyTemplate": "B",
+    "baseUrl": "http://127.0.0.1:11500",
+    "temperature": 0,
+    "samplingSeed": 3759066737,
+    "numCtx": 4096,
+    "maxReplyTokens": 4096,
+    "trials": 30,
+    "tasks": 12,
+    "seed": 42,
+    "publicBankManifestSha256": "5592614a78d6e9ca0ecd19ab3684cbd455880aba7a0ecafe4689a73a19dab2bf",
+    "sequenceLength": 6
+  },
+  "server": {
+    "version": "0.40.16",
+    "modelDigest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "environment": {}
+  },
+  "sequence": [
+    {
+      "position": 1,
+      "stage": "generation",
+      "taskId": "Mbpp/394",
+      "promptSha256": "22fce5f540d3898268151af505312c7055bbbf3bb4e2c45be8dedb37957343cb",
+      "promptChars": 593
+    },
+    {
+      "position": 2,
+      "stage": "generation",
+      "taskId": "Mbpp/167",
+      "promptSha256": "6219b0c3ee24f341b15400db6b2ec568c2c78bd50296eca409c38c7c960fc075",
+      "promptChars": 609
+    },
+    {
+      "position": 3,
+      "stage": "generation",
+      "taskId": "Mbpp/643",
+      "promptSha256": "1705f331b63c1be13f2d640b0db3b96f492b587ce563befd274cae9907c86bec",
+      "promptChars": 621
+    },
+    {
+      "position": 4,
+      "stage": "generation",
+      "taskId": "Mbpp/451",
+      "promptSha256": "b85037888537ce688ea846b2a0ee146b25b642683d90308df4c4498bb3948cc0",
+      "promptChars": 591
+    },
+    {
+      "position": 5,
+      "stage": "generation",
+      "taskId": "HumanEval/113",
+      "promptSha256": "8f99d6c1eb7639a2a9e2ea788df29195c05583ac6c5e4d161cdd1d58f313f346",
+      "promptChars": 802
+    },
+    {
+      "position": 6,
+      "stage": "verification",
+      "taskId": "Mbpp/394",
+      "promptSha256": "3b532b7dbd94675b214d34812da1955953bd5973edfff19a11411f570b4a3489",
+      "promptChars": 26623
+    }
+  ],
+  "loads": [
+    {
+      "load": 1,
+      "residentAfterUnload": 0
+    },
+    {
+      "load": 2,
+      "residentAfterUnload": 0
+    },
+    {
+      "load": 3,
+      "residentAfterUnload": 0
+    }
+  ],
+  "calls": 98,
+  "comparison": {
+    "withinLoad": {
+      "identical": true,
+      "perLoad": [
+        {
+          "load": 1,
+          "positions": 6,
+          "differing": 0,
+          "first": null
+        },
+        {
+          "load": 2,
+          "positions": 6,
+          "differing": 0,
+          "first": null
+        },
+        {
+          "load": 3,
+          "positions": 6,
+          "differing": 0,
+          "first": null
+        }
+      ]
+    },
+    "acrossLoads": {
+      "identical": true,
+      "differing": 0,
+      "first": null
+    },
+    "firstCall": {
+      "differences": 6,
+      "positions": [
+        {
+          "load": 1,
+          "position": 2,
+          "stage": "generation"
+        },
+        {
+          "load": 2,
+          "position": 2,
+          "stage": "generation"
+        },
+        {
+          "load": 3,
+          "position": 2,
+          "stage": "generation"
+        },
+        {
+          "load": 1,
+          "position": 6,
+          "stage": "verification"
+        },
+        {
+          "load": 2,
+          "position": 6,
+          "stage": "verification"
+        },
+        {
+          "load": 3,
+          "position": 6,
+          "stage": "verification"
+        }
+      ],
+      "warmUpReplies": [
+        "READY",
+        "READY",
+        "READY"
+      ],
+      "warmUpIdenticalAcrossLoads": true,
+      "note": "item 4: a first call that differs from later ones is the object of measurement; it is counted here and does not fail the check on its own"
+    },
+    "strictReading": {
+      "identical": true,
+      "note": "passes 2 to 5 across loads plus the warm-up reply across loads; reported beside the item-7 reading, which is the one that decides"
+    }
+  },
+  "openSampling": {
+    "requests": 5,
+    "distinctReplies": 5,
+    "passed": true,
+    "note": "temperature 1, top-k 40, top-p 0.95, no warm-up, connected prose; the only passing condition is that the replies are not all identical",
+    "promptSha256": "5cca4f56c7d704300eaddec0e7771c701c95039a2b7e6115bd289b51321dbd96",
+    "replies": [
+      "The water cycle is the continuous process by which water moves from the Earth to the air and back again. It starts with evaporation, where the sun heats up water from the oceans, lakes, and rivers, turning it into water vapor. This vapor rises into the air, cools, and condenses into tiny droplets, forming clouds. When these clouds become heavy with water, the droplets fall back to the Earth as precipitation, such as rain or snow. The water then flows over the land, eventually returning to the oceans, lakes, and rivers, where it evaporates again, starting the cycle over. This process is essential for life on Earth, providing us with the water we need to drink, grow plants, and support all living things.",
+      "The water cycle is the continuous journey that water takes as it circulates between the Earth and the atmosphere. It starts with evaporation, where the sun heats up the ocean, lakes, and rivers, turning the water into water vapor. This vapor rises into the air and forms clouds. As the water vapor cools, it condenses into droplets, which combine to form larger and larger droplets, eventually becoming too heavy to remain suspended in the air. At this point, the water falls back to the Earth as precipitation, such as rain or snow. Once on the ground, some of the water seeps into the soil, where it is absorbed by plants or flows into bodies of water, starting the cycle over again.",
+      "The water cycle is the journey water takes as it moves through the Earth\u0027s atmosphere. It begins with evaporation, where the sun heats up water from oceans, lakes, and rivers, turning it into water vapor. This vapor rises into the air and forms clouds. As more and more water vapor condenses onto tiny particles in the clouds, it grows heavier and forms droplets. When these droplets get too heavy to stay suspended in the air, they fall to the ground as precipitation, which can be rain, snow, or hail. Eventually, the precipitation flows across the land, forming streams and rivers, and eventually returning to the oceans to begin the cycle again. This continuous process helps to distribute water around the planet and is essential for life to thrive.",
+      "The water cycle is the continuous process of water moving from the Earth to the atmosphere and back again. It starts with evaporation, where the sun heats up water from oceans, lakes, and rivers, turning it into water vapor. This vapor rises into the air, forming clouds. As the vapor cools, it condenses into droplets, creating clouds that can produce precipitation, such as rain or snow. The precipitation then falls back to the Earth, eventually flowing over land and becoming part of a river or lake. The water cycle is ongoing, with water being constantly cycled between the Earth and the atmosphere. It\u0027s an essential process that supports life on our planet.",
+      "The water cycle is the continuous process by which water moves between the Earth and the atmosphere. It begins when the sun heats up the water in our oceans, lakes, and rivers, causing it to evaporate into the air as water vapor. This vapor rises into the atmosphere, cools, and condenses into tiny droplets, forming clouds. When the clouds become saturated with water, the droplets combine to form larger droplets, which eventually become too heavy to remain suspended in the air, and fall to the ground as precipitation, such as rain or snow. This precipitation then flows across the land, eventually returning to the oceans, lakes, and rivers, where the cycle can begin again."
+    ]
+  },
+  "verdict": "PASS",
+  "gitHash": "342ff6e",
+  "startedAt": "2026-12-02T04:41:15.0215696\u002B00:00"
+}
