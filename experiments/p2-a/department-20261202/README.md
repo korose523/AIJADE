@@ -219,3 +219,10 @@ first line in `calls.jsonl` is `"stage": "generation"` with `"warmUp": false`.
 3. **A one-minute mock run preceded the live one** (`--backend mock`, two trials, the same task-id file) to check that the
    selection filter, the run-id suffix and `calls.jsonl` were wired before several hours were committed to them. It touches
    no model and no bank case; its artifacts are under `.research/scratch/smoke-mock/`.
+
+### Result intake
+
+Each template is planned for 11,760 execution steps (49 trials × 5 rounds × 12 positions × 4 cells).
+Bind the terminal receipt and full output for each template before interpreting the single-run
+analyser’s per-cell false-pass intervals. Compare each designated cell’s task-clustered half-width
+with the prespecified target and retain the trial-count deviation and stopped warm-up attempt.
