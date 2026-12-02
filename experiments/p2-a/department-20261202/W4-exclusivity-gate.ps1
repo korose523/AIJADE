@@ -144,8 +144,12 @@ try {
 # cannot then tell a browser tab from a second training job.
 $researchProcesses = @($compute | Where-Object { $_.process -match 'ollama' })
 $small = @()
+$compositor = @()
 foreach ($row in $compute) {
     if ($row.process -match 'ollama') { continue }
+    # dwm is the desktop compositor. It holds graphics memory in proportion to what is on screen, cannot be closed, and
+    # does no compute, so it is excluded by name and listed in the receipt instead of being counted as a co-tenant.
+    if ($row.process -match '\\dwm\.exe$') { $compositor += $row; continue }
     if ($null -eq $row.memoryMiB) {
         Add-Finding "a process holds a GPU context and its memory could not be read: pid $($row.pid) $($row.process)"
         continue
@@ -201,6 +205,9 @@ try { $serviceVersion = (Invoke-RestMethod -Uri "http://127.0.0.1:$Port/api/vers
 $verdict = if ($findings.Count -eq 0) { 'PASS' } else { 'FAIL' }
 $receipt = [hashtable]::new()
 $receipt['schema'] = 'aijade.p2-a.exclusivity-gate.v2'
+# The script is identified by its own hash: two receipts of the same schema are not the same check, and the one taken
+# before the compositor exclusion must stay distinguishable from the one after it.
+$receipt['gateScript'] = [hashtable]@{ path = $PSCommandPath; sha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() }
 $receipt['generatedAt'] = $now.ToString('o')
 $receipt['phase'] = $Phase
 $receipt['port'] = $Port
@@ -233,6 +240,7 @@ $gpuBlock['computeApps'] = @($compute | ForEach-Object { $_ })
 $gpuBlock['perProcessCountersRead'] = $countersRead
 $gpuBlock['researchProcesses'] = @($researchProcesses | ForEach-Object { $_ })
 $gpuBlock['thresholdMiB'] = $ThresholdMiB
+$gpuBlock['compositorExcluded'] = @($compositor | ForEach-Object { $_ })
 $gpuBlock['belowThreshold'] = @($small | ForEach-Object { $_ })
 $receipt['gpu'] = $gpuBlock
 $listenerRows = New-Object System.Collections.ArrayList
