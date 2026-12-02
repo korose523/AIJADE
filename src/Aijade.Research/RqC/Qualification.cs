@@ -367,7 +367,9 @@ public static class Qualification
         string? Reply(int load, int pass, int position) =>
             calls.FirstOrDefault(c => c.Load == load && c.Pass == pass && c.Position == position)?.Reply;
 
-        var positions = calls.Where(c => c.Pass == 2).Select(c => c.Position).Order().ToList();
+        // One entry per position, not per (load, pass, position): pass 2 occurs once per load, so the raw projection would
+        // compare every position three times and report three times the positions and the first-call differences.
+        var positions = calls.Where(c => c.Pass == 2).Select(c => c.Position).Distinct().Order().ToList();
         var withinLoad = new JsonArray();
         var withinIdentical = true;
         for (var load = 1; load <= o.Loads; load++)
