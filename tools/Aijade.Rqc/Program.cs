@@ -1,6 +1,7 @@
 using Aijade.Research.RqC;
 
 // RQ-C 2×2 harness: dotnet run --project tools/Aijade.Rqc -- [--backend mock|ollama] [--model NAME] [...]; --help lists the flags.
+// Device qualification of the P2-A control standard: dotnet run --project tools/Aijade.Rqc -- qualify --model NAME [...].
 if (args.Contains("--help") || args.Contains("-h"))
 {
     Console.Out.Write(RqcRunner.HelpText);
@@ -8,6 +9,16 @@ if (args.Contains("--help") || args.Contains("-h"))
 }
 try
 {
+    if (args.Length > 0 && args[0] == "qualify")
+    {
+        var qualification = QualificationOptions.Parse(args[1..]);
+        var (dir, receipt, pass) = await Qualification.RunAsync(qualification, log: Console.Out);
+        Console.Out.WriteLine($"verdict={receipt["verdict"]}  configuration={qualification.ConfigurationId}");
+        Console.Out.WriteLine($"withinLoad={receipt["comparison"]?["withinLoad"]?["identical"]}  acrossLoads={receipt["comparison"]?["acrossLoads"]?["identical"]}  " +
+            $"firstCallDifferences={receipt["comparison"]?["firstCall"]?["differences"]}  openSampling={receipt["openSampling"]?["distinctReplies"]} distinct");
+        Console.Out.WriteLine($"receipt: {dir}/receipt.json");
+        return pass ? 0 : 1;
+    }
     var cfg = RqcCliConfig.Parse(args);
     var (outDir, summary) = await RqcRunner.RunAsync(cfg, log: Console.Out);
     Console.Out.WriteLine($"runId={cfg.RunId} fingerprint={cfg.Fingerprint()} mode={summary["mode"]}");

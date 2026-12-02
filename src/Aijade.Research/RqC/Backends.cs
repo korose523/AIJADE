@@ -296,8 +296,16 @@ public sealed class MockBackend(uint seed, Sandbox sandbox, double pCorrect = 0.
     }
 }
 
+/// <summary>
+/// One request as the server answered it. The P2-A control standard (section 3) requires every self-assessment call to be
+/// recorded with its request text, its reply, its verdict, the load it belongs to, its index inside that load and the
+/// service's timing and token counts; the 24 November run kept verdicts and step order but none of the rest.
+/// </summary>
+public sealed record OllamaCallRecord(string Stage, string? TaskId, string Prompt, string Reply, long DurationMs,
+    int? PromptTokens, int? ReplyTokens, string? DoneReason, bool WarmUp);
+
 /// <summary>Ollama chat backend with locked sampling (temperature 0 + seed) so generations and verdicts are reproducible.</summary>
-public sealed class OllamaBackend(HttpClient http, string model, string baseUrl = "http://localhost:11434", double temperature = 0, uint? seed = null, TimeSpan? timeout = null, int? maxReplyTokens = null, bool verdictFallback = false, int? numCtx = null, string verifyTemplate = "A", RequestBudget? requestBudget = null) : ILlmBackend
+public sealed class OllamaBackend(HttpClient http, string model, string baseUrl = "http://localhost:11434", double temperature = 0, uint? seed = null, TimeSpan? timeout = null, int? maxReplyTokens = null, bool verdictFallback = false, int? numCtx = null, string verifyTemplate = "A", RequestBudget? requestBudget = null, Action<OllamaCallRecord>? onCall = null) : ILlmBackend
 {
     public string Name => "ollama";
 
@@ -333,28 +341,34 @@ public sealed class OllamaBackend(HttpClient http, string model, string baseUrl 
 
     private async Task<(string Content, bool Aborted)> ChatAsync(string prompt, string stage, string? taskId, CancellationToken ct)
     {
-        (string Content, Stop Stop) response;
+        (string Content, Stop Stop, int? PromptTokens, int? ReplyTokens, string? DoneReason, long DurationMs) response;
         try { response = await ChatOnceAsync(prompt, stage, taskId, ct).ConfigureAwait(false); }
         catch (Exception error) when (requestBudget is not null && error is not RequestBudgetFailure
             && error is HttpRequestException or IOException or JsonException or InvalidOperationException or OperationCanceledException)
         {
             throw requestBudget.Fail("RESPONSE_OR_TRANSPORT_ERROR", stage, taskId, error.Message, error);
         }
-        var (content, stop) = response;
+        var (content, stop, promptTokens, replyTokens, doneReason, durationMs) = response;
         if (requestBudget is not null && stop != Stop.None)
             throw requestBudget.Fail(stop == Stop.Length ? "REPLY_LENGTH_LIMIT" : "REPETITION_ABORT", stage, taskId,
                 "The policy-enabled attempt stopped without assigning a model verdict.");
-        return stop switch
+        var recorded = stop switch
         {
-            Stop.Repetition => (AbortedGeneration, true),
-            Stop.Length => (LengthLimitedGeneration, true),
-            _ => (content, false),
+            Stop.Repetition => AbortedGeneration,
+            Stop.Length => LengthLimitedGeneration,
+            _ => content,
         };
+        onCall?.Invoke(new OllamaCallRecord(stage, taskId, prompt, recorded, durationMs,
+            promptTokens, replyTokens, doneReason ?? (stop == Stop.None ? null : stop == Stop.Length ? "length" : "repetition-abort"), stage == "warmup"));
+        return (recorded, stop != Stop.None);
     }
 
     private enum Stop { None, Repetition, Length }
 
-    private async Task<(string Content, Stop Stop)> ChatOnceAsync(string prompt, string stage, string? taskId, CancellationToken ct)
+    private static int? Tokens(JsonObject? data, string key) =>
+        data?[key] is JsonValue value && value.TryGetValue<int>(out var n) ? n : null;
+
+    private async Task<(string Content, Stop Stop, int? PromptTokens, int? ReplyTokens, string? DoneReason, long DurationMs)> ChatOnceAsync(string prompt, string stage, string? taskId, CancellationToken ct)
     {
         if (requestBudget is not null && model != requestBudget.Policy.Model)
             throw requestBudget.Fail("MODEL_IDENTITY_MISMATCH", stage, taskId, "The backend model differs from its exact-token policy.");
@@ -378,6 +392,7 @@ public sealed class OllamaBackend(HttpClient http, string model, string baseUrl 
             body["options"]!["num_ctx"] = ctxTokens;   // newer Ollama servers otherwise load the model's full native context
         HttpResponseMessage res;
         var rawBody = body.ToJsonString();
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         if (budgeted is not null)requestBudget!.RecordHttpRequest(budgeted, rawBody);
         try
         {
@@ -399,13 +414,14 @@ public sealed class OllamaBackend(HttpClient http, string model, string baseUrl 
                 if (error.Contains("token repeat limit", StringComparison.OrdinalIgnoreCase))
                 {
                     Interlocked.Increment(ref aborted);
-                    return ("", Stop.Repetition);
+                    return ("", Stop.Repetition, null, null, "repetition-abort", clock.ElapsedMilliseconds);
                 }
                 if (requestBudget is not null)
                     throw requestBudget.Fail("HTTP_ERROR", stage, taskId, $"Ollama returned HTTP {(int)res.StatusCode}.");
                 throw new InvalidOperationException($"Ollama backend returned HTTP {(int)res.StatusCode} {res.ReasonPhrase}");
             }
             var raw = await res.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
+            clock.Stop();
             if (requestBudget is not null && budgeted is not null)
                 requestBudget.RecordResponse(budgeted, raw);
             JsonObject? data;
@@ -419,9 +435,10 @@ public sealed class OllamaBackend(HttpClient http, string model, string baseUrl 
             if (replyCap is not null && data?["done_reason"]?.GetValue<string>() == "length")
             {
                 Interlocked.Increment(ref lengthLimited);
-                return ("", Stop.Length);
+                return ("", Stop.Length, Tokens(data, "prompt_eval_count"), Tokens(data, "eval_count"), "length", clock.ElapsedMilliseconds);
             }
-            return (data?["message"]?["content"]?.GetValue<string>() ?? "", Stop.None);
+            return (data?["message"]?["content"]?.GetValue<string>() ?? "", Stop.None,
+                Tokens(data, "prompt_eval_count"), Tokens(data, "eval_count"), data?["done_reason"]?.GetValue<string>(), clock.ElapsedMilliseconds);
         }
     }
 

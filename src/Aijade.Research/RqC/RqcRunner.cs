@@ -269,7 +269,7 @@ public static class RqcRunner
 
         """;
 
-    private static readonly string[] ArtifactNames = ["trials.jsonl", "summary.json", "candidates.jsonl", "requests.jsonl", "incomplete-run.json", "token-counter.stderr.log", "token-counter.identity.json"];
+    private static readonly string[] ArtifactNames = ["trials.jsonl", "summary.json", "candidates.jsonl", "requests.jsonl", "calls.jsonl", "incomplete-run.json", "token-counter.stderr.log", "token-counter.identity.json"];
 
     /// <summary>
     /// The JSON lines of an interrupted run's record. A killed run can leave its last line half written; that line is
@@ -398,8 +398,44 @@ public static class RqcRunner
         using var requestBudget = requestPolicy is not null && cfg.Backend == RqcBackendKind.Ollama
             ? new RequestBudget(requestPolicy, new ExternalPromptCounter(requestPolicy, Path.Combine(outDir, "token-counter.stderr.log")),
                 outDir, 4L * cfg.Trials * cfg.Rounds * cfg.Tasks) : null;
+        // Every call is recorded (control standard of 1 December 2026, section 3): the request text with its SHA-256, the
+        // reply in full, the stage and task, the index inside the load, how often this exact request has occurred in the
+        // load, the step it belongs to, and the service's timing and token counts. The 24 November run kept verdicts and
+        // step order but kept neither the request text nor per-request timing and token counts.
+        StreamWriter? callLog = null;
+        var callIndex = 0;
+        var callOccurrences = new Dictionary<string, int>(StringComparer.Ordinal);
+        var stepInFlight = 0;
+        Action<OllamaCallRecord>? onCall = null;
+        if (cfg.Backend == RqcBackendKind.Ollama)
+        {
+            callLog = new StreamWriter(Path.Combine(outDir, "calls.jsonl"), false, new System.Text.UTF8Encoding(false));
+            onCall = call =>
+            {
+                var sha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(call.Prompt)));
+                callOccurrences[sha] = callOccurrences.GetValueOrDefault(sha) + 1;
+                callLog.Write(new JsonObject
+                {
+                    ["step"] = stepInFlight,
+                    ["load"] = 1,
+                    ["callIndexInLoad"] = callIndex++,
+                    ["occurrenceInLoad"] = callOccurrences[sha],
+                    ["stage"] = call.Stage,
+                    ["taskId"] = call.TaskId,
+                    ["warmUp"] = call.WarmUp,
+                    ["promptSha256"] = sha,
+                    ["prompt"] = call.Prompt,
+                    ["reply"] = call.Reply,
+                    ["durationMs"] = call.DurationMs,
+                    ["promptTokens"] = call.PromptTokens,
+                    ["replyTokens"] = call.ReplyTokens,
+                    ["doneReason"] = call.DoneReason,
+                }.ToJsonString() + "\n");
+                callLog.Flush();
+            };
+        }
         ILlmBackend backend = cfg.Backend == RqcBackendKind.Ollama
-            ? new OllamaBackend(client!, cfg.Model!, cfg.OllamaBaseUrl, cfg.Temperature, cfg.SamplingSeed, TimeSpan.FromMilliseconds(cfg.TimeoutMs ?? 120_000), cfg.MaxReplyTokens, cfg.VerdictFallback, cfg.NumCtx, cfg.VerifyTemplate, requestBudget)
+            ? new OllamaBackend(client!, cfg.Model!, cfg.OllamaBaseUrl, cfg.Temperature, cfg.SamplingSeed, TimeSpan.FromMilliseconds(cfg.TimeoutMs ?? 120_000), cfg.MaxReplyTokens, cfg.VerdictFallback, cfg.NumCtx, cfg.VerifyTemplate, requestBudget, onCall)
             : new MockBackend(cfg.Seed, sandbox, cfg.PCorrect, referenceSolutions: publicBank?.Entries.ToDictionary(
                 entry => entry.TaskId, entry => publicBank.ReadReference(entry.TaskId), StringComparer.Ordinal));
         var liveOllama = backend as OllamaBackend;   // kept for the summary; the inert and resuming wrappers hide it
@@ -469,6 +505,7 @@ public static class RqcRunner
             await Harness.RunAsync(new RunOptions(backend, cfg.Trials, cfg.Rounds, cfg.Seed, cfg.Tasks, sandbox, cfg.PruneThreshold, cfg.PruneMinCalls, () => 0, step =>
             {
                 var trial = StepJson(step);
+                stepInFlight = steps.Count + 1;
                 if (publicBank is not null)
                 {
                     trial["publicBankManifestSha256"] = publicBank.ManifestSha256;
@@ -627,6 +664,11 @@ public static class RqcRunner
         summary["degeneracy"] = analysis["degeneracy"]?.DeepClone();
         summary["loopDiagnostics"] = analysis["loopDiagnostics"]?.DeepClone();
         await File.WriteAllTextAsync(Path.Combine(outDir, "summary.json"), JsFormat.Stringify(summary, 2) + "\n", ct).ConfigureAwait(false);
+        if (callLog is not null)
+        {
+            await callLog.DisposeAsync().ConfigureAwait(false);
+            summary["callsRecorded"] = callIndex;
+        }
         return (outDir, summary);
     }
 }
