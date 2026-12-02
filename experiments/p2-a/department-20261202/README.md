@@ -81,12 +81,46 @@ reported unchanged beside the window reading so that neither is hidden.
    `5592614a78d6e9ca0ecd19ab3684cbd455880aba7a0ecafe4689a73a19dab2bf`, the same value the checkout's manifest carries and
    the value `input-lock.json` fixes. The receipt records the hash, not the path.
 
-## 5 Qualification
+## 5 Qualification: PASS, both configurations
 
-Pending. The two configurations are `llama3.1:8b` with template A and with template B; three loads, five passes, six
-positions, then the open-sampling control.
+`llama3.1:8b`, three loads, five passes, six positions per pass, then the open-sampling control. Code commit `342ff6e`, the
+model digest `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`, server 0.40.16.
+
+| Configuration | Receipt | Verdict | Calls | SHA-256 |
+|---|---|---|---|---|
+| template A | `qualification/llama3.1-8b-templateA/receipt.json` | PASS | 98 | `71da94fe83f68630d1dc99f393f479cbe9f8c973779a9b94c6893e6c915a112b` |
+| template B | `qualification/llama3.1-8b-templateB/receipt.json` | PASS | 98 | `6aa87224ead481eec113a1bc0bdd73c6718bc7183f69a97acd355f3c390c52c2` |
+
+What the receipts say, in the order of the standard's item 7:
+
+- **Passes 2 to 5 are identical position by position**, in all three loads, under both templates: 6 positions, 0 differing.
+- **The same positions are identical across loads**: 0 differing.
+- **The warm-up reply is identical across loads**: `READY` three times out of three, both templates.
+- **The open-sampling control diverges**: 5 distinct replies out of 5, both configurations.
+- **No hardware event after the window start**, per the gate receipt of section 2.
+
+The first call differs from the later ones, and the standard says that is the object of measurement rather than a fault. It
+is recorded per position: under template A, 3 of 18 (position 2 in each load, a generation); under template B, 6 of 18
+(positions 2 and 6 in each load, a generation and a verification). The warm-up itself, which is the actual first call after
+each load, reproduced exactly; the difference appears one request later. The record states the count and does not interpret
+it.
+
+### Two defects in the qualification itself, found and fixed before it passed
+
+1. **The position list was not distinct.** It was projected from every pass-2 call, and pass 2 occurs once per load, so
+   each position was compared three times and the receipt reported 18 positions instead of 6 and three times the first-call
+   differences. The verdicts were unaffected; the counts were. Fixed in `342ff6e`; the receipts above are from that commit.
+2. **The open-sampling control used one fixed seed for all five requests.** With one seed the five requests ask the server
+   for the same sample five times, so the control measured determinism rather than whether sampling is open. It returned 2
+   distinct replies out of 5 and passed on a weak signal. The seed now varies per request (`base + i * 7919`), and the
+   control returns 5 of 5. Fixed in `31448b6`.
+
+A third defect was in the control's prompt, not its seed: the first version asked for the single word READY, which cannot
+diverge however open the sampling is. Fixed before the first full run; section 1 records it.
 
 ## 6 Stage 2: the difficulty pilot
 
-Pending. Stage 2 generates on all 422 tasks at three temperatures and needs no verifier; it is the stage that measures how
-often the first candidate is usable and how often distinct candidates arise.
+Running. 422 tasks, three temperatures (0, 0.4, 0.8), greedy at the first, one candidate per task and temperature, the
+oracle alone deciding usability. It is resumable: a task whose row is on disk is not generated again. `pilot.jsonl` holds
+the candidate code, its SHA-256, the oracle outcome, the timing and the token counts; `summary.json` gives the usable share
+per temperature and the histogram of distinct candidates.
