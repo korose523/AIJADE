@@ -87,6 +87,14 @@ public sealed record RqcCliConfig
     public string? ResumeFrom { get; init; }
 
     public string? PublicBankPath { get; init; }
+
+    /// <summary>
+    /// Stage 4's selection: a file of task ids, one per line. The run then draws its balanced allocation from those tasks
+    /// only, which is what makes N = 73 the number the estimates are computed on. The file's SHA-256 enters the fingerprint,
+    /// because a different task set is a different experiment.
+    /// </summary>
+    public string? TaskIdsPath { get; init; }
+    public string? TaskIdsSha256 { get; init; }
     public string? PublicBankManifestSha256 { get; init; }
     public string? RequestPolicyPath { get; init; }
     public string? RequestPolicySha256 { get; init; }
@@ -100,18 +108,27 @@ public sealed record RqcCliConfig
 
     public string RunId => $"rq-c-s{Seed}-{WireName.Of(Backend)}-t{Trials}-r{Rounds}" + (Temperature != 0 ? $"-T{JsFormat.Number(Temperature)}" : "") + (Inert ? "-INERT" : "")
         + (PublicBankPath is null ? "" : $"-bank-{(PublicBankManifestSha256 ?? PublicBenchBank.FileSha256(PublicBankPath))[..12]}")
+        + (TaskIdsPath is null ? "" : $"-sel-{(TaskIdsSha256 ?? PublicBenchBank.FileSha256(TaskIdsPath))[..12]}")
         + (RequestPolicyPath is null ? "" : $"-policy-{(RequestPolicySha256 ?? PublicBenchBank.FileSha256(RequestPolicyPath))[..12]}");
 
     internal RqcCliConfig PinPublicBank()
     {
-        if (PublicBankPath is null && RequestPolicyPath is null)return this;
+        var pinned = this;
+        if (TaskIdsPath is not null)
+        {
+            var selected = PublicBenchBank.FileSha256(TaskIdsPath);
+            if (TaskIdsSha256 is not null && TaskIdsSha256 != selected)
+                throw new InvalidDataException("The task selection changed after configuration.");
+            pinned = pinned with { TaskIdsPath = Path.GetFullPath(TaskIdsPath), TaskIdsSha256 = selected };
+        }
+        if (PublicBankPath is null && RequestPolicyPath is null)return pinned;
         var digest = PublicBankPath is null ? null : PublicBenchBank.FileSha256(PublicBankPath);
         if (PublicBankManifestSha256 is not null && PublicBankManifestSha256 != digest)
             throw new InvalidDataException("The public-bank manifest changed after configuration.");
         var policy = RequestPolicyPath is null ? null : PublicBenchBank.FileSha256(RequestPolicyPath);
         if (RequestPolicySha256 is not null && RequestPolicySha256 != policy)
             throw new InvalidDataException("The request policy changed after configuration.");
-        return this with { PublicBankPath = PublicBankPath is null ? null : Path.GetFullPath(PublicBankPath), PublicBankManifestSha256 = digest,
+        return pinned with { PublicBankPath = PublicBankPath is null ? null : Path.GetFullPath(PublicBankPath), PublicBankManifestSha256 = digest,
             RequestPolicyPath = RequestPolicyPath is null ? null : Path.GetFullPath(RequestPolicyPath), RequestPolicySha256 = policy };
     }
 
@@ -150,6 +167,7 @@ public sealed record RqcCliConfig
                 "--num-ctx" => cfg with { NumCtx = Int() },
                 "--verify-template" => cfg with { VerifyTemplate = Next() },
                 "--public-bank" => cfg with { PublicBankPath = Next() },
+                "--task-ids" => cfg with { TaskIdsPath = Next() },
                 "--request-policy" => cfg with { RequestPolicyPath = Next() },
                 _ => throw new ArgumentException($"Unknown argument: {a}"),
             };
@@ -207,6 +225,8 @@ public sealed record RqcCliConfig
             c["numCtx"] = ctx;
         if (VerifyTemplate != "A")
             c["verifyTemplate"] = VerifyTemplate;
+        if (TaskIdsPath is not null)
+            c["taskIdsSha256"] = TaskIdsSha256 ?? PublicBenchBank.FileSha256(TaskIdsPath);
         if (PublicBankPath is not null)
         {
             c["publicBankManifestSha256"] = PublicBankManifestSha256 ?? PublicBenchBank.FileSha256(PublicBankPath);
@@ -376,6 +396,19 @@ public static class RqcRunner
         if (publicBank is not null || requestPolicy is not null)
         {
             var tasks = publicBank is not null ? publicBank.Entries.Select(entry => publicBank.ReadTask(entry.TaskId)).ToArray() : Bench.Tasks;
+            if (cfg.TaskIdsPath is { } idsPath)
+            {
+                // stage 4's selection: the allocation is drawn from these tasks only
+                var ids = File.ReadAllLines(idsPath).Select(l => l.Trim()).Where(l => l.Length > 0).ToArray();
+                var known = tasks.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
+                var missing = ids.Where(id => !known.Contains(id)).Take(5).ToList();
+                if (missing.Count > 0)
+                    throw new InvalidDataException($"The selection names tasks the bank does not hold: {string.Join(", ", missing)}");
+                var keep = ids.ToHashSet(StringComparer.Ordinal);
+                tasks = tasks.Where(t => keep.Contains(t.Id)).ToArray();
+                if (tasks.Count < cfg.Tasks)
+                    throw new InvalidDataException($"The selection holds {tasks.Count} tasks, fewer than the {cfg.Tasks} slots of one trial.");
+            }
             allocatedTasks = TaskAllocation.Balanced(tasks, cfg.Trials, cfg.Tasks, cfg.Seed);
             if (requestPolicy is not null)
                 visibleByTask = tasks.ToDictionary(task => task.Id, task => requestPolicy.Exposure.ForTask(task), StringComparer.Ordinal);
@@ -637,6 +670,13 @@ public static class RqcRunner
         }
         foreach (var key in new[] { "analysisUnit", "nSkills", "nExecutions" })
             summary[key] = analysis[key]?.DeepClone();
+        if (cfg.TaskIdsPath is not null)
+            summary["taskSelection"] = new JsonObject
+            {
+                ["path"] = cfg.TaskIdsPath, ["sha256"] = cfg.TaskIdsSha256,
+                ["tasks"] = File.ReadAllLines(cfg.TaskIdsPath).Count(l => l.Trim().Length > 0),
+                ["note"] = "stage 4 of the P2-A plan: the balanced allocation is drawn from these tasks only",
+            };
         summary["fingerprint"] = cfg.Fingerprint();
         summary["gitHash"] = gitHash ?? GitHash();
         if ((string?)summary["gitHash"] == "unknown")
