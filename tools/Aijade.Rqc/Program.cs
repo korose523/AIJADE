@@ -19,6 +19,15 @@ try
         Console.Out.WriteLine($"receipt: {dir}/receipt.json");
         return pass ? 0 : 1;
     }
+    if (args.Length > 0 && args[0] == "pilot")
+    {
+        var pilot = PilotOptions.Parse(args[1..]);
+        var (dir, pilotSummary) = await Pilot.RunAsync(pilot, log: Console.Out);
+        Console.Out.WriteLine($"tasks={pilotSummary["tasksRecorded"]} generations={pilotSummary["generations"]}");
+        Console.Out.WriteLine($"allUsable={pilotSummary["allUsable"]} noneUsable={pilotSummary["noneUsable"]}");
+        Console.Out.WriteLine($"artifacts: {dir}/{{pilot.jsonl,summary.json}}");
+        return 0;
+    }
     var cfg = RqcCliConfig.Parse(args);
     var (outDir, summary) = await RqcRunner.RunAsync(cfg, log: Console.Out);
     Console.Out.WriteLine($"runId={cfg.RunId} fingerprint={cfg.Fingerprint()} mode={summary["mode"]}");

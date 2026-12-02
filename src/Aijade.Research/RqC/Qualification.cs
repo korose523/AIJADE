@@ -39,6 +39,9 @@ public sealed record QualificationOptions
     public int TimeoutMs { get; init; } = 3_600_000;
     public int OpenSamplingRequests { get; init; } = 5;
 
+    /// <summary>Run only the open-sampling control, writing a supplementary record beside the receipt.</summary>
+    public bool OpenSamplingOnly { get; init; }
+
     /// <summary>Sampling seed the run hands to the server (same derivation as <see cref="RqcCliConfig.SamplingSeed"/>).</summary>
     public uint SamplingSeed => unchecked((Seed ^ 0x9E3779B9u) * 0x85EBCA6Bu);
 
@@ -69,6 +72,7 @@ public sealed record QualificationOptions
                 "--seed" => o with { Seed = uint.Parse(Next(), CultureInfo.InvariantCulture) },
                 "--timeout-ms" => o with { TimeoutMs = Int() },
                 "--open-sampling-requests" => o with { OpenSamplingRequests = Int() },
+                "--open-sampling-only" => o with { OpenSamplingOnly = true },
                 _ => throw new ArgumentException($"Unknown argument: {a}"),
             };
         }
@@ -231,6 +235,37 @@ public static class Qualification
         var digest = await OllamaBackend.DigestAsync(client, o.BaseUrl, o.Model, ct).ConfigureAwait(false);
         log?.WriteLine($"[qualification] {o.ConfigurationId}  server {version ?? "?"}  digest {digest ?? "?"}  sequence {sequence.Count} positions");
 
+        if (o.OpenSamplingOnly)
+        {
+            // A supplementary record: the control alone, with the seed varying per request, written beside the receipt so
+            // that the reading which first passed on a fixed seed is not the only one on file.
+            await UnloadAsync(client, o, ct).ConfigureAwait(false);
+            var only = new JsonArray();
+            var distinct = new HashSet<string>(StringComparer.Ordinal);
+            for (var i = 0; i < o.OpenSamplingRequests; i++)
+            {
+                var seed = (int)(o.SamplingSeed + (uint)i * 7919u);
+                var reply = await ChatAsync(client, o, OpenSamplingPrompt, 1, seed, 32_768, o.MaxReplyTokens, null, ct).ConfigureAwait(false);
+                distinct.Add(reply.Content);
+                only.Add(new JsonObject { ["seed"] = seed, ["reply"] = reply.Content, ["chars"] = reply.Content.Length, ["durationMs"] = reply.DurationMs });
+                log?.WriteLine($"  open-sampling {i + 1}/{o.OpenSamplingRequests} seed {seed} {reply.Content.Length} chars {reply.DurationMs} ms");
+            }
+            await UnloadAsync(client, o, ct).ConfigureAwait(false);
+            var doc = new JsonObject
+            {
+                ["schema"] = "aijade.p2-a.open-sampling.v1",
+                ["model"] = o.Model, ["serverVersion"] = version, ["modelDigest"] = digest,
+                ["temperature"] = 1, ["topK"] = 40, ["topP"] = 0.95, ["numCtx"] = 32_768, ["warmUp"] = false,
+                ["promptSha256"] = Sha256(OpenSamplingPrompt), ["requests"] = o.OpenSamplingRequests,
+                ["seedBase"] = o.SamplingSeed, ["seedRule"] = "base + i * 7919",
+                ["replies"] = only, ["distinctReplies"] = distinct.Count, ["passed"] = distinct.Count > 1,
+                ["gitHash"] = RqcRunner.GitHash(),
+                ["at"] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+            };
+            await File.WriteAllTextAsync(Path.Combine(dir, "open-sampling.json"), doc.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }) + "\n", ct).ConfigureAwait(false);
+            return (dir, doc, distinct.Count > 1);
+        }
+
         for (var load = 1; load <= o.Loads; load++)
         {
             var resident = await UnloadAsync(client, o, ct).ConfigureAwait(false);
@@ -260,10 +295,13 @@ public static class Qualification
         }
 
         // Open-sampling control: the only passing condition is that the replies differ.
+        // The seed varies per request. With one fixed seed the five requests ask the server for the same sample five
+        // times, so the control measures the server's determinism rather than whether sampling is open; the substrate
+        // tool's control varies its seeds for the same reason.
         var open = new List<string>();
         for (var i = 0; i < o.OpenSamplingRequests; i++)
         {
-            var reply = await ChatAsync(client, o, OpenSamplingPrompt, 1, null, 32_768, o.MaxReplyTokens, null, ct).ConfigureAwait(false);
+            var reply = await ChatAsync(client, o, OpenSamplingPrompt, 1, (int)(o.SamplingSeed + (uint)i * 7919u), 32_768, o.MaxReplyTokens, null, ct).ConfigureAwait(false);
             open.Add(reply.Content);
             Record(new QualificationCall(0, 0, i + 1, "open-sampling", null, Sha256(OpenSamplingPrompt), OpenSamplingPrompt.Length,
                 reply.Content, reply.DurationMs, reply.PromptTokens, reply.ReplyTokens, reply.DoneReason, false));
