@@ -279,3 +279,46 @@ dotnet tools\Aijade.Rqc\bin\Release\net10.0\Aijade.Rqc.dll --backend ollama --mo
 
 The service is not a Windows service and does not come back by itself after a reboot; it is started with the four
 `OLLAMA_*` variables the qualification receipt records, on port 11500.
+
+## 11 After the reboot of 7 December: re-qualified, and the main run started
+
+The machine came back at **10:49:37**. Its boot logged the usual WHEA 17 eighteen seconds later, at 10:49:55, which is
+now the window start, and the gate passes on it: no event sits after it.
+
+| Time | Receipt | Verdict | What it found |
+|---|---|---|---|
+| 10:45:56 | `W4-main-run-A-20261207-104556` | FAIL | the `nvlddmkm` 153 of 2 December, after the old window start |
+| 10:51:53 | `W4-main-run-A-20261207-105153` | FAIL | `copilotapp.exe` 266.1 MiB; a client connected to 11500 |
+| 10:53:06 | `W4-main-run-A-20261207-105306` | PASS | — |
+| 10:57:05 | `W4-main-run-A-20261207-105705` | PASS | — |
+| 11:01:09 | `W4-main-run-A-20261207-110109` | PASS | the receipt the run started on |
+
+**Two of the failures were mine, not the machine's.** The 10:51:53 receipt is the more useful of the two. It found
+`copilotapp.exe` holding 266.1 MiB, which is a real co-tenant above the threshold and was closed — nine processes, after
+which the card held 459 MiB. It also found "a client is already connected to port 11500 (powershell, pid 8756)", and that
+was the qualification script itself: `Invoke-RestMethod` pools its connection, so a script that unloads the model and then
+runs the gate in the same process fails the gate's own client check. Every call in `post-reboot-20261207.ps1` now passes
+`-DisableKeepAlive`. This is worth knowing about the gate: it cannot be run from the same process that has just talked to
+the service.
+
+The other self-inflicted failure never reached the gate. The first attempt built the qualification's output path from the
+model name, `llama3.1:8b`, and a colon is not legal in a Windows path, so both qualifications died with
+`cannot create directory`. The path is now the parent directory and the command appends the configuration id, which is
+where the colon becomes a dash — the layout the 2 December receipts have.
+
+**The qualification, re-taken on the new boot.** Both templates PASS: within-load identical, across-loads identical,
+first-call differences 3 of 18 under template A and 6 of 18 under B, open sampling 5 of 5 distinct, commit `0d272c1`.
+
+| Configuration | Receipt SHA-256 | Within load | Across loads | First-call differences | Open sampling |
+|---|---|---|---|---|---|
+| `llama3.1:8b`, template A | `43ca917442e716325a4f97847d1e307206147a16ba76565c6273908db671849d` | identical | identical | 3 of 18 | 5 of 5 |
+| `llama3.1:8b`, template B | `b7a5140a378cf536618375ff6097a3867c03d2b31bf120cdee4795906ca63883` | identical | identical | 6 of 18 | 5 of 5 |
+
+These are the same numbers as the 2 December qualification, on a different boot and a fresh set of loads, which is the
+point of taking it again: the device behaves as it did, so the 2 December result was not a property of that boot.
+
+**The runs.** `run-main-20261207.ps1` runs the two templates in order and takes a fresh gate receipt before each, because
+the fifteen-minute rule applies to each run and a receipt three hours old would not satisfy it. Before each run it unloads
+the model, so the run's first call is the first call after a load. Template A started at 11:01:15 on receipt
+`01992493cdea774a38fbdbdceec86d22c318c55f455abace119965bc111d1925`; its first line in `calls.jsonl` is a generation with
+`warmUp: false`.
