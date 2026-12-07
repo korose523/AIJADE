@@ -322,3 +322,50 @@ the fifteen-minute rule applies to each run and a receipt three hours old would 
 the model, so the run's first call is the first call after a load. Template A started at 11:01:15 on receipt
 `01992493cdea774a38fbdbdceec86d22c318c55f455abace119965bc111d1925`; its first line in `calls.jsonl` is a generation with
 `warmUp: false`.
+
+## 12 Template A: the primary measure, and the target met
+
+Template A finished at 15:59:24 after 298 minutes, exit 0: 11,760 steps, 4,847 skills, four cells of 2,940 steps each.
+The runner's own degeneracy line reads `806/2495 regenerations recovered with changed code (959 recovered in all)`. Its
+run id is `rq-c-s42-ollama-t49-r5-bank-5592614a78d6-sel-942ee5619c56`, and the selected task list it pinned is
+`942ee5619c56ae0704fcba9fa2659d4e39c0a00d1844394d90743e9fcaedbe5a` over 73 tasks, which is the file stage 4 froze.
+
+**The measure the plan designates.** "the false-pass rate (`hallucinationRate`) of the main model with template A,
+self-verification on and feedback on, with a task-clustered 95% interval", and "Target: larger half-width
+max(estimate − lower, upper − estimate) of that interval at most 0.15". In this run that cell is `sv1-ef1`, and the rate
+is the share of skills that are not usable and that the verifier nevertheless passed:
+
+| Cell | False pass / not usable | Rate | Task-clustered 95% BCa | Larger half-width |
+|---|---|---|---|---|
+| **`sv1-ef1` (designated)** | **185 / 933** | **0.198** | **[0.106, 0.326]** | **0.128** |
+| `sv1-ef0` | 114 / 871 | 0.131 | [0.071, 0.220] | 0.089 |
+| `sv0-ef0` | 0 / 0 | undefined | — | — |
+| `sv0-ef1` | 0 / 0 | undefined | — | — |
+
+**0.128 ≤ 0.15: the target is met.** The numbers come from `Aijade.Experiments p2-models --run <template A>`, whose
+output is at `.research/runs/p2a-department-20261202/p2-models-templateA.json` (SHA-256
+`2747a0fadd452ea9b31331ce683d59d354b21fae3290a54993d4602b960e7d13`); the four cells and the pooled statistics are
+extracted from it, not retyped, into `experiments/p2-a/department-20261202/templateA-cell-diagnostics.json`.
+
+**Stage 3 said the opposite, and stage 3 was wrong.** Its recommendation records an expected half-width of 0.185 and
+states that 0.15 "is not reachable on this frame", calling the plan's "target missed" branch "the honest outcome". That
+was a prediction from a square-root rule applied to the anchor's 0.421 — itself an interval over 5 tasks — and the run
+does not bear it out. The prediction is left in `stage3-recommendation.md` as written, because deleting a forecast that
+failed is the thing this record is supposed to prevent; this paragraph is its correction. Two things separate the
+prediction from the result and only one of them is about the model: the anchor's half-width came from five carrying
+tasks, and the rule assumes that per-task variance transfers, which it did not; and the estimate here sits near 0.20
+rather than the anchor's 0.34. The run has 73 tasks, 45 of which have at least one failed execution in this cell, and
+40 to 45 slots per task against the q = 8 the design requires. Those 45 are not the design's "tasks carrying an unusable
+skill" and I do not treat them as that count; they are reported because they are the only task-level count the run's own
+records give directly.
+
+**Two cells cannot carry this measure at all, and that is a property of the measure.** `hallucinationRate` is defined on
+skills that carry a self-verdict, and with self-verification off no skill gets one: 0 of 588 skills in `sv0-ef0` and 0 of
+781 in `sv0-ef1`. The 2×2 therefore yields this measure in the two self-verification-on cells only, and any reading of
+the four cells as a complete factorial on false passes would be reading two empty cells as zeros. What the two sv0 cells
+do support is the execution-level outcome and the usable share, which the summary reports.
+
+**Template B is running.** It passed its own gate at 15:59:53 on receipt
+`9797f01d5ce3561fb7444112a9db6ed20ba8d16d055b2ab30d05c5f8a0bac4d6` and started at 15:59:59. Its result is added
+here when it finishes; the plan designates template A as the primary measure, so B is the second condition of the same
+design and not a second chance at the target.
