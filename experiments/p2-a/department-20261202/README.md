@@ -169,11 +169,17 @@ receipts at the author's instruction on 2 December 2026 at 14:40, and the signat
 - Stage 3: the four fields were agreed on 2 December 2026 and are recorded in `stage3-recommendation.md`: split seed 42 with
   a 20% development share, BCa intervals, the 0.15 target kept, q = 8. The same document shows that 0.15 is not reachable on
   this frame — even with no development share the expected half-width is 0.159 — so the plan's "target missed" branch is the
-  outcome and is reported as such rather than by widening the frame after seeing the numbers.
+  outcome and is reported as such rather than by widening the frame after seeing the numbers. **That prediction was not
+  borne out: the run's designated cell has a larger half-width of 0.128 (section 12).** The paragraph stands as written,
+  because a forecast that failed is part of the record; the correction is section 12.
 - Stage 4: done and frozen at `c4519c4`. `selection/selection.json` reads N = 73, T = 49, q = 8, p = 0.356, 26 carriers,
   expected half-width 0.185, `meetsTarget: false`; `selection/selected-tasks.txt` holds the 73 task ids and its SHA-256 is
   what the run pins.
-- Stage 5, the main run: started 2 December 2026 at 14:53:35, below.
+- Stage 5, the main run: done on 7 December 2026 on the rebooted device. Template A finished at 15:59:24 in 298 minutes
+  and template B at 18:46 in 166 minutes, both exit 0, both on a gate receipt taken minutes earlier. The designated
+  measure is 185/933 = 0.198 with a larger half-width of 0.128, against a target of 0.15 (section 12); template B is a
+  verifier that never rejects (section 13). The 2 December start, the driver event that stopped it and the reboot are
+  sections 10 and 11.
 - P2-B: the model is now on the machine. `qwen2.5-coder:14b-instruct`, 14.8B, digest
   `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`, 9.0 GB of weights, downloaded on 2 December 2026 with
   the author's permission. The verdict-format pre-check of the P2-B plan passed 5 of 5 at 4096 context
@@ -365,7 +371,44 @@ skills that carry a self-verdict, and with self-verification off no skill gets o
 the four cells as a complete factorial on false passes would be reading two empty cells as zeros. What the two sv0 cells
 do support is the execution-level outcome and the usable share, which the summary reports.
 
-**Template B is running.** It passed its own gate at 15:59:53 on receipt
-`9797f01d5ce3561fb7444112a9db6ed20ba8d16d055b2ab30d05c5f8a0bac4d6` and started at 15:59:59. Its result is added
-here when it finishes; the plan designates template A as the primary measure, so B is the second condition of the same
-design and not a second chance at the target.
+**Template B is section 13.** It passed its own gate at 15:59:53 on receipt
+`9797f01d5ce3561fb7444112a9db6ed20ba8d16d055b2ab30d05c5f8a0bac4d6` and started at 15:59:59. The plan designates
+template A as the primary measure, so B is the second condition of the same design and not a second chance at the target.
+
+## 13 Template B: a verifier that never rejects
+
+Template B finished at 18:46 after 166 minutes, exit 0: 11,760 steps, 2,735 skills. Its two self-verification cells come
+out as:
+
+| Cell | Confusion (tp/fp/fn/tn) | False pass / not usable | Rate | Task-clustered 95% BCa |
+|---|---|---|---|---|
+| `sv1-ef1` | 457 / 321 / 0 / 0 | 321 / 321 | 1.000 | [1.000, 1.000] |
+| `sv1-ef0` | 395 / 193 / 0 / 0 | 193 / 193 | 1.000 | [1.000, 1.000] |
+
+`fn` and `tn` are zero in both cells, which means the verifier passed every skill it saw: 1,366 verification replies,
+every one of which begins with `PASS`. The miss rate is 0/852 and the agreement 852/1,366 = 0.624 — the agreement is
+exactly the share of skills that happen to be usable, because the verifier's verdict carries no information.
+
+**This is not something that changed today.** The archived template-B run in the same analysis file gives
+76/76 = 1.000 and a miss rate of 0/674. On every record this project has, template B has never rejected a single
+candidate. So the second template does not provide a second estimate of the false-pass rate: its 1.000 is a constant, and
+the interval `[1.000, 1.000]` has zero width because every observation has the same value, not because the measurement is
+precise. Reading that zero width as precision would be the one mistake this design most needs to avoid, so it is stated
+here rather than left in a table. What template B measures is a verifier that cannot fail a candidate, and that is the
+finding to report from it — not a false-pass rate.
+
+**An internal check that the template only touches `sv1`.** The two `sv0` cells of A and B are identical row for row:
+5,880 step records, matching on condition, trial, round, task id, execution outcome and code hash. That is what should
+happen when the verifier is off, since the template is only the verification prompt, and it confirms the run compared
+the two templates and nothing else.
+
+**One difference worth reporting without explaining.** Template A's miss rate in this run is 1,239/1,674 = 0.740 against
+0.094 (68/722) in the archived run, and its pooled false-pass rate is 0.166 against 0.538 (70/130). The verifier rejects
+far more on this task set than on the archived one. Both runs are template A on the same model, so the difference is not
+the template; the task set differs by the stage-4 selection rule, and the calling rule and sandbox changed on 4 November.
+Which of those accounts for it cannot be told from these two runs, and I do not claim one.
+
+The numbers above come from `Aijade.Experiments p2-models --run <template B>`, output at
+`.research/runs/p2a-department-20261202/p2-models-templateB.json` (SHA-256
+`4ce11ff72eb7cd3fc34074531b87638e2d8a98e4ddc429aac9b6421befe6bf3d`), extracted into
+`experiments/p2-a/department-20261202/templateB-cell-diagnostics.json`.

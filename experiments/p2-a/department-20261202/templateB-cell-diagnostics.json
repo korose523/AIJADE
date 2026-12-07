@@ -1,0 +1,262 @@
+{
+ "schema": "aijade.p2-a.cell-diagnostics.v1",
+ "source": {
+  "file": "p2-models-templateB.json",
+  "sha256": "4ce11ff72eb7cd3fc34074531b87638e2d8a98e4ddc429aac9b6421befe6bf3d",
+  "command": "Aijade.Experiments p2-models --run <template B run dir>"
+ },
+ "runId": "rq-c-s42-ollama-t49-r5-bank-5592614a78d6-sel-942ee5619c56",
+ "cells": {
+  "sv0-ef0": {
+   "n": 0,
+   "tasks": 0,
+   "confusion": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   },
+   "usableShare": null,
+   "hallucinationRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   },
+   "missRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   },
+   "agreement": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   }
+  },
+  "sv0-ef1": {
+   "n": 0,
+   "tasks": 0,
+   "confusion": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   },
+   "usableShare": null,
+   "hallucinationRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   },
+   "missRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   },
+   "agreement": {
+    "numerator": 0,
+    "denominator": 0,
+    "estimate": null
+   }
+  },
+  "sv1-ef0": {
+   "n": 588,
+   "tasks": 73,
+   "confusion": {
+    "tp": 395,
+    "fp": 193,
+    "fn": 0,
+    "tn": 0
+   },
+   "usableShare": 0.6717687074829932,
+   "hallucinationRate": {
+    "numerator": 193,
+    "denominator": 193,
+    "estimate": 1,
+    "wilson95": [
+     0.9804845033982735,
+     0.9999999999999999
+    ],
+    "taskBootstrap95": [
+     1,
+     1
+    ],
+    "taskBootstrapBca95": [
+     1,
+     1
+    ]
+   },
+   "missRate": {
+    "numerator": 0,
+    "denominator": 395,
+    "estimate": 0,
+    "wilson95": [
+     0,
+     0.009631543400860735
+    ],
+    "taskBootstrap95": [
+     0,
+     0
+    ],
+    "taskBootstrapBca95": [
+     0,
+     0
+    ]
+   },
+   "agreement": {
+    "numerator": 395,
+    "denominator": 588,
+    "estimate": 0.6717687074829932,
+    "wilson95": [
+     0.632806607230535,
+     0.7085010132300291
+    ],
+    "taskBootstrap95": [
+     0.5619694397283531,
+     0.7694915254237288
+    ],
+    "taskBootstrapBca95": [
+     0.5602716468590832,
+     0.7687074829931972
+    ]
+   }
+  },
+  "sv1-ef1": {
+   "n": 778,
+   "tasks": 73,
+   "confusion": {
+    "tp": 457,
+    "fp": 321,
+    "fn": 0,
+    "tn": 0
+   },
+   "usableShare": 0.5874035989717223,
+   "hallucinationRate": {
+    "numerator": 321,
+    "denominator": 321,
+    "estimate": 1,
+    "wilson95": [
+     0.9881743579325122,
+     1
+    ],
+    "taskBootstrap95": [
+     1,
+     1
+    ],
+    "taskBootstrapBca95": [
+     1,
+     1
+    ]
+   },
+   "missRate": {
+    "numerator": 0,
+    "denominator": 457,
+    "estimate": 0,
+    "wilson95": [
+     0,
+     0.008335749197835897
+    ],
+    "taskBootstrap95": [
+     0,
+     0
+    ],
+    "taskBootstrapBca95": [
+     0,
+     0
+    ]
+   },
+   "agreement": {
+    "numerator": 457,
+    "denominator": 778,
+    "estimate": 0.5874035989717223,
+    "wilson95": [
+     0.5524634848045257,
+     0.6214848246201731
+    ],
+    "taskBootstrap95": [
+     0.48116646415552855,
+     0.7013698630136986
+    ],
+    "taskBootstrapBca95": [
+     0.47524397317650313,
+     0.6961398329169588
+    ]
+   }
+  }
+ },
+ "pooled": {
+  "hallucinationRate": {
+   "numerator": 514,
+   "denominator": 514,
+   "estimate": 1,
+   "wilson95": [
+    0.9925817858820294,
+    1
+   ],
+   "taskBootstrap95": [
+    1,
+    1
+   ],
+   "taskBootstrapBca95": [
+    1,
+    1
+   ]
+  },
+  "missRate": {
+   "numerator": 0,
+   "denominator": 852,
+   "estimate": 0,
+   "wilson95": [
+    0,
+    0.004488516863844689
+   ],
+   "taskBootstrap95": [
+    0,
+    0
+   ],
+   "taskBootstrapBca95": [
+    0,
+    0
+   ]
+  },
+  "agreement": {
+   "numerator": 852,
+   "denominator": 1366,
+   "estimate": 0.623718887262079,
+   "wilson95": [
+    0.5977150929570533,
+    0.6490287895729633
+   ],
+   "taskBootstrap95": [
+    0.5158116654954322,
+    0.7310924369747899
+   ],
+   "taskBootstrapBca95": [
+    0.5118727441300677,
+    0.728192308560375
+   ]
+  },
+  "falseDiscoveryRate": {
+   "numerator": 514,
+   "denominator": 1366,
+   "estimate": 0.3762811127379209,
+   "wilson95": [
+    0.35097121042703666,
+    0.40228490704294667
+   ],
+   "taskBootstrap95": [
+    0.2689075630252101,
+    0.48418833450456783
+   ],
+   "taskBootstrapBca95": [
+    0.27180769143962424,
+    0.4881272558699322
+   ]
+  },
+  "falseOmissionRate": {
+   "numerator": 0,
+   "denominator": 0,
+   "estimate": null
+  }
+ }
+}
