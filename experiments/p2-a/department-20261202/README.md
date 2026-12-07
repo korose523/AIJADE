@@ -507,3 +507,19 @@ against this record:
 | `candidates.jsonl` | `782016ba80fc06fd208705bb967822aeaaa3a1a101b4b07da0986c3c44fc6315` | `4cbcfbd205c41929fba2d8c5eb215c16ace926b63ce7737e14131228f2364ba1` |
 | `calls.jsonl` | `f70c1813f46b39c34f9fb4e1c5f11a2b0d7dfdfdc268443335198387974bbfe9` | `38d402ed9e070679f73de2e8a7c5bea7465530940c00863e6bb762f82aad0cca` |
 | `differential.json` | `420020dd110c48398c52aafd2f11e788bbbfe75626315826cc2feb645b7a88a6` | `b1050abc20981b6e588e1bc7fd6793c74f11122bb13246b1e56b858c75f47170` |
+
+## 15 Where the result is reported, and what the writing side still owes
+
+The result is written into the dissertation at Section 5.10.1, and into the P2 drafts' §8.4 in both languages, in `docs`
+commit `b000402`. It is not in 5.6: the findings there are measurements on the archived 44-task bench, and a rate from a
+different task set has no place beside them. Every number in those passages is a `p2run.*` placeholder filled by
+`_工具/facts.py`'s `p2a_main_run()` from the files of section 14, so none was typed into a manuscript.
+
+Because the author's review of the ported cases is still `PENDING`, both passages report the result as one whose cases are
+not independently human-reviewed, with the size of the differential disagreement beside it (56 of 164 test-passing
+candidates in A, 30 of 80 in B). If the review is done later, those sentences are to be replaced with its date, scope and
+dispositions, not deleted.
+
+The rebuild has not been run. `facts.py` needs `os.O_NOFOLLOW` and the manifests pinned by sha256, which a Windows
+checkout cannot reproduce, so `render.py` and the three builders still have to run on macOS with `AIJADE_NEXT` pointing at
+this worktree.
