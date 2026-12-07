@@ -7,6 +7,15 @@ This record lists every code change, the gate receipt, the qualification receipt
 No host name, allocation name or personal name of a department member appears in this record. The gate receipt does carry
 the machine name and is therefore retained here, not published.
 
+**Where it stands, 7 December 2026.** Stage 5 is done. Template A's designated cell — self-verification on, feedback on —
+has a false-pass rate of 185/933 = 0.198 with a task-clustered 95% BCa interval of [0.106, 0.326], a larger half-width of
+0.128 against the plan's target of 0.15: **the target is met**, and stage 3's forecast that it could not be is corrected in
+section 12 rather than deleted. Template B passes every candidate it sees, as it has on every earlier record, so it
+supplies no second estimate (section 13). Three things remain and none of them is mine: the author's review of the ported
+test cases, which the plan puts before any model output and which the bank's manifest still marks `PENDING` (section 4,
+item 4); the four `[DECIDE WITH ADVISOR]` fields and the approval record's signature line; and the plan's PDF and the
+supervisor's two replies.
+
 ## 1 Code changes, in the order the standard fixes
 
 All four are in `e4c78ba`, written after the standard was pushed and before any model was called for P2-A.
