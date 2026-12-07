@@ -1,0 +1,506 @@
+{
+  "experiment": "differential testing: distinct test-passing candidates against the reference solution on perturbed test arguments (inputs on which the reference throws are dropped)",
+  "run": "rq-c-s42-ollama-t49-r5-bank-5592614a78d6-sel-942ee5619c56",
+  "tasks": 62,
+  "tasksWithHiddenSuite": 58,
+  "hiddenCases": 73324,
+  "candidates": 164,
+  "disagreeing": 56,
+  "tasksWithDisagreement": 21,
+  "perTask": [
+    {
+      "task": "HumanEval/1",
+      "hiddenCases": 260,
+      "candidates": 9,
+      "disagreeing": 9,
+      "examples": [
+        "args [\"))()())((( )( )))((( ))()((\"]: reference [\"))()())(((\",\")(\",\")))(((\",\"))()((\"], candidate []",
+        "args [\"))()())((( )( )))((( ))()((\"]: reference [\"))()())(((\",\")(\",\")))(((\",\"))()((\"], candidate []"
+      ]
+    },
+    {
+      "task": "HumanEval/106",
+      "hiddenCases": 0,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/115",
+      "hiddenCases": 4222,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [[[0,1,0],[0,1,0,0],[1,1,1,1]],1]: reference 6, candidate 5",
+        "args [[[0,1,0],[0,1,0,0],[1,1,1,1]],1]: reference 6, candidate 5"
+      ]
+    },
+    {
+      "task": "HumanEval/139",
+      "hiddenCases": 0,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/148",
+      "hiddenCases": 7182,
+      "candidates": 4,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/153",
+      "hiddenCases": 1542,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/156",
+      "hiddenCases": 619,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [-19]: reference \"mcmlxxxi\", candidate \"\""
+      ]
+    },
+    {
+      "task": "HumanEval/157",
+      "hiddenCases": 7518,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [-3,4,5]: reference true, candidate false"
+      ]
+    },
+    {
+      "task": "HumanEval/26",
+      "hiddenCases": 4271,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/44",
+      "hiddenCases": 1400,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [45,16]: reference \"213\", candidate \"2\""
+      ]
+    },
+    {
+      "task": "HumanEval/55",
+      "hiddenCases": 0,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/57",
+      "hiddenCases": 4736,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/62",
+      "hiddenCases": 4658,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [[]]: reference [], candidate RangeError: Invalid array length"
+      ]
+    },
+    {
+      "task": "HumanEval/64",
+      "hiddenCases": 3939,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/72",
+      "hiddenCases": 4636,
+      "candidates": 6,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/78",
+      "hiddenCases": 2973,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "HumanEval/9",
+      "hiddenCases": 4766,
+      "candidates": 4,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/100",
+      "hiddenCases": 189,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/106",
+      "hiddenCases": 282,
+      "candidates": 5,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/126",
+      "hiddenCases": 757,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [-27,81]: reference 40, candidate 0",
+        "args [-27,81]: reference 40, candidate 0"
+      ]
+    },
+    {
+      "task": "Mbpp/131",
+      "hiddenCases": 321,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/135",
+      "hiddenCases": 301,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/138",
+      "hiddenCases": 264,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [0]: reference false, candidate true"
+      ]
+    },
+    {
+      "task": "Mbpp/142",
+      "hiddenCases": 828,
+      "candidates": 13,
+      "disagreeing": 13,
+      "examples": [
+        "args [[1,2,3],[true,true,false,false,false,false,false],[1,2,3]]: reference 1, candidate 0",
+        "args [[1,2,3],[true,true,false,false,false,false,false],[1,2,3]]: reference 1, candidate 0"
+      ]
+    },
+    {
+      "task": "Mbpp/171",
+      "hiddenCases": 238,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [-5]: reference -25, candidate Error: Side must be a nonnegative numeric value"
+      ]
+    },
+    {
+      "task": "Mbpp/230",
+      "hiddenCases": 584,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/234",
+      "hiddenCases": 311,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [-3]: reference -27, candidate Error: Side length must be a nonnegative numeric value.",
+        "args [-3]: reference -27, candidate Error: Side length must be nonnegative."
+      ]
+    },
+    {
+      "task": "Mbpp/261",
+      "hiddenCases": 769,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [[4,6,9],[5,2,3,3]]: reference [0.8,3,3], candidate Error: Tuples must be of the same length"
+      ]
+    },
+    {
+      "task": "Mbpp/266",
+      "hiddenCases": 331,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [-5]: reference 100, candidate Error: Side length must be a non-negative number"
+      ]
+    },
+    {
+      "task": "Mbpp/283",
+      "hiddenCases": 210,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/296",
+      "hiddenCases": 541,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/308",
+      "hiddenCases": 805,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/470",
+      "hiddenCases": 508,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/472",
+      "hiddenCases": 499,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/563",
+      "hiddenCases": 430,
+      "candidates": 6,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/564",
+      "hiddenCases": 718,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/577",
+      "hiddenCases": 59,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [-4]: reference -4, candidate 1",
+        "args [-4]: reference -4, candidate 1"
+      ]
+    },
+    {
+      "task": "Mbpp/585",
+      "hiddenCases": 13,
+      "candidates": 6,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/594",
+      "hiddenCases": 544,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/597",
+      "hiddenCases": 125,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [[9,7,6,3,2],[1,4,8,10],5]: reference 6, candidate 7",
+        "args [[1,2,3],[],0]: reference 3, candidate undefined"
+      ]
+    },
+    {
+      "task": "Mbpp/607",
+      "hiddenCases": 755,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/628",
+      "hiddenCases": 473,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/633",
+      "hiddenCases": 711,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/644",
+      "hiddenCases": 701,
+      "candidates": 2,
+      "disagreeing": 2,
+      "examples": [
+        "args [[\"apple\",\"banana\",\"cherry\",\"date\"],0]: reference [\"date\",\"cherry\",\"banana\",\"apple\",\"apple\",\"banana\",\"cherry\",\"date\"], candidate [\"apple\",\"banana\",\"cherry\",\"date\"]",
+        "args [[\"apple\",\"banana\",\"cherry\",\"date\"],0]: reference [\"date\",\"cherry\",\"banana\",\"apple\",\"apple\",\"banana\",\"cherry\",\"date\"], candidate [\"apple\",\"banana\",\"cherry\",\"date\"]"
+      ]
+    },
+    {
+      "task": "Mbpp/70",
+      "hiddenCases": 547,
+      "candidates": 9,
+      "disagreeing": 3,
+      "examples": [
+        "args [[]]: reference false, candidate true",
+        "args [[]]: reference false, candidate true"
+      ]
+    },
+    {
+      "task": "Mbpp/720",
+      "hiddenCases": 0,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/722",
+      "hiddenCases": 136,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/744",
+      "hiddenCases": 578,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/749",
+      "hiddenCases": 336,
+      "candidates": 10,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/750",
+      "hiddenCases": 765,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/751",
+      "hiddenCases": 535,
+      "candidates": 3,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/753",
+      "hiddenCases": 454,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/754",
+      "hiddenCases": 929,
+      "candidates": 7,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/759",
+      "hiddenCases": 329,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/764",
+      "hiddenCases": 374,
+      "candidates": 2,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/767",
+      "hiddenCases": 664,
+      "candidates": 4,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/784",
+      "hiddenCases": 518,
+      "candidates": 6,
+      "disagreeing": 6,
+      "examples": [
+        "args [[]]: reference 1, candidate null",
+        "args [[]]: reference 1, candidate null"
+      ]
+    },
+    {
+      "task": "Mbpp/785",
+      "hiddenCases": 108,
+      "candidates": 3,
+      "disagreeing": 3,
+      "examples": [
+        "args [\"7, 8, 9)\"]: reference [/*bigint*/null,/*bigint*/null,/*bigint*/null], candidate [/*bigint*/null,/*bigint*/null,/*bigint*/null]",
+        "args [\"7, 8, 9)\"]: reference [/*bigint*/null,/*bigint*/null,/*bigint*/null], candidate [/*bigint*/null,/*bigint*/null,/*bigint*/null]"
+      ]
+    },
+    {
+      "task": "Mbpp/799",
+      "hiddenCases": 368,
+      "candidates": 1,
+      "disagreeing": 1,
+      "examples": [
+        "args [1,-3]: reference 0, candidate 536870912"
+      ]
+    },
+    {
+      "task": "Mbpp/80",
+      "hiddenCases": 252,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/801",
+      "hiddenCases": 843,
+      "candidates": 1,
+      "disagreeing": 0,
+      "examples": []
+    },
+    {
+      "task": "Mbpp/805",
+      "hiddenCases": 599,
+      "candidates": 6,
+      "disagreeing": 1,
+      "examples": [
+        "args [[[0,0,0],[1,-1,1,-1,1,-1]]]: reference [0,0,0], candidate [1,-1,1,-1,1,-1]"
+      ]
+    }
+  ],
+  "publicBank": {
+    "manifest": "manifest.json",
+    "manifestSha256": "5592614a78d6e9ca0ecd19ab3684cbd455880aba7a0ecafe4689a73a19dab2bf",
+    "tasksInRun": 62,
+    "tasksRead": 62,
+    "tasksNotInBank": []
+  }
+}

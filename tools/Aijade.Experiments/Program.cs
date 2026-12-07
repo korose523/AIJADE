@@ -14,7 +14,7 @@ using Aijade.Research.SkillBench;
 //   aijade-experiments memory [--locomo <locomo10.json>] [--out experiments/memory]
 //   aijade-experiments growth-pilot [--out experiments/growth-pilot]     (P1 §5.8.1 mechanism-level pilot)
 //   aijade-experiments sandbox-isolation [--run <rq-c run dir>]        (P2 §4.1)
-//   aijade-experiments differential [--run <rq-c run dir>]             (P2 §7: test-passing candidates vs the reference on perturbed inputs)
+//   aijade-experiments differential [--run <rq-c run dir>] [--public-bank <manifest>]  (P2 §7: test-passing candidates vs the reference on perturbed inputs)
 //   aijade-experiments identity-a7 [--out experiments/p1/identity-a7.json]   (P1 §5.8.2 positive control)
 //   aijade-experiments p2-models [--out experiments/rq-c/p2-models.json] [--run <dir>]   (P2 §5 model-based analysis of every run; --run adds one directory)
 //   aijade-experiments memory-uncertainty [--locomo <locomo10.json>]    (P3 §5: conversation-clustered intervals of the headline contrasts)
@@ -145,7 +145,9 @@ switch (command)
     case "sandbox-isolation":
         return SandboxIsolation(Path.GetFullPath(Arg("--run") ?? Path.Combine(root, "experiments", "rq-c", "rq-c-s42-ollama-t30-r5")));
     case "differential":
-        return Differential(Path.GetFullPath(Arg("--run") ?? Path.Combine(root, "experiments", "rq-c", "redo", "rq-c-s42-ollama-t30-r5")));
+        return Differential(
+            Path.GetFullPath(Arg("--run") ?? Path.Combine(root, "experiments", "rq-c", "redo", "rq-c-s42-ollama-t30-r5")),
+            Arg("--public-bank") is { } bankPath ? Path.GetFullPath(bankPath) : null);
     case "growth-pilot":
         var pilotOut = Path.GetFullPath(Arg("--out") ?? Path.Combine(root, "experiments", "growth-pilot"));
         Directory.CreateDirectory(pilotOut);
@@ -230,7 +232,7 @@ switch (command)
 // argument fixtures the run used, and with fresh arguments per case — and counts verdicts that differ from the recorded ones,
 // plus candidates that read the clock or Math.random.
 // P2 §7: the distinct test-passing candidates of a run against hidden suites built from perturbed test arguments.
-static int Differential(string run)
+static int Differential(string run, string? publicBank = null)
 {
     var trials = File.ReadLines(Path.Combine(run, "trials.jsonl")).Where(l => l.Length > 0).Select(l => JsonNode.Parse(l)!).ToList();
     var byTask = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
@@ -241,7 +243,37 @@ static int Differential(string run)
         var task = trials[c["step"]!.GetValue<int>()]!["taskId"]!.GetValue<string>();
         (byTask.TryGetValue(task, out var set) ? set : byTask[task] = new HashSet<string>(StringComparer.Ordinal)).Add(code);
     }
-    var results = Aijade.Research.SkillBench.DifferentialTesting.Run(byTask.ToDictionary(p => p.Key, p => (IReadOnlyCollection<string>)p.Value));
+    var candidatesByTask = byTask.ToDictionary(p => p.Key, p => (IReadOnlyCollection<string>)p.Value);
+    IReadOnlyList<Aijade.Research.SkillBench.DifferentialTask> results;
+    JsonObject? bankRecord = null;
+    if (publicBank is null)
+    {
+        results = Aijade.Research.SkillBench.DifferentialTesting.Run(candidatesByTask);
+    }
+    else
+    {
+        // The run is over the ported public bank, whose task ids are not in the archived bench, so the tasks and their
+        // reference solutions are read from the bank under its manifest hash instead of from Bench.
+        var bank = Aijade.Research.SkillBench.PublicBenchBank.Load(publicBank);
+        var tasks = new List<Aijade.Research.SkillBench.BenchTask>();
+        var references = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var id in candidatesByTask.Keys.Order(StringComparer.Ordinal))
+        {
+            if (!bank.Entries.Any(e => e.TaskId == id))
+                continue;
+            tasks.Add(bank.ReadTask(id));
+            references[id] = bank.ReadReference(id);
+        }
+        results = Aijade.Research.SkillBench.DifferentialTesting.Run(tasks, references, candidatesByTask);
+        bankRecord = new JsonObject
+        {
+            ["manifest"] = Path.GetFileName(publicBank),
+            ["manifestSha256"] = bank.ManifestSha256,
+            ["tasksInRun"] = candidatesByTask.Count,
+            ["tasksRead"] = tasks.Count,
+            ["tasksNotInBank"] = new JsonArray([.. candidatesByTask.Keys.Where(id => !references.ContainsKey(id)).Order(StringComparer.Ordinal).Select(id => (JsonNode)JsonValue.Create(id))]),
+        };
+    }
     var withSuite = results.Where(r => r.HiddenCases > 0).ToList();
     var report = new JsonObject
     {
@@ -257,6 +289,8 @@ static int Differential(string run)
             ["examples"] = new JsonArray([.. r.Examples.Select(e => (JsonNode)JsonValue.Create(e))]),
         })]),
     };
+    if (bankRecord is not null)
+        report["publicBank"] = bankRecord;
     File.WriteAllText(Path.Combine(run, "differential.json"), JsFormat.Stringify(report, 2) + "\n");
     Console.WriteLine($"{report["candidates"]} candidates, {report["disagreeing"]} disagree with the reference on {report["hiddenCases"]} hidden cases");
     return 0;

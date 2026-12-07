@@ -92,6 +92,23 @@ that share schema v2 are distinguishable by the script that made them.
    The run uses the locked copy at `.research/cache/aijade-p2a-executable-20261111/bank-02/`, whose manifest SHA-256 is
    `5592614a78d6e9ca0ecd19ab3684cbd455880aba7a0ecafe4689a73a19dab2bf`, the same value the checkout's manifest carries and
    the value `input-lock.json` fixes. The receipt records the hash, not the path.
+4. **The author's review of the test cases had not been done when the run started.** The plan's calling-rule and test-audit
+   paragraph, added 4 November 2026, item (b), requires every test case of the ported tasks to be read against its task
+   statement by the first author *before any model output is seen*. The bank's own manifest says `authorReview: PENDING`,
+   and `experiments/p2-a/candidate-review/2026-11-11/README.md` ends its first paragraph with "Every author decision is
+   pending." The run therefore produced outputs before that reading. Nothing about it can be repaired after the fact: the
+   reading is still owed, and until it is done the cases this run used are unread proposals. Section 14 records what this
+   means for the results.
+5. **The run happened in a worktree, not the main checkout.** The checkout at `AIJADE-next` is on another branch with
+   another session's uncommitted work, so the run used `F:/AIJADE/.research/worktrees/p2a-live2d` at `0d272c1`. The code
+   is the same branch; the working directory is not the one the record's paths were written against.
+6. **The approval record pins a binary that never ran.** It pins `codeCommit 342ff6e` and the runner's SHA-256
+   `2fa351aa…`; `--task-ids`, which the main run needs, arrived in `c632d74`. Section 10 has the detail. Re-entering the
+   pin is the author's, and the record keeps the entry as written rather than editing it.
+7. **The reboot of 7 December, and the qualification it cost.** The 2 December run stopped on an `nvlddmkm` 153 that sits
+   after the window start of that boot, so the gate could not pass on it again. The author chose a reboot over re-basing
+   the window, which made the 2 December qualification stale; both templates were re-qualified on the new boot into
+   `qualification/reboot-20261207/` and the 2 December receipts were left untouched. Sections 10 and 11.
 
 ## 5 Qualification: PASS, both configurations
 
@@ -180,6 +197,9 @@ receipts at the author's instruction on 2 December 2026 at 14:40, and the signat
   measure is 185/933 = 0.198 with a larger half-width of 0.128, against a target of 0.15 (section 12); template B is a
   verifier that never rejects (section 13). The 2 December start, the driver event that stopped it and the reboot are
   sections 10 and 11.
+- Audit items of 4 November on this run: (a) satisfied by construction, (b) **not done** — the bank's author review is
+  still pending, (c) the differential test is now runnable on the bank and its results are in section 14, the reverse
+  half is the author's reading and is not.
 - P2-B: the model is now on the machine. `qwen2.5-coder:14b-instruct`, 14.8B, digest
   `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`, 9.0 GB of weights, downloaded on 2 December 2026 with
   the author's permission. The verdict-format pre-check of the P2-B plan passed 5 of 5 at 4096 context
@@ -421,3 +441,60 @@ The numbers above come from `Aijade.Experiments p2-models --run <template B>`, o
 `.research/runs/p2a-department-20261202/p2-models-templateB.json` (SHA-256
 `4ce11ff72eb7cd3fc34074531b87638e2d8a98e4ddc429aac9b6421befe6bf3d`), extracted into
 `experiments/p2-a/department-20261202/templateB-cell-diagnostics.json`.
+
+## 14 The 4 November audit items on this run, and where the artifacts are
+
+The plan's calling-rule and test-audit paragraph (added 4 November 2026) sets three items that bind a main run. Here is
+where each stands on these two.
+
+**(a) One calling rule in both prompts and the sandbox — satisfied by construction.** The bank's tasks carry a contract,
+so the sandbox runs them in its public mode: the only thing it accepts is a top-level `solve` binding, and when that is
+missing the verdict says so in as many words (`Sandbox.cs`, "the top-level solve binding is missing or not callable").
+Both the generation and the verification prompt state the same rule, which is why the bank's contract text exists. The
+consequence for the audit is worth stating: the archived bench's first re-scoring rule — calling a program through its
+single top-level `const`/`let`-bound function because the sandbox's global-function search could not see lexical bindings
+— has no counterpart on this run, because the public path never searches for anything but `solve`.
+
+**(b) The author's reading of every test case against its statement — not done.** The bank's manifest says
+`authorReview: PENDING` and the candidate review's own README says every author decision is pending. The run went ahead,
+so its outputs were produced before the reading that the plan puts before any model output. Section 4, item 4. This
+cannot be repaired afterwards and it is not a small thing: it is the check that would catch a test case the statement
+does not determine, and the differential test below is precisely a measure of how much such cases would matter.
+
+**(c) The differential test, and what is left of the reverse check.** The existing command could not run on this run at
+all: it read the archived bench, keyed by ids like `arr-intersection`, and this run's ids are the bank's, so it returned
+"0 candidates, 0 disagree" without an error — a silent zero, which is the failure mode this record keeps running into. The
+check now takes its tasks and reference solutions from the caller, and `differential --public-bank <manifest>` reads both
+from the bank under its manifest hash; the report records that hash and how many tasks were read. The command is otherwise
+unchanged: the same perturbations, the same hidden-suite construction, the same rule that an input on which the reference
+throws is dropped.
+
+| | Tasks with a test-passing candidate | With a hidden suite | Hidden cases | Distinct test-passing candidates | Disagreeing with the reference | Tasks affected |
+|---|---|---|---|---|---|---|
+| Template A | 62 of 73 | 58 | 73,324 | 164 | 56 (34.1 %) | 21 |
+| Template B | 63 of 73 | 59 | 81,153 | 80 | 30 (37.5 %) | 19 |
+
+A candidate counted here passes the task's own cases and then disagrees with the reference on an input derived from those
+cases by type-preserving perturbation. It is an upper bound on "passes the tests but is wrong", as the class comment says,
+because a disagreement can also be a legal reading of a statement the reference itself only partly determines — and that is
+exactly the case that item (b) would have settled and did not.
+
+The reverse half of item (c), test-failing candidates against the statement, is not something I can complete. Its two
+re-scoring rules in `oracle_audit.py` are written for the archived bench — its task ids, its `TEST_AUDIT`, its bench hash
+— and one of them, the entry rule, cannot arise here by (a). The other, dropping one test case the statement does not
+determine, is a reading of this bank's cases, which is the author review that is still pending. Inventing that reading
+would be worse than reporting its absence. What can be given is the size of the job: 234 distinct test-failing candidates
+in template A and 64 in template B.
+
+**The artifacts, and why they are not in the repository.** Both runs are 176 MB together, almost all of it `calls.jsonl`
+(121 MB for A), which holds every prompt and every reply. They are archived at
+`.research/runs/p2a-department-20261202/main-run/template{A,B}/` and pinned here by hash so that a copy can be checked
+against this record:
+
+| File | Template A | Template B |
+|---|---|---|
+| `trials.jsonl` | `8ad4c562fe479fb1eeeb8a14fd20cd59a9046f6183cf1077fd24304e061b9184` | `20d0eee3d37eecfa2d3514267fc9536e774900c1a06a129df550224388a270b6` |
+| `summary.json` | `501b96ce98b64fffe2100e2e4aef55d989162c6f2a1acdbed9501947b95277d2` | `91f6baa7dba7bf1c289b97c320a0668fa8f42401c2825034a754f4037da0c2d1` |
+| `candidates.jsonl` | `782016ba80fc06fd208705bb967822aeaaa3a1a101b4b07da0986c3c44fc6315` | `4cbcfbd205c41929fba2d8c5eb215c16ace926b63ce7737e14131228f2364ba1` |
+| `calls.jsonl` | `f70c1813f46b39c34f9fb4e1c5f11a2b0d7dfdfdc268443335198387974bbfe9` | `38d402ed9e070679f73de2e8a7c5bea7465530940c00863e6bb762f82aad0cca` |
+| `differential.json` | `420020dd110c48398c52aafd2f11e788bbbfe75626315826cc2feb645b7a88a6` | `b1050abc20981b6e588e1bc7fd6793c74f11122bb13246b1e56b858c75f47170` |

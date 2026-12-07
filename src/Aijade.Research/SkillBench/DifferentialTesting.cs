@@ -96,9 +96,14 @@ public static class DifferentialTesting
     }
 
     /// <summary>The hidden suite of a task: perturbed inputs with the reference's output as expected value (twice, identically).</summary>
-    public static BenchTask HiddenSuite(BenchTask task, Sandbox sandbox)
+    public static BenchTask HiddenSuite(BenchTask task, Sandbox sandbox) => HiddenSuite(task, Bench.ReferenceSolutions[task.Id], sandbox);
+
+    /// <summary>
+    /// The same suite with the reference solution supplied by the caller, so that a run over the ported public bank can be
+    /// checked without the archived bench: the bank keeps each reference beside its task and reads it under its manifest hash.
+    /// </summary>
+    public static BenchTask HiddenSuite(BenchTask task, string reference, Sandbox sandbox)
     {
-        var reference = Bench.ReferenceSolutions[task.Id];
         var inputs = task.Tests.SelectMany(t => Variants(t.Args)).Distinct(StringComparer.Ordinal).ToList();
         // an expected value nothing equals, so that every case reports the reference's actual output
         var probe = task with { Tests = [.. inputs.Select(a => new BenchCase(a, "Symbol()"))] };
@@ -117,13 +122,25 @@ public static class DifferentialTesting
     }
 
     /// <summary>Run the distinct test-passing candidates of each task against its hidden suite.</summary>
-    public static IReadOnlyList<DifferentialTask> Run(IReadOnlyDictionary<string, IReadOnlyCollection<string>> passingCandidatesByTask)
+    public static IReadOnlyList<DifferentialTask> Run(IReadOnlyDictionary<string, IReadOnlyCollection<string>> passingCandidatesByTask) =>
+        Run(Bench.Tasks, Bench.ReferenceSolutions, passingCandidatesByTask);
+
+    /// <summary>
+    /// The same check over a task list and reference solutions the caller supplies. The archived bench is one such list; the
+    /// ported public bank is the other, and a run over the bank cannot be checked through <see cref="Bench"/> because its
+    /// task ids are not there. A task in <paramref name="passingCandidatesByTask"/> that is not in
+    /// <paramref name="tasks"/> is left out rather than reported as having no hidden suite, and the caller sees the count.
+    /// </summary>
+    public static IReadOnlyList<DifferentialTask> Run(
+        IReadOnlyList<BenchTask> tasks,
+        IReadOnlyDictionary<string, string> references,
+        IReadOnlyDictionary<string, IReadOnlyCollection<string>> passingCandidatesByTask)
     {
         var sandbox = new Sandbox { IsolateArguments = true };
         var results = new List<DifferentialTask>();
-        foreach (var task in Bench.Tasks.Where(t => passingCandidatesByTask.ContainsKey(t.Id)).OrderBy(t => t.Id, StringComparer.Ordinal))
+        foreach (var task in tasks.Where(t => passingCandidatesByTask.ContainsKey(t.Id)).OrderBy(t => t.Id, StringComparer.Ordinal))
         {
-            var hidden = HiddenSuite(task, sandbox);
+            var hidden = HiddenSuite(task, references[task.Id], sandbox);
             var candidates = passingCandidatesByTask[task.Id];
             var disagreeing = 0;
             var examples = new List<string>();

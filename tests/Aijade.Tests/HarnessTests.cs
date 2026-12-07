@@ -167,4 +167,25 @@ public class HarnessTests
         Assert.True(new Sandbox().RunTask(sorting, task).Ok);
         Assert.False(new Sandbox { IsolateArguments = true }.RunTask(sorting, hidden).Ok);
     }
+
+    /// <summary>
+    /// A run over the ported public bank has task ids that the archived bench does not hold, so the check takes its tasks
+    /// and reference solutions from the caller. The same candidate must be judged the same way through that entry point,
+    /// and a task the caller does not supply must be left out rather than reported as having no hidden suite.
+    /// </summary>
+    [Fact]
+    public void Differential_runs_over_supplied_tasks_and_references()
+    {
+        var task = Bench.Tasks.First(t => t.Id == "arr-intersection");
+        const string sorting = "function intersection(a, b) { return [...new Set(a.filter(x => b.includes(x)))].sort((x, y) => x - y); }";
+        var supplied = new Dictionary<string, string>(StringComparer.Ordinal) { [task.Id] = Bench.ReferenceSolutions[task.Id] };
+        var results = DifferentialTesting.Run([task], supplied,
+            new Dictionary<string, IReadOnlyCollection<string>>(StringComparer.Ordinal) { [task.Id] = [sorting] });
+        var row = Assert.Single(results);
+        Assert.True(row.HiddenCases > 0);
+        Assert.Equal(1, row.Candidates);
+        Assert.Equal(1, row.Disagreeing);
+        Assert.Empty(DifferentialTesting.Run([], supplied,
+            new Dictionary<string, IReadOnlyCollection<string>>(StringComparer.Ordinal) { ["absent"] = ["x"] }));
+    }
 }

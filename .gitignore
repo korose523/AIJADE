@@ -498,3 +498,7 @@ tools/mmd-bundle/node_modules/
 # Retained stdout/stderr are hash-bound evidence for bounded research attempts.
 !experiments/p2-a/bounded-input/*/records/**/*.log
 !experiments/p2-a/judgment-alignment/*/records/**/*.log
+
+# The P2-A main run's own outputs: 176 MB, almost all of it every prompt and reply in calls.jsonl. They are archived
+# outside the checkout and pinned by hash in experiments/p2-a/department-20261202/README.md section 14.
+/experiments/p2-a/main-run/
