@@ -226,3 +226,56 @@ Each template is planned for 11,760 execution steps (49 trials × 5 rounds × 12
 Bind the terminal receipt and full output for each template before interpreting the single-run
 analyser’s per-cell false-pass intervals. Compare each designated cell’s task-clustered half-width
 with the prespecified target and retain the trial-count deviation and stopped warm-up attempt.
+
+## 10 The interruption of 2 December, five days on, and the reboot
+
+**What stopped the first main run.** Not the end of the session alone. The run's artifacts stop at 15:54 and the System
+log has an `nvlddmkm` 153 at 15:54:05, then a power-off initiated by `RuntimeBroker` on behalf of the logged-in user at
+15:54:32, a suspend at 15:54:38 and a resume at 15:54:42. The boot did not change: the machine has been up since
+13:13:05 on 2 December. The run had reached 4,400 of its 11,760 steps. Its three artifacts are kept at
+`.research/runs/p2a-department-20261202/templateA-interrupted-20261202-1554/`, and they are evidence of the
+interruption, not of a result: there is no `summary.json`.
+
+**The two readings now disagree the other way round.** The gate's window reading starts at the boot's own last hardware
+event, 2 December 13:13:24, and the 15:54:05 event sits after it, so on this boot the gate can never pass again. The
+strict rolling 24-hour reading, which the standard originally wrote and which could not pass on 2 December because the
+boot's WHEA 17 was inside it, now counts zero events, because the last event was five days ago. The author was given both
+readings and chose the third option: reboot, so that the written rule holds unchanged on a new boot.
+
+**What the reboot costs.** The qualification of 2 December was taken on the 13:13 boot and its receipt certifies that
+boot's window. A new boot therefore gets a new qualification, both templates, into
+`experiments/p2-a/qualification/reboot-20261207/` so that the 2 December receipts stay untouched. The whole step is one
+script, `post-reboot-20261207.ps1`: it unloads the model, runs both qualifications, takes the gate receipt and prints the
+three hashes the record needs.
+
+**The approval record does not match the binary that ran, and this is the author's to settle.** It pins
+`codeCommit 342ff6e` and the runner's SHA-256 `2fa351aa…`. The runner then gained `--task-ids` in `c632d74` and `select`
+in `5499e78`, and the main run uses `--task-ids`, so the binary that ran was never the pinned one; the build in this
+worktree hashes to `dd9e3382592b1245b8d202220f07b0251c34e3af66c01c3ac157b38a01c55a81`. A .NET build also embeds its own
+paths, so the same sources built in another directory do not reproduce the pinned hash — the pin cannot be re-established
+by rebuilding, only by re-entering it. The run records the hash of the binary it actually used; the approval entry stays
+as the author wrote it and is flagged here rather than edited.
+
+**Where the run happens, and why.** The checkout at `AIJADE-next` is on `product/complete-features-20261203` with another
+session's uncommitted work in it, and that branch does not carry the P2-A experiment. The run therefore happens in a
+worktree on `live2d-chat-stability-20261118` at `0d272c1` (`F:/AIJADE/.research/worktrees/p2a-live2d`), which leaves the
+other checkout untouched.
+
+**The commands after the reboot.** With the service up on port 11500, from the worktree:
+
+```
+experiments\p2-a\department-20261202\post-reboot-20261207.ps1
+```
+
+then, for each template, with the gate receipt taken no more than fifteen minutes earlier:
+
+```
+dotnet tools\Aijade.Rqc\bin\Release\net10.0\Aijade.Rqc.dll --backend ollama --model llama3.1:8b --trials 49
+  --rounds 5 --tasks 12 --seed 42 --timeout-ms 3600000 --ollama-base-url http://127.0.0.1:11500
+  --out experiments\p2-a\main-run\template<T> --save-candidates --max-reply-tokens 4096 --num-ctx 4096
+  --public-bank F:\AIJADE\.research\cache\aijade-p2a-executable-20261111\bank-02\manifest.json
+  --task-ids experiments\p2-a\selection\selected-tasks.txt --verify-template <T> --no-warmup
+```
+
+The service is not a Windows service and does not come back by itself after a reboot; it is started with the four
+`OLLAMA_*` variables the qualification receipt records, on port 11500.
