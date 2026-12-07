@@ -365,6 +365,15 @@ rather than the anchor's 0.34. The run has 73 tasks, 45 of which have at least o
 skill" and I do not treat them as that count; they are reported because they are the only task-level count the run's own
 records give directly.
 
+**The rest of what the plan asks to be reported beside it.** Stage 4 requires the values to be reported "with the
+predictive values and the base rate", and stage 5 requires any task that does not reach q slots to be named. In the
+designated cell the base rate is 864/1,797 = 0.481 of skills usable, the verifier's precision is 226/411 = 0.550 and its
+false-discovery rate 185/411 = 0.450, and its miss rate 638/864 = 0.738. Every one of the 73 tasks reached 40 to 45 slots
+in the cell against the q = 8 required, so no task is named for shortfall and the "too few tasks yield unusable skills"
+branch does not apply — 45 of the 73 have at least one failed execution. These are values on the tasks stage 4 selected,
+which is a different mix from the archived runs; the scope of generalization is the 73-task selected set, not the 422-task
+bank.
+
 **Two cells cannot carry this measure at all, and that is a property of the measure.** `hallucinationRate` is defined on
 skills that carry a self-verdict, and with self-verification off no skill gets one: 0 of 588 skills in `sv0-ef0` and 0 of
 781 in `sv0-ef1`. The 2×2 therefore yields this measure in the two self-verification-on cells only, and any reading of
