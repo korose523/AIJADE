@@ -10,9 +10,9 @@ public sealed record DifferentialTask(string TaskId, int HiddenCases, int Candid
 /// <summary>
 /// A construct-validity check for "passes the test cases" (P2 §7): candidates that pass a task's tests are compared with the
 /// task's reference solution on new inputs derived from the test arguments by type-preserving perturbations. A candidate
-/// that disagrees with the reference on any new input passed the tests without being equivalent to the reference. New
-/// inputs on which the reference throws are dropped (outside the function's domain); inputs outside the instruction's
-/// stated domain are not detected, so the disagreement rate is an upper bound on test-passing-but-wrong skills.
+/// that disagrees on a new input can still be legal under the task statement. The reference may accept inputs
+/// outside the stated domain, and a finite suite may miss errors. Disagreement is therefore neither an upper nor
+/// a lower bound on semantic error. Tasks with no usable additional inputs supply no comparison.
 /// </summary>
 public static class DifferentialTesting
 {

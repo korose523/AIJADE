@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Verify browser stage mount ownership and cleanup
         run: node --test tests/Aijade.E2E/browser-stage-ownership.test.mjs
+      - name: Verify optional local Live2D discovery and manifest parsing
+        run: node --test tests/Aijade.E2E/live2d-discovery.test.mjs
       - name: Verify speech playback cancellation and invalid audio handling
         run: node --test tests/Aijade.E2E/audio-playback.test.mjs
       - name: Verify browser soak duration and sampling boundaries
@@ -43,6 +45,7 @@ jobs:
           python3 -B experiments/p2-a/audit-20261213/report.py --check
           python3 -B experiments/p2-a/audit-20261213/task_overlap.py --check
           python3 -B experiments/p2-a/audit-20261213/supplement.py --check
+          python3 -B experiments/p2-a/audit-20261213/differential_coverage.py --check
       - name: Recompute the P1 promotion denominators and recovery cases
         run: |
           python3 -B -m unittest discover -s experiments/p1 -p 'test_recount_promotion.py' -v
@@ -105,7 +108,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - run: dotnet test --configuration Release
+      - name: Run Release tests with per-test hang diagnostics
+        # The timeout applies to individual tests. Keep progress in the log without dumping process memory.
+        run: dotnet test --configuration Release --logger "console;verbosity=normal" --blame-hang-timeout 10m --blame-hang-dump-type none
       - name: Verify independently owned capabilities and reject external project coupling
         run: python3 -B tools/verify-independent-architecture.py --self-test
       - name: Verify native local voice protocol, cancellation and cleanup

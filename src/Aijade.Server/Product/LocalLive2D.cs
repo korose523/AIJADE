@@ -5,8 +5,14 @@ namespace Aijade.Server.Product;
 /// <summary>Read-only delivery of a locally installed Live2D package to the loopback browser.</summary>
 internal static class LocalLive2D
 {
-    public static void Map(WebApplication app, string directory)
+    public static void Map(WebApplication app, string? directory)
     {
+        if (string.IsNullOrEmpty(directory))
+        {
+            // No model is a normal installation. Do not register a catch-all asset route in this case.
+            app.MapGet("/_aijade/live2d/active.json", (HttpContext context) => Read(context, null, "active.json"));
+            return;
+        }
         if (!Path.IsPathFullyQualified(directory))
             throw new InvalidOperationException("Live2D:Root must be an absolute local directory.");
         var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
@@ -15,7 +21,7 @@ internal static class LocalLive2D
         app.MapGet("/_aijade/live2d/{**file}", (HttpContext context, string? file) => Read(context, root, file));
     }
 
-    private static IResult Read(HttpContext context, string root, string? file)
+    internal static IResult Read(HttpContext context, string? root, string? file)
     {
         var remote = context.Connection.RemoteIpAddress;
         if (remote is null || !IsLoopback(remote) || !IsLoopbackHost(context.Request.Host.Host))
@@ -27,6 +33,15 @@ internal static class LocalLive2D
             return Results.NotFound();
         if (file is null || ContentType(file) is not { } type)
             return Results.NotFound();
+
+        if (root is null)
+        {
+            if (file != "active.json")
+                return Results.NotFound();
+            context.Response.Headers.CacheControl = "no-store";
+            context.Response.Headers["Cross-Origin-Resource-Policy"] = "same-origin";
+            return Results.NoContent();
+        }
 
         var path = root;
         var parts = file.Split('/');

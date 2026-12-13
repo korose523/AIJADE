@@ -24,7 +24,8 @@ function localModelUrl(url, base = location.href) {
 export async function installedLive2DModel(signal) {
   if (!isLoopback()) return null;
   const response = await fetch(packagePath + 'active.json', { signal, cache: 'no-store' });
-  if (response.status === 404) return null;
+  // A local server with no package returns 204. Older versions answer the same probe with 404.
+  if (response.status === 204 || response.status === 404) return null;
   if (!response.ok) throw new Error('Unable to read the installed Live2D package.');
   const preset = await response.json();
   if (typeof preset.modelUrl !== 'string') throw new Error('The Live2D package has no model URL.');

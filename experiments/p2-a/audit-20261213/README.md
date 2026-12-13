@@ -58,3 +58,20 @@ The stored qualification used a different task frame and sequence, retained as d
 ## Remaining oracle work
 
 The reverse audit has 235 distinct failed task/source pairs in A (234 source texts, since two tasks share the same text) and 64 in B. Among differential-eligible passing pairs, 56/164 in A and 30/80 in B disagree with a reference on at least one probe. A difference by itself does not determine whether a test follows the statement. The author's statement-by-statement review, deletion list and fixed-output rescoring are pending. Keep the original and reviewed scores side by side. No 73-task Qwen 7B or 14B result is claimed.
+
+## Which passing programs entered the additional tests?
+
+From the repository root run
+
+    python3 -B experiments/p2-a/audit-20261213/differential_coverage.py --check
+
+The public check reads both per-task reports. The original candidate outputs are not required. As a separate check, the custodian can pass `--archives DIRECTORY` containing the original `main-run` directory. That mode verifies both trial files and both candidate files against the frozen digests and checks program counts per task, with no execution. The optional `--private-index NEW_FILE` writes source digests and zero-based step numbers for private review. Keep that index separate from the case reader.
+
+Within each template the unit is an exact source string on one task under any of the four conditions. Reuses do not add units. Programs with no additional inputs stay outside the comparison. Neither treatment of empty suites as successes nor assigning differences to programs by their order of appearance is justified.
+
+| Template | Passed original tests | Without additional inputs | Compared | Disagreed | Tasks with disagreement / tasks compared |
+|---|---:|---:|---:|---:|---:|
+| A | 171 | 7 | 164 | 56 | 21 / 58 |
+| B | 85 | 5 | 80 | 30 | 19 / 59 |
+
+The same four tasks had no additional suite. In A, 52 of the 56 disagreements came from 19 tasks where every compared program disagreed. On two more tasks the summaries give 3 of 9 and 1 of 6. They do not identify the four programs. All 30 disagreements in B arose on 19 tasks with disagreement for every program. The inputs were derived by perturbation. Some can exceed the stated domain, and a finite test set can miss a defect. Disagreement does not bound the semantic error rate. The negative controls and the original test labels are unchanged.
