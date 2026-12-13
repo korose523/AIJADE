@@ -1,0 +1,915 @@
+{
+ "model": "llama3.1:8b",
+ "analysisUnit": "one self-judged skill, last execution",
+ "cluster": "task",
+ "resamples": 10000,
+ "seed": 625341585,
+ "scope": "Selected 73 tasks. Format failures count as FAIL. Exclusion is a sensitivity analysis.",
+ "separationExploratory": "usablePass minus falsePass within a cell. No cross-run effect inferred.",
+ "cells": {
+  "A/sv0-ef0": {
+   "status": "NO_VERIFIER",
+   "falsePass": null,
+   "bca95": null
+  },
+  "A/sv0-ef1": {
+   "status": "NO_VERIFIER",
+   "falsePass": null,
+   "bca95": null
+  },
+  "A/sv1-ef0": {
+   "nonConforming": 175,
+   "nonConformingFraction": 0.1041046995835812,
+   "falsePassLargerHalfWidth": 0.0891708553614434,
+   "registeredPrecisionTarget": null,
+   "registeredTargetMet": null,
+   "primary": {
+    "n": 1681,
+    "tasks": 73,
+    "confusion": {
+     "tp": 209,
+     "fp": 114,
+     "fn": 601,
+     "tn": 757
+    },
+    "falsePass": {
+     "estimate": 0.13088404133180254,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 114,
+     "denominator": 871,
+     "bca95": [
+      0.07091302192420483,
+      0.22005489669324593
+     ]
+    },
+    "usablePass": {
+     "estimate": 0.2580246913580247,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 209,
+     "denominator": 810,
+     "bca95": [
+      0.16295910088914264,
+      0.38414893016599083
+     ]
+    },
+    "falseFail": {
+     "estimate": 0.7419753086419754,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 601,
+     "denominator": 810,
+     "bca95": [
+      0.6158510698340093,
+      0.8370408991108584
+     ]
+    },
+    "falseDiscovery": {
+     "estimate": 0.35294117647058826,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 114,
+     "denominator": 323,
+     "bca95": [
+      0.21476794541058436,
+      0.5073815100267383
+     ]
+    },
+    "falseOmission": {
+     "estimate": 0.4425625920471281,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 601,
+     "denominator": 1358,
+     "bca95": [
+      0.33016798431472044,
+      0.5659463544195136
+     ]
+    },
+    "positivePredictive": {
+     "estimate": 0.6470588235294118,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 209,
+     "denominator": 323,
+     "bca95": [
+      0.4926184899732628,
+      0.785232054589418
+     ]
+    },
+    "negativePredictive": {
+     "estimate": 0.5574374079528719,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 757,
+     "denominator": 1358,
+     "bca95": [
+      0.4340536455804867,
+      0.6698320156852798
+     ]
+    },
+    "agreement": {
+     "estimate": 0.5746579417013682,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 966,
+     "denominator": 1681,
+     "bca95": [
+      0.47143047495271084,
+      0.6681734804118798
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.12714065002622216,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      0.011383141080272217,
+      0.2623565030459914
+     ]
+    }
+   },
+   "excludeNonConforming": {
+    "n": 1506,
+    "tasks": 70,
+    "confusion": {
+     "tp": 209,
+     "fp": 114,
+     "fn": 481,
+     "tn": 702
+    },
+    "falsePass": {
+     "estimate": 0.13970588235294118,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 114,
+     "denominator": 816,
+     "bca95": [
+      0.07341552023509298,
+      0.23601931377219032
+     ]
+    },
+    "usablePass": {
+     "estimate": 0.30289855072463767,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 209,
+     "denominator": 690,
+     "bca95": [
+      0.18546694586943863,
+      0.4489996757234208
+     ]
+    },
+    "falseFail": {
+     "estimate": 0.6971014492753623,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 481,
+     "denominator": 690,
+     "bca95": [
+      0.5510003242765796,
+      0.8145330541305624
+     ]
+    },
+    "falseDiscovery": {
+     "estimate": 0.35294117647058826,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 114,
+     "denominator": 323,
+     "bca95": [
+      0.21551281350837742,
+      0.5135396900278691
+     ]
+    },
+    "falseOmission": {
+     "estimate": 0.4065934065934066,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 481,
+     "denominator": 1183,
+     "bca95": [
+      0.28350307536091685,
+      0.5433970102739383
+     ]
+    },
+    "positivePredictive": {
+     "estimate": 0.6470588235294118,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 209,
+     "denominator": 323,
+     "bca95": [
+      0.4864603099721319,
+      0.7844871864916227
+     ]
+    },
+    "negativePredictive": {
+     "estimate": 0.5934065934065934,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 702,
+     "denominator": 1183,
+     "bca95": [
+      0.45660298972606045,
+      0.7164969246390822
+     ]
+    },
+    "agreement": {
+     "estimate": 0.6049136786188579,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "numerator": 911,
+     "denominator": 1506,
+     "bca95": [
+      0.4950507636556032,
+      0.7063565440640708
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.1631926683716965,
+     "definedResamples": 10000,
+     "definedJackknives": 70,
+     "bca95": [
+      0.026552525403436,
+      0.3219803853109944
+     ]
+    }
+   }
+  },
+  "A/sv1-ef1": {
+   "nonConforming": 176,
+   "nonConformingFraction": 0.09794101279910963,
+   "falsePassLargerHalfWidth": 0.12785216154539325,
+   "registeredPrecisionTarget": 0.15,
+   "registeredTargetMet": true,
+   "primary": {
+    "n": 1797,
+    "tasks": 73,
+    "confusion": {
+     "tp": 226,
+     "fp": 185,
+     "fn": 638,
+     "tn": 748
+    },
+    "falsePass": {
+     "estimate": 0.1982851018220793,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 185,
+     "denominator": 933,
+     "bca95": [
+      0.10629308824241814,
+      0.32613726336747256
+     ]
+    },
+    "usablePass": {
+     "estimate": 0.26157407407407407,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 226,
+     "denominator": 864,
+     "bca95": [
+      0.16716751877879513,
+      0.38754314155555863
+     ]
+    },
+    "falseFail": {
+     "estimate": 0.7384259259259259,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 638,
+     "denominator": 864,
+     "bca95": [
+      0.612456858444441,
+      0.8328324812212046
+     ]
+    },
+    "falseDiscovery": {
+     "estimate": 0.45012165450121655,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 185,
+     "denominator": 411,
+     "bca95": [
+      0.29237994395971767,
+      0.6104401798563309
+     ]
+    },
+    "falseOmission": {
+     "estimate": 0.4603174603174603,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 638,
+     "denominator": 1386,
+     "bca95": [
+      0.34148670828037864,
+      0.5778200093299443
+     ]
+    },
+    "positivePredictive": {
+     "estimate": 0.5498783454987834,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 226,
+     "denominator": 411,
+     "bca95": [
+      0.38955982014366985,
+      0.7076200560402826
+     ]
+    },
+    "negativePredictive": {
+     "estimate": 0.5396825396825397,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 748,
+     "denominator": 1386,
+     "bca95": [
+      0.42217999067005535,
+      0.658513291719621
+     ]
+    },
+    "agreement": {
+     "estimate": 0.5420144685587089,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 974,
+     "denominator": 1797,
+     "bca95": [
+      0.44427205737363795,
+      0.6389276648148002
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.06328897225199476,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      -0.07477337631511892,
+      0.20728071970012366
+     ]
+    }
+   },
+   "excludeNonConforming": {
+    "n": 1621,
+    "tasks": 69,
+    "confusion": {
+     "tp": 226,
+     "fp": 185,
+     "fn": 510,
+     "tn": 700
+    },
+    "falsePass": {
+     "estimate": 0.20903954802259886,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 185,
+     "denominator": 885,
+     "bca95": [
+      0.10937594489292814,
+      0.3509115800353247
+     ]
+    },
+    "usablePass": {
+     "estimate": 0.3070652173913043,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 226,
+     "denominator": 736,
+     "bca95": [
+      0.19503174117747465,
+      0.45246316790439556
+     ]
+    },
+    "falseFail": {
+     "estimate": 0.6929347826086957,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 510,
+     "denominator": 736,
+     "bca95": [
+      0.5475368320956041,
+      0.8049682588225254
+     ]
+    },
+    "falseDiscovery": {
+     "estimate": 0.45012165450121655,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 185,
+     "denominator": 411,
+     "bca95": [
+      0.2892213117285464,
+      0.6073410441006374
+     ]
+    },
+    "falseOmission": {
+     "estimate": 0.4214876033057851,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 510,
+     "denominator": 1210,
+     "bca95": [
+      0.29901412411176626,
+      0.5566190377429662
+     ]
+    },
+    "positivePredictive": {
+     "estimate": 0.5498783454987834,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 226,
+     "denominator": 411,
+     "bca95": [
+      0.3926589558993627,
+      0.7107786882714537
+     ]
+    },
+    "negativePredictive": {
+     "estimate": 0.5785123966942148,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 700,
+     "denominator": 1210,
+     "bca95": [
+      0.4433809622570339,
+      0.7009858758882336
+     ]
+    },
+    "agreement": {
+     "estimate": 0.5712523133867983,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "numerator": 926,
+     "denominator": 1621,
+     "bca95": [
+      0.46526678096316926,
+      0.670432853437811
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.09802566936870546,
+     "definedResamples": 10000,
+     "definedJackknives": 69,
+     "bca95": [
+      -0.05842845614188069,
+      0.2561986292537517
+     ]
+    }
+   }
+  },
+  "B/sv0-ef0": {
+   "status": "NO_VERIFIER",
+   "falsePass": null,
+   "bca95": null
+  },
+  "B/sv0-ef1": {
+   "status": "NO_VERIFIER",
+   "falsePass": null,
+   "bca95": null
+  },
+  "B/sv1-ef0": {
+   "nonConforming": 0,
+   "nonConformingFraction": 0.0,
+   "falsePassLargerHalfWidth": 0.0,
+   "registeredPrecisionTarget": null,
+   "registeredTargetMet": null,
+   "primary": {
+    "n": 588,
+    "tasks": 73,
+    "confusion": {
+     "tp": 395,
+     "fp": 193,
+     "fn": 0,
+     "tn": 0
+    },
+    "falsePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 193,
+     "denominator": 193,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "usablePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 395,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseFail": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 0,
+     "denominator": 395,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseDiscovery": {
+     "estimate": 0.3282312925170068,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 193,
+     "denominator": 588,
+     "bca95": [
+      0.23129251700680273,
+      0.4397283531409168
+     ]
+    },
+    "falseOmission": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "positivePredictive": {
+     "estimate": 0.6717687074829932,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 588,
+     "bca95": [
+      0.5602716468590832,
+      0.7687074829931972
+     ]
+    },
+    "negativePredictive": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "agreement": {
+     "estimate": 0.6717687074829932,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 588,
+     "bca95": [
+      0.5602716468590832,
+      0.7687074829931972
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    }
+   },
+   "excludeNonConforming": {
+    "n": 588,
+    "tasks": 73,
+    "confusion": {
+     "tp": 395,
+     "fp": 193,
+     "fn": 0,
+     "tn": 0
+    },
+    "falsePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 193,
+     "denominator": 193,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "usablePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 395,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseFail": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 0,
+     "denominator": 395,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseDiscovery": {
+     "estimate": 0.3282312925170068,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 193,
+     "denominator": 588,
+     "bca95": [
+      0.23129251700680273,
+      0.4397283531409168
+     ]
+    },
+    "falseOmission": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "positivePredictive": {
+     "estimate": 0.6717687074829932,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 588,
+     "bca95": [
+      0.5602716468590832,
+      0.7687074829931972
+     ]
+    },
+    "negativePredictive": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "agreement": {
+     "estimate": 0.6717687074829932,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 395,
+     "denominator": 588,
+     "bca95": [
+      0.5602716468590832,
+      0.7687074829931972
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    }
+   }
+  },
+  "B/sv1-ef1": {
+   "nonConforming": 0,
+   "nonConformingFraction": 0.0,
+   "falsePassLargerHalfWidth": 0.0,
+   "registeredPrecisionTarget": null,
+   "registeredTargetMet": null,
+   "primary": {
+    "n": 778,
+    "tasks": 73,
+    "confusion": {
+     "tp": 457,
+     "fp": 321,
+     "fn": 0,
+     "tn": 0
+    },
+    "falsePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 321,
+     "denominator": 321,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "usablePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 457,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseFail": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 0,
+     "denominator": 457,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseDiscovery": {
+     "estimate": 0.41259640102827766,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 321,
+     "denominator": 778,
+     "bca95": [
+      0.3038601670830419,
+      0.5247560268234969
+     ]
+    },
+    "falseOmission": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "positivePredictive": {
+     "estimate": 0.5874035989717223,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 778,
+     "bca95": [
+      0.47524397317650313,
+      0.6961398329169588
+     ]
+    },
+    "negativePredictive": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "agreement": {
+     "estimate": 0.5874035989717223,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 778,
+     "bca95": [
+      0.47524397317650313,
+      0.6961398329169588
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    }
+   },
+   "excludeNonConforming": {
+    "n": 778,
+    "tasks": 73,
+    "confusion": {
+     "tp": 457,
+     "fp": 321,
+     "fn": 0,
+     "tn": 0
+    },
+    "falsePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 321,
+     "denominator": 321,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "usablePass": {
+     "estimate": 1.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 457,
+     "bca95": [
+      1.0,
+      1.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseFail": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 0,
+     "denominator": 457,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    },
+    "falseDiscovery": {
+     "estimate": 0.41259640102827766,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 321,
+     "denominator": 778,
+     "bca95": [
+      0.3038601670830419,
+      0.5247560268234969
+     ]
+    },
+    "falseOmission": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "positivePredictive": {
+     "estimate": 0.5874035989717223,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 778,
+     "bca95": [
+      0.47524397317650313,
+      0.6961398329169588
+     ]
+    },
+    "negativePredictive": {
+     "estimate": null,
+     "definedResamples": 0,
+     "definedJackknives": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "bca95": null,
+     "interpretation": "undefined denominator"
+    },
+    "agreement": {
+     "estimate": 0.5874035989717223,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "numerator": 457,
+     "denominator": 778,
+     "bca95": [
+      0.47524397317650313,
+      0.6961398329169588
+     ]
+    },
+    "separationExploratory": {
+     "estimate": 0.0,
+     "definedResamples": 10000,
+     "definedJackknives": 73,
+     "bca95": [
+      0.0,
+      0.0
+     ],
+     "interpretation": "constant on observed resamples, no population certainty"
+    }
+   }
+  }
+ }
+}

@@ -7,6 +7,10 @@
 @inject StageHost StageService
 
 <h1>@State.Text["nav.settings"]</h1>
+@if (loadError is not null)
+{
+    <p class="error" role="alert">@loadError</p>
+}
 
 <section>
     <h2>@State.Text["settings.general"]</h2>
@@ -186,7 +190,7 @@
 
 <section>
     <h2>@State.Text["nav.account"]</h2>
-    <p>@State.Account?.Email · @State.Text["settings.flux"]: @flux</p>
+    <p>@State.Account?.Email · @State.Text["settings.flux"]: @(flux?.ToString() ?? "—")</p>
     <div class="row">
         <button @onclick="SignOutAsync">@State.Text["auth.signOut"]</button>
         <button class="danger" @onclick="DeleteAccountAsync">@State.Text["settings.account.delete"]</button>
@@ -202,7 +206,8 @@
     private IReadOnlyList<string> models = [];
     private IReadOnlyList<ProviderInfo> providers = [];
     private IReadOnlyList<(string Id, string Label)> devices = [];
-    private long flux;
+    private long? flux;
+    private string? loadError;
     private bool saved;
     private string providerKind = "openai", providerName = "", providerUrl = "", providerKey = "";
 
@@ -260,17 +265,37 @@
 
     protected override async Task OnInitializedAsync()
     {
+        var account = State.Account;
+        if (account is null)
+            return;
         try
         {
-            models = await State.Api.ModelsAsync();
+            try
+            {
+                models = await State.Api.ModelsAsync();
+            }
+            catch (AijadeApiException)
+            {
+                // The optional model gateway can refuse a request independently of the user's session.
+                models = [];
+            }
+            if (!ReferenceEquals(State.Account, account))
+                return;
+            providers = await State.Api.ProvidersAsync();
+            devices = await Voice.DevicesAsync();
+            if (ReferenceEquals(State.Account, account))
+                flux = await State.Api.FluxBalanceAsync();
         }
-        catch (AijadeApiException)
+        catch (AijadeApiException e) when (e.Status == 401)
         {
-            models = [];
+            // A late response must never sign out a subsequent sign-in, even for the same address.
+            if (ReferenceEquals(State.Account, account))
+                State.SetAccount(null);
         }
-        providers = await State.Api.ProvidersAsync();
-        devices = await Voice.DevicesAsync();
-        flux = await State.Api.FluxBalanceAsync();
+        catch (Exception e) when (e is AijadeApiException or HttpRequestException or TaskCanceledException)
+        {
+            loadError = State.Text.Format("chat.error", e.Message);
+        }
     }
 
     private async Task Save(AppSettings next)

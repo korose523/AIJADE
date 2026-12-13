@@ -68,7 +68,7 @@ else
             <div class="row">
                 <input class="grow" placeholder="@State.Text["admin.search"]" @bind="query" @bind:event="oninput" @bind:after="LoadUsersAsync" />
             </div>
-            <table class="grid">
+            <table class="grid" aria-busy="@(busy ? "true" : "false")">
                 <thead><tr><th>@State.Text["auth.email"]</th><th>@State.Text["auth.name"]</th><th>@State.Text["admin.role"]</th><th class="num">@State.Text["admin.flux"]</th><th></th></tr></thead>
                 <tbody>
                     @foreach (var u in users)
@@ -166,7 +166,9 @@ else
     private string current = "overview";
     private string? error;
     private string? status;
-    private bool busy;
+    private int activeRequests;
+    private bool busy => activeRequests != 0;
+    private long usersRevision;
     private List<(string Key, string Value)> stats = [];
     private JsonArray events = [];
     private JsonObject? backfill;
@@ -192,6 +194,7 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
+        usersRevision++; // Retire reads for the previous page, even after a round trip.
         current = Tabs.Contains(Tab) ? Tab! : "overview";
         error = null;
         status = null;
@@ -199,7 +202,7 @@ else
             return;
         await RunAsync(current switch
         {
-            "users" or "flux" => LoadUsersAsync,
+            "users" or "flux" => RefreshUsersAsync,
             "gateway" => LoadRoutesAsync,
             "tools" => LoadToolsAsync,
             "requests" => async () => requests = await State.Api.AdminLlmRequestsAsync(),
@@ -209,7 +212,7 @@ else
 
     private async Task RunAsync(Func<Task> action)
     {
-        busy = true;
+        activeRequests++;
         error = null;
         try
         {
@@ -225,7 +228,7 @@ else
         }
         finally
         {
-            busy = false;
+            activeRequests--;
         }
     }
 
@@ -245,12 +248,28 @@ else
             await LoadOverviewAsync();
     });
 
-    private Task LoadUsersAsync() => RunAsync(async () => users = await State.Api.AdminUsersAsync(query));
+    private Task LoadUsersAsync() => RunAsync(RefreshUsersAsync);
+
+    private async Task RefreshUsersAsync()
+    {
+        var revision = ++usersRevision;
+        var search = query;
+        try
+        {
+            var result = await State.Api.AdminUsersAsync(search);
+            if (revision == usersRevision)
+                users = result;
+        }
+        catch (Exception e) when (revision != usersRevision && (e is AijadeApiException or HttpRequestException))
+        {
+            // Errors from a superseded query are unrelated to the current filter.
+        }
+    }
 
     private Task ToggleRoleAsync(AdminUser u) => RunAsync(async () =>
     {
         await State.Api.AdminUpdateUserAsync(u.Id, role: u.IsAdmin ? "user" : "admin");
-        users = await State.Api.AdminUsersAsync(query);
+        await RefreshUsersAsync();
     });
 
     private Task SetBannedAsync(AdminUser u, bool banned) => RunAsync(async () =>
@@ -263,7 +282,7 @@ else
                 return;
         }
         await State.Api.AdminUpdateUserAsync(u.Id, banned: banned, banReason: reason);
-        users = await State.Api.AdminUsersAsync(query);
+        await RefreshUsersAsync();
     });
 
     private Task GrantAsync() => RunAsync(async () =>
@@ -273,7 +292,7 @@ else
         grantKey = NewKey();
         grantAmount = 0;
         grantReason = "";
-        users = await State.Api.AdminUsersAsync(query);
+        await RefreshUsersAsync();
     });
 
     private string toolsText = "";

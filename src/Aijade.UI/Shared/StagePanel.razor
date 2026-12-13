@@ -52,6 +52,7 @@
     }
 
     private readonly string canvasId = $"stage-{Guid.NewGuid():N}";
+    private bool disposed;
     private string? fallback;
     private string? attribution;
     private List<string> notes = [];
@@ -63,9 +64,11 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender)
+        if (!firstRender || disposed)
             return;
         var mounted = await Stage.MountAsync(canvasId, State.Settings.Current.Stage);
+        if (disposed)
+            return;
         AssetVersionHash = mounted["assetVersionHash"]?.GetValue<string>();
         RendersLive2D = mounted["renderer"]?.GetValue<string>() == "live2d";
         fallback = mounted["fallbackReason"]?.GetValue<string>();
@@ -83,6 +86,7 @@
 
     public ValueTask DisposeAsync()
     {
+        disposed = true;
         BeatSync.Beat -= OnBeat;
         BeatSync.Changed -= OnBeatSyncChanged;
         return Stage.DisposeAsync();

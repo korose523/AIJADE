@@ -605,6 +605,108 @@ public sealed class WebAppTests(E2EHost host)
     }
 
     [Fact]
+    public async Task D_a_stage_response_after_navigation_does_not_render_or_issue_a_receipt()
+    {
+        host.RequireEnabled();
+        var (page, _) = await host.SignUpAsync();
+        var cancellation = TestContext.Current.CancellationToken;
+        var requested = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var resume = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var faults = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        page.PageError += (_, message) => faults.Enqueue(message);
+        page.Console += (_, message) =>
+        {
+            if (message.Text.Contains("Unhandled exception", StringComparison.Ordinal))
+                faults.Enqueue(message.Text);
+        };
+        try
+        {
+            await page.EvaluateAsync("""
+                () => {
+                    const key = 'aijade.settings.v1';
+                    const value = JSON.parse(localStorage.getItem(key) || '{}');
+                    value.modules = { ...value.modules, mosaicStage: true };
+                    localStorage.setItem(key, JSON.stringify(value));
+                }
+                """);
+            await page.RouteAsync("**/api/v1/stage?*", route => route.FulfillAsync(new()
+            {
+                ContentType = "application/json", Body = """{"running":true,"stateKind":"virtual","characterId":"default"}""",
+            }));
+            await page.RouteAsync("**/api/v1/stage/command", async route =>
+            {
+                requested.TrySetResult();
+                await resume.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellation);
+                await route.FulfillAsync(new() { ContentType = "application/json", Body = "{}" });
+            });
+            await page.ReloadAsync();
+            await page.GetByPlaceholder("Say something…").FillAsync("A turn before navigation.");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
+            await requested.Task.WaitAsync(TimeSpan.FromSeconds(20), cancellation);
+            await page.GetByRole(AriaRole.Link, new() { Name = "Settings" }).ClickAsync();
+            await Expect(page.Locator(".stage")).ToHaveCountAsync(0);
+            await Expect(page.GetByLabel("Language")).ToBeVisibleAsync();
+            var before = await host.CountAsync("SELECT count(*) FROM render_traces WHERE projection_status = 'paired'");
+            var completed = page.WaitForResponseAsync("**/api/v1/stage/command");
+            resume.TrySetResult();
+            await (await completed).FinishedAsync();
+            // Wait for a subsequent Blazor render, so a delayed exception cannot hide behind the HTTP response.
+            await page.GetByLabel("Language").SelectOptionAsync("zh-Hans");
+            await Expect(page.GetByRole(AriaRole.Link, new() { Name = "设置" })).ToBeVisibleAsync();
+            Assert.Empty(faults);
+            Assert.Equal(before, await host.CountAsync("SELECT count(*) FROM render_traces WHERE projection_status = 'paired'"));
+        }
+        finally
+        {
+            resume.TrySetResult();
+            await page.Context.CloseAsync();
+        }
+    }
+
+    [Fact]
+    public async Task E_an_expired_balance_request_returns_to_sign_in()
+    {
+        host.RequireEnabled();
+        var (page, _) = await host.SignUpAsync();
+        try
+        {
+            await page.RouteAsync("**/api/v1/flux", route => route.FulfillAsync(new()
+            {
+                Status = 401, ContentType = "application/json", Body = """{"error":"expired"}""",
+            }));
+            await page.GetByRole(AriaRole.Link, new() { Name = "Settings" }).ClickAsync();
+            await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Sign in" })).ToBeVisibleAsync();
+            await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Sign out" })).ToHaveCountAsync(0);
+        }
+        finally
+        {
+            await page.Context.CloseAsync();
+        }
+    }
+
+    [Fact]
+    public async Task E_a_temporary_balance_outage_keeps_settings_available_without_inventing_a_zero()
+    {
+        host.RequireEnabled();
+        var (page, _) = await host.SignUpAsync();
+        try
+        {
+            await page.RouteAsync("**/api/v1/flux", route => route.FulfillAsync(new()
+            {
+                Status = 503, ContentType = "application/json", Body = """{"error":"offline","message":"Balance unavailable"}""",
+            }));
+            await page.GetByRole(AriaRole.Link, new() { Name = "Settings" }).ClickAsync();
+            await Expect(page.GetByRole(AriaRole.Alert)).ToBeVisibleAsync();
+            await Expect(page.GetByText("Flux balance: —")).ToBeVisibleAsync();
+            await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Sign out" })).ToBeVisibleAsync();
+        }
+        finally
+        {
+            await page.Context.CloseAsync();
+        }
+    }
+
+    [Fact]
     public async Task E_signing_out_returns_to_the_sign_in_form_and_signing_back_in_restores_the_chats()
     {
         host.RequireEnabled();
@@ -646,7 +748,32 @@ public sealed class WebAppTests(E2EHost host)
 
         // Users: the new account is listed; flux granted through the form lands in the ledger once.
         await page.GetByRole(AriaRole.Link, new() { Name = "Users" }).ClickAsync();
-        await page.GetByPlaceholder("Search by email or name").FillAsync(email);
+        // Hold one earlier search until the current one has rendered. The stale
+        // response is intentionally empty, making a last-completion-wins bug visible.
+        var held = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await page.RouteAsync("**/api/v1/admin/users?q=staleprobe", async route =>
+        {
+            held.TrySetResult();
+            await release.Task;
+            await route.FulfillAsync(new() { ContentType = "application/json", Body = "{\"users\":[]}" });
+        });
+        var search = page.GetByPlaceholder("Search by email or name");
+        var rows = page.Locator("table.grid tbody tr");
+        try
+        {
+            await search.FillAsync("staleprobe");
+            await held.Task.WaitAsync(TimeSpan.FromSeconds(12), TestContext.Current.CancellationToken);
+            await search.FillAsync(email);
+            await Expect(rows).ToHaveCountAsync(1);
+            await Expect(rows.First).ToContainTextAsync(email);
+        }
+        finally
+        {
+            release.TrySetResult();
+        }
+        await Expect(page.Locator("table.grid[aria-busy=false]")).ToBeVisibleAsync();
+        await Expect(rows.First).ToContainTextAsync(email);
         await Expect(page.Locator("table.grid tbody tr")).ToHaveCountAsync(1);
         await page.GetByRole(AriaRole.Link, new() { Name = "Flux" }).ClickAsync();
         await page.GetByLabel("User").SelectOptionAsync(new SelectOptionValue { Label = $"{email} (0)" });
@@ -1064,6 +1191,7 @@ public sealed class WebAppTests(E2EHost host)
         await page.GetByPlaceholder("Say something…").FillAsync("Hello");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
         await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+        await Expect(page.GetByPlaceholder("Say something…")).ToBeEnabledAsync();
         await page.GetByPlaceholder("Say something…").FillAsync("Hello again");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
         await Expect(page.Locator(".bubble.assistant")).ToHaveCountAsync(2);

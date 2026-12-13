@@ -1,0 +1,5624 @@
+{
+ "scope": "Late reconstruction from stored data. Timing and departures retained.",
+ "unit": "Judged skill or distinct (task, source) at its first observed judgment in the stratum.",
+ "position": "First occurrence of the request within its load, indexed across both feedback cells.",
+ "static": "Change the verdict on the recorded trajectory. Keep the only observed verdict for singletons.",
+ "uncertainty": "Task BCa and percentile 95%. Wilson is descriptive. Cross-run differences are independent-task percentile 95% with no causal or multiplicity claim.",
+ "draws": 10000,
+ "seedsCurrentArchive": [
+  625341585,
+  716395069
+ ],
+ "archive": {
+  "7B": {
+   "engine": "qwen2.5-coder:7b-instruct",
+   "template": "A",
+   "modelDigest": null,
+   "summaryLfSha256": "25a817d068d0c6b94f16e05bd978ab44654af1f23d1e1bd096c1f74e4cc60082",
+   "candidatesLfSha256": "bbd6e0b8f95976fff16bc7c35302d10d97854c94b564c504e2f498e2e02371a0",
+   "cells": {
+    "sv1-ef0": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       324,
+       26,
+       39,
+       28
+      ],
+      "n": 417,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.48148148148148145,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.11764705882352941,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 26,
+        "den": 54,
+        "descriptiveWilson95": [
+         0.3539397274661188,
+         0.6114829980187293
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.10743801652892562,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.2659977742122278
+        ],
+        "bca95": [
+         0.013812154696132596,
+         0.3680560626929893
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 39,
+        "den": 363,
+        "descriptiveWilson95": [
+         0.07959439903594717,
+         0.14350322761670675
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.07428571428571429,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.014285714285714285,
+         0.15273775216138327
+        ],
+        "bca95": [
+         0.02349869451697128,
+         0.17812452299684178
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 26,
+        "den": 350,
+        "descriptiveWilson95": [
+         0.051195922066768915,
+         0.10661899031462975
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.582089552238806,
+        "definedDraws": 9845,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 39,
+        "den": 67,
+        "descriptiveWilson95": [
+         0.4626993150297929,
+         0.692576990443277
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.3740434649525558,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.9881358312994926,
+         0.08225262099669683
+        ],
+        "bca95": [
+         -0.9731903485254692,
+         0.2115626184206978
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       39,
+       5,
+       3,
+       2
+      ],
+      "n": 49,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.7142857142857143,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.3333333333333333,
+         1.0
+        ],
+        "bca95": [
+         0.2,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 7,
+        "descriptiveWilson95": [
+         0.35893445183261935,
+         0.9177810759959433
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.07142857142857142,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.15217391304347827
+        ],
+        "bca95": [
+         0.022727272727272728,
+         0.1794871794871795
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 42,
+        "descriptiveWilson95": [
+         0.02459040987330592,
+         0.19009426801158313
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.11363636363636363,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.023255813953488372,
+         0.20930232558139536
+        ],
+        "bca95": [
+         0.044444444444444446,
+         0.23337429910754273
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 44,
+        "descriptiveWilson95": [
+         0.04952780601092492,
+         0.23979152416608285
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.6,
+        "definedDraws": 9845,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 5,
+        "descriptiveWilson95": [
+         0.2307242812760128,
+         0.882379225767352
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.6428571428571429,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.9767441860465116,
+         -0.22674418604651164
+        ],
+        "bca95": [
+         -0.9736635921741074,
+         -0.09999999999999999
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "sv1-ef1": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       330,
+       33,
+       39,
+       52
+      ],
+      "n": 454,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.38823529411764707,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.13432835820895522,
+         0.8518518518518519
+        ],
+        "bca95": [
+         0.0975609756097561,
+         0.7619047619047619
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 33,
+        "den": 85,
+        "descriptiveWilson95": [
+         0.29161299694689413,
+         0.49452288767036445
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.10569105691056911,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.26287976037655103
+        ],
+        "bca95": [
+         0.013623978201634877,
+         0.36626133081355183
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 39,
+        "den": 369,
+        "descriptiveWilson95": [
+         0.07828358803313576,
+         0.1412238108477733
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.09090909090909091,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.021164021164021163,
+         0.17927521008403358
+        ],
+        "bca95": [
+         0.02865329512893983,
+         0.20484054078642902
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 33,
+        "den": 363,
+        "descriptiveWilson95": [
+         0.06546449329914741,
+         0.1249214544757235
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.42857142857142855,
+        "definedDraws": 9952,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.6923076923076923
+        ],
+        "bca95": [
+         0.06451612903225806,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 39,
+        "den": 91,
+        "descriptiveWilson95": [
+         0.33182663627211473,
+         0.5311025071462968
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.28254423720707794,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.8202555176037836,
+         0.07634610007094135
+        ],
+        "bca95": [
+         -0.6597566672457147,
+         0.1739801943617024
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       40,
+       7,
+       4,
+       5
+      ],
+      "n": 56,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.5833333333333334,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.25,
+         0.8905555555555514
+        ],
+        "bca95": [
+         0.2222222222222222,
+         0.8888888888888888
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 7,
+        "den": 12,
+        "descriptiveWilson95": [
+         0.31951131254954973,
+         0.8067396863412435
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.09090909090909091,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.2
+        ],
+        "bca95": [
+         0.022727272727272728,
+         0.2480217879217945
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 4,
+        "den": 44,
+        "descriptiveWilson95": [
+         0.03592219322731624,
+         0.21159239166598612
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.14893617021276595,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.041666666666666664,
+         0.2708333333333333
+        ],
+        "bca95": [
+         0.047619047619047616,
+         0.3076923076923077
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 7,
+        "den": 47,
+        "descriptiveWilson95": [
+         0.07406719996431721,
+         0.2768562242359355
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.4444444444444444,
+        "definedDraws": 9952,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.75
+        ],
+        "bca95": [
+         0.0,
+         0.7272727272727273
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 4,
+        "den": 9,
+        "descriptiveWilson95": [
+         0.18877852109766452,
+         0.733348706504507
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.49242424242424243,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.8571428571428571,
+         -0.11483348751156353
+        ],
+        "bca95": [
+         -0.8423772609819121,
+         -0.1003333515447946
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "pooled-verification-cells": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       654,
+       59,
+       78,
+       80
+      ],
+      "n": 871,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.4244604316546763,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.13264317916179666,
+         0.9080459770114943
+        ],
+        "bca95": [
+         0.03972646595860933,
+         0.76
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 59,
+        "den": 139,
+        "descriptiveWilson95": [
+         0.34541197176462135,
+         0.5075718875898195
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.10655737704918032,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.26456495418476156
+        ],
+        "bca95": [
+         0.0136986301369863,
+         0.3665176842958869
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 78,
+        "den": 732,
+        "descriptiveWilson95": [
+         0.08622328113807373,
+         0.13099940576633926
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.08274894810659186,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.01694915254237288,
+         0.1651053857673747
+        ],
+        "bca95": [
+         0.02639082636100893,
+         0.1898033299494272
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 59,
+        "den": 713,
+        "descriptiveWilson95": [
+         0.06469341335501351,
+         0.10527646955485696
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.4936708860759494,
+        "definedDraws": 9952,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.7647058823529411
+        ],
+        "bca95": [
+         0.1,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 78,
+        "den": 158,
+        "descriptiveWilson95": [
+         0.41679477879084703,
+         0.5708474482715289
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.31790305460549595,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.8727277465082343,
+         0.07797889760574318
+        ],
+        "bca95": [
+         -0.7128460518019625,
+         0.20244401836603357
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       40,
+       7,
+       4,
+       6
+      ],
+      "n": 57,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.5384615384615384,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.2,
+         0.8888888888888888
+        ],
+        "bca95": [
+         0.16666666666666666,
+         0.8666666666666667
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 7,
+        "den": 13,
+        "descriptiveWilson95": [
+         0.29143795714506004,
+         0.7679393219046169
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.09090909090909091,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.2
+        ],
+        "bca95": [
+         0.022727272727272728,
+         0.2480217879217945
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 4,
+        "den": 44,
+        "descriptiveWilson95": [
+         0.03592219322731624,
+         0.21159239166598612
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.14893617021276595,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.041666666666666664,
+         0.2708333333333333
+        ],
+        "bca95": [
+         0.047619047619047616,
+         0.3076923076923077
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 7,
+        "den": 47,
+        "descriptiveWilson95": [
+         0.07406719996431721,
+         0.2768562242359355
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.4,
+        "definedDraws": 9952,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "bca95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 4,
+        "den": 10,
+        "descriptiveWilson95": [
+         0.16818032970623614,
+         0.6873262302663417
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.4475524475524475,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -0.8571428571428571,
+         -0.06750392464678182
+        ],
+        "bca95": [
+         -0.8125,
+         -0.024304559463203354
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    }
+   }
+  },
+  "8B": {
+   "engine": "llama3.1:8b",
+   "template": "A",
+   "modelDigest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+   "summaryLfSha256": "f8af63325d4df62c12c0c5e44ac5c565bc5293f0ac75cbf6e49b9baf1e9554f0",
+   "candidatesLfSha256": "9f53d82b6e38ff5286fc62c062cc54579d7a6e8fa9a1b1232f84bea486ce4d61",
+   "cells": {
+    "sv1-ef0": {
+     "programsWithMultipleVerdicts": 1,
+     "observed": {
+      "tpFpFnTn": [
+       339,
+       21,
+       1,
+       9
+      ],
+      "n": 370,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.7,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.25,
+         1.0
+        ],
+        "bca95": [
+         0.1,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 21,
+        "den": 30,
+        "descriptiveWilson95": [
+         0.5212421254128504,
+         0.8333525173175619
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0029411764705882353,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.009259259259259259
+        ],
+        "bca95": [
+         0.0,
+         0.015105740181268883
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 340,
+        "descriptiveWilson95": [
+         0.0005193786765765353,
+         0.01646943599611923
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.058333333333333334,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.008426966292134831,
+         0.12684477180974787
+        ],
+        "bca95": [
+         0.016729179976998722,
+         0.1547599987655326
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 21,
+        "den": 360,
+        "descriptiveWilson95": [
+         0.038466802852037976,
+         0.08752614739964128
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.1,
+        "definedDraws": 8734,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 10,
+        "descriptiveWilson95": [
+         0.017876213095072896,
+         0.4041500267952385
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.6970588235294117,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.24729400131839158
+        ],
+        "bca95": [
+         -1.0,
+         -0.09500178960809492
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       40,
+       5,
+       1,
+       1
+      ],
+      "n": 47,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.8333333333333334,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.6,
+         1.0
+        ],
+        "bca95": [
+         0.5,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 6,
+        "descriptiveWilson95": [
+         0.43649717781352987,
+         0.9699466302516935
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.024390243902439025,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.07317073170731707
+        ],
+        "bca95": [
+         0.0,
+         0.11904761904761904
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 41,
+        "descriptiveWilson95": [
+         0.004318531568912411,
+         0.1259506205577423
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.1111111111111111,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.022727272727272728,
+         0.20454545454545456
+        ],
+        "bca95": [
+         0.044444444444444446,
+         0.22727272727272727
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 45,
+        "descriptiveWilson95": [
+         0.04840471794567186,
+         0.2349909699576858
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.5,
+        "definedDraws": 8734,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 2,
+        "descriptiveWilson95": [
+         0.09453120573423074,
+         0.9054687942657693
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.8089430894308943,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.5772727272727273
+        ],
+        "bca95": [
+         -1.0,
+         -0.4565217391304348
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "sv1-ef1": {
+     "programsWithMultipleVerdicts": 1,
+     "observed": {
+      "tpFpFnTn": [
+       333,
+       55,
+       0,
+       12
+      ],
+      "n": 400,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.8208955223880597,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.6785714285714286,
+         1.0
+        ],
+        "bca95": [
+         0.671875,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 55,
+        "den": 67,
+        "descriptiveWilson95": [
+         0.7125251075208199,
+         0.8944640866011804
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 333,
+        "descriptiveWilson95": [
+         0.0,
+         0.011404352760326315
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.14175257731958762,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.02472358121330724,
+         0.27314842306677223
+        ],
+        "bca95": [
+         0.045454545454545456,
+         0.3206972277398091
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 55,
+        "den": 388,
+        "descriptiveWilson95": [
+         0.11055115715500491,
+         0.1799782298152181
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.0,
+        "definedDraws": 8665,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 12,
+        "descriptiveWilson95": [
+         0.0,
+         0.24249400665524085
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.8208955223880597,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.6785714285714286
+        ],
+        "bca95": [
+         -1.0,
+         -0.671875
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       40,
+       11,
+       0,
+       2
+      ],
+      "n": 53,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.8461538461538461,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.7368421052631579,
+         1.0
+        ],
+        "bca95": [
+         0.7142857142857143,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 11,
+        "den": 13,
+        "descriptiveWilson95": [
+         0.5776536898051745,
+         0.9567418216419186
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 40,
+        "descriptiveWilson95": [
+         0.0,
+         0.08762160119728664
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.21568627450980393,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.044444444444444446,
+         0.3818560606060601
+        ],
+        "bca95": [
+         0.0851063829787234,
+         0.43333333333333335
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 11,
+        "den": 51,
+        "descriptiveWilson95": [
+         0.12493938408232766,
+         0.34626359585997457
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.0,
+        "definedDraws": 8665,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 2,
+        "descriptiveWilson95": [
+         0.0,
+         0.6576197724933469
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.8461538461538461,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.7368421052631579
+        ],
+        "bca95": [
+         -1.0,
+         -0.7142857142857143
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "pooled-verification-cells": {
+     "programsWithMultipleVerdicts": 2,
+     "observed": {
+      "tpFpFnTn": [
+       672,
+       76,
+       1,
+       21
+      ],
+      "n": 770,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.7835051546391752,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.5609756097560976,
+         1.0
+        ],
+        "bca95": [
+         0.5135135135135135,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 76,
+        "den": 97,
+        "descriptiveWilson95": [
+         0.6915983782533729,
+         0.8538122161906773
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0014858841010401188,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.004665993793717529
+        ],
+        "bca95": [
+         0.0,
+         0.007635131249527853
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 673,
+        "descriptiveWilson95": [
+         0.0002623432013077881,
+         0.008368125196523643
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.10160427807486631,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.019973368841544607,
+         0.20098116680300437
+        ],
+        "bca95": [
+         0.032093773706107075,
+         0.236183972511431
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 76,
+        "den": 748,
+        "descriptiveWilson95": [
+         0.08194804796121437,
+         0.12533163446696707
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.045454545454545456,
+        "definedDraws": 9558,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 22,
+        "descriptiveWilson95": [
+         0.00806942762126385,
+         0.21798045838657332
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.7820192705381351,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.5595990826268444
+        ],
+        "bca95": [
+         -0.9985528219971056,
+         -0.5121135531712139
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       41,
+       12,
+       1,
+       2
+      ],
+      "n": 56,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.8571428571428571,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.7777777777777778,
+         1.0
+        ],
+        "bca95": [
+         0.7692307692307693,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 12,
+        "den": 14,
+        "descriptiveWilson95": [
+         0.6005862050302965,
+         0.9599060787285351
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.023809523809523808,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.07142857142857142
+        ],
+        "bca95": [
+         0.0,
+         0.11363636363636363
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 42,
+        "descriptiveWilson95": [
+         0.004215404134432499,
+         0.12321201573766646
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.22641509433962265,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.044444444444444446,
+         0.3870967741935484
+        ],
+        "bca95": [
+         0.0851063829787234,
+         0.43283582089552236
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 12,
+        "den": 53,
+        "descriptiveWilson95": [
+         0.13454631010274265,
+         0.3552627025146104
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.3333333333333333,
+        "definedDraws": 9558,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1,
+        "den": 3,
+        "descriptiveWilson95": [
+         0.06149194472039621,
+         0.7923403991979522
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.8333333333333333,
+        "definedDraws": 9943,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.7433862433862434
+        ],
+        "bca95": [
+         -0.9772727272727273,
+         -0.7255434782608696
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    }
+   }
+  },
+  "7B-control-A": {
+   "engine": "qwen2.5-coder:7b-instruct",
+   "template": "A",
+   "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+   "summaryLfSha256": "15465c00d2ecb8427274baef4be559bf6ef27792ff2051c77159154e4cf6ef0e",
+   "candidatesLfSha256": "928a99838f7b57696c2e7fe4731bc3b2890b16c2ed7ef9461d1ad3dae61d2ae3",
+   "cells": {
+    "sv1-ef0": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       324,
+       26,
+       34,
+       28
+      ],
+      "n": 412,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.48148148148148145,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.11764705882352941,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 26,
+        "den": 54,
+        "descriptiveWilson95": [
+         0.3539397274661188,
+         0.6114829980187293
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.09497206703910614,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.2532334566121314
+        ],
+        "bca95": [
+         0.0,
+         0.36720529618968345
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 34,
+        "den": 358,
+        "descriptiveWilson95": [
+         0.06875979209437899,
+         0.12978423062440578
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.07428571428571429,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.014285714285714285,
+         0.15273775216138327
+        ],
+        "bca95": [
+         0.02349869451697128,
+         0.17812452299684178
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 26,
+        "den": 350,
+        "descriptiveWilson95": [
+         0.051195922066768915,
+         0.10661899031462975
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.5483870967741935,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 34,
+        "den": 62,
+        "descriptiveWilson95": [
+         0.4253251246984431,
+         0.6658028683240047
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.3865094144423753,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         0.0733766000287645
+        ],
+        "bca95": [
+         -0.9880597014925373,
+         0.20772924518450575
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       38,
+       5,
+       2,
+       2
+      ],
+      "n": 47,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.7142857142857143,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.3333333333333333,
+         1.0
+        ],
+        "bca95": [
+         0.2,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 7,
+        "descriptiveWilson95": [
+         0.35893445183261935,
+         0.9177810759959433
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.05,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.125
+        ],
+        "bca95": [
+         0.0,
+         0.16666666666666666
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 2,
+        "den": 40,
+        "descriptiveWilson95": [
+         0.013820667386148344,
+         0.16503877369140962
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.11627906976744186,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.023255813953488372,
+         0.21428571428571427
+        ],
+        "bca95": [
+         0.045454545454545456,
+         0.25
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 43,
+        "descriptiveWilson95": [
+         0.05070427739804166,
+         0.24479161810082128
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.5,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         1.0
+        ],
+        "bca95": [
+         0.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 2,
+        "den": 4,
+        "descriptiveWilson95": [
+         0.15003898915214947,
+         0.8499610108478506
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.6642857142857143,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.23911771368166737
+        ],
+        "bca95": [
+         -0.9761904761904762,
+         -0.1089072241347357
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "sv1-ef1": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       330,
+       44,
+       34,
+       32
+      ],
+      "n": 440,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.5789473684210527,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.16666666666666666,
+         1.0
+        ],
+        "bca95": [
+         0.09396092153446722,
+         0.9487179487179487
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 44,
+        "den": 76,
+        "descriptiveWilson95": [
+         0.4667840461701027,
+         0.6835138088196124
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.09340659340659341,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.25
+        ],
+        "bca95": [
+         0.0,
+         0.3646980362863295
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 34,
+        "den": 364,
+        "descriptiveWilson95": [
+         0.06761306270464543,
+         0.12769243399227137
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.11764705882352941,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.021972049689441,
+         0.23157894736842105
+        ],
+        "bca95": [
+         0.0392156862745098,
+         0.2722693882676214
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 44,
+        "den": 374,
+        "descriptiveWilson95": [
+         0.08881598000691712,
+         0.15425279044338375
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.5151515151515151,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.6
+        ],
+        "bca95": [
+         0.0,
+         0.6
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 34,
+        "den": 66,
+        "descriptiveWilson95": [
+         0.39710591285717234,
+         0.6315303732939324
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.48554077501445925,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         0.00904754155943617
+        ],
+        "bca95": [
+         -0.9233258162564957,
+         0.14563106796116504
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       39,
+       9,
+       3,
+       3
+      ],
+      "n": 54,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.75,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.4,
+         1.0
+        ],
+        "bca95": [
+         0.375,
+         1.0
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 9,
+        "den": 12,
+        "descriptiveWilson95": [
+         0.46769466506643426,
+         0.9110583316059453
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.07142857142857142,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.17777777777777778
+        ],
+        "bca95": [
+         0.0,
+         0.2462944983075128
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 42,
+        "descriptiveWilson95": [
+         0.02459040987330592,
+         0.19009426801158313
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.1875,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.045454545454545456,
+         0.3269230769230769
+        ],
+        "bca95": [
+         0.06666666666666667,
+         0.36363636363636365
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 9,
+        "den": 48,
+        "descriptiveWilson95": [
+         0.10191390954847647,
+         0.31939867149284695
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.5,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "bca95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 6,
+        "descriptiveWilson95": [
+         0.18761630648265054,
+         0.8123836935173494
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.6785714285714286,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.29094202898550814
+        ],
+        "bca95": [
+         -1.0,
+         -0.22338097067241425
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "pooled-verification-cells": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       654,
+       70,
+       68,
+       60
+      ],
+      "n": 852,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.5384615384615384,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.14285714285714285,
+         1.0
+        ],
+        "bca95": [
+         0.050245484360535296,
+         0.9578947368421052
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 70,
+        "den": 130,
+        "descriptiveWilson95": [
+         0.4528937288666052,
+         0.6218215356568999
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.09418282548476455,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.25140802813987156
+        ],
+        "bca95": [
+         0.0,
+         0.3659935039711364
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 68,
+        "den": 722,
+        "descriptiveWilson95": [
+         0.07497356502007435,
+         0.1176875968924741
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.09668508287292818,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.01694915254237288,
+         0.1937365343182517
+        ],
+        "bca95": [
+         0.03150748909114852,
+         0.22691262904125062
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 70,
+        "den": 724,
+        "descriptiveWilson95": [
+         0.07723861410118592,
+         0.12038884594177089
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.53125,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "bca95": [
+         0.0,
+         0.6666666666666666
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 68,
+        "den": 128,
+        "descriptiveWilson95": [
+         0.44515370795994524,
+         0.6155252322729605
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.4442787129767739,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         0.03865950407550508
+        ],
+        "bca95": [
+         -0.9396491742044164,
+         0.1707118995950102
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       39,
+       9,
+       3,
+       4
+      ],
+      "n": 55,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.6923076923076923,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.3333333333333333,
+         1.0
+        ],
+        "bca95": [
+         0.2,
+         0.9375
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 9,
+        "den": 13,
+        "descriptiveWilson95": [
+         0.42369343180549035,
+         0.8731929634428948
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.07142857142857142,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.17777777777777778
+        ],
+        "bca95": [
+         0.0,
+         0.2462944983075128
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 42,
+        "descriptiveWilson95": [
+         0.02459040987330592,
+         0.19009426801158313
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.1875,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.045454545454545456,
+         0.3269230769230769
+        ],
+        "bca95": [
+         0.06666666666666667,
+         0.36363636363636365
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 9,
+        "den": 48,
+        "descriptiveWilson95": [
+         0.10191390954847647,
+         0.31939867149284695
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.42857142857142855,
+        "definedDraws": 9528,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.5
+        ],
+        "bca95": [
+         0.0,
+         0.5
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 3,
+        "den": 7,
+        "descriptiveWilson95": [
+         0.15821985525146975,
+         0.7495416354723428
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -0.6208791208791209,
+        "definedDraws": 9995,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -0.19678876678876686
+        ],
+        "bca95": [
+         -0.9230769230769231,
+         -0.05695992407693501
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 44
+     }
+    }
+   }
+  },
+  "7B-control-B": {
+   "engine": "qwen2.5-coder:7b-instruct",
+   "template": "B",
+   "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+   "summaryLfSha256": "474fe98434ff6d24111829bc80df83825192616e57cd8f9f01f341f62e5cd894",
+   "candidatesLfSha256": "fd4b5408eb2592a9322728e23b51ad669f82bbdcdc8d7b5365636a3ef9439be2",
+   "cells": {
+    "sv1-ef0": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       330,
+       30,
+       0,
+       0
+      ],
+      "n": 360,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 30,
+        "den": 30,
+        "descriptiveWilson95": [
+         0.8864866068260312,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 330,
+        "descriptiveWilson95": [
+         0.0,
+         0.011506835712569085
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.08333333333333333,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.017673444976076556,
+         0.1685082872928177
+        ],
+        "bca95": [
+         0.026385224274406333,
+         0.19533133090444588
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 30,
+        "den": 360,
+        "descriptiveWilson95": [
+         0.058994550384909986,
+         0.11647049702233457
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       39,
+       5,
+       0,
+       0
+      ],
+      "n": 44,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 5,
+        "den": 5,
+        "descriptiveWilson95": [
+         0.5655175352168251,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 39,
+        "descriptiveWilson95": [
+         0.0,
+         0.08966685370757142
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.11363636363636363,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.022727272727272728,
+         0.20454545454545456
+        ],
+        "bca95": [
+         0.045454545454545456,
+         0.22727272727272727
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 5,
+        "den": 44,
+        "descriptiveWilson95": [
+         0.04952780601092492,
+         0.23979152416608285
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "sv1-ef1": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       344,
+       46,
+       0,
+       0
+      ],
+      "n": 390,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 46,
+        "den": 46,
+        "descriptiveWilson95": [
+         0.9229264369144198,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 344,
+        "descriptiveWilson95": [
+         0.0,
+         0.01104370604274152
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.11794871794871795,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.02506265664160401,
+         0.22912072879678674
+        ],
+        "bca95": [
+         0.04130989034001883,
+         0.26958356090006935
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 46,
+        "den": 390,
+        "descriptiveWilson95": [
+         0.08960271379635695,
+         0.15374764121115958
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       41,
+       8,
+       0,
+       0
+      ],
+      "n": 49,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 8,
+        "den": 8,
+        "descriptiveWilson95": [
+         0.6755924351161198,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 41,
+        "descriptiveWilson95": [
+         0.0,
+         0.08566757018443186
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.16326530612244897,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.043478260869565216,
+         0.28846153846153844
+        ],
+        "bca95": [
+         0.06521739130434782,
+         0.32075471698113206
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 8,
+        "den": 49,
+        "descriptiveWilson95": [
+         0.08512698370728837,
+         0.2903633843391683
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     }
+    },
+    "pooled-verification-cells": {
+     "programsWithMultipleVerdicts": 0,
+     "observed": {
+      "tpFpFnTn": [
+       674,
+       76,
+       0,
+       0
+      ],
+      "n": 750,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 76,
+        "den": 76,
+        "descriptiveWilson95": [
+         0.9518864149348628,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 674,
+        "descriptiveWilson95": [
+         0.0,
+         0.005667193664101751
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.10133333333333333,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.02097810566396954,
+         0.20050449363401845
+        ],
+        "bca95": [
+         0.03501945525291829,
+         0.23214206657063682
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 76,
+        "den": 750,
+        "descriptiveWilson95": [
+         0.08172741660079268,
+         0.12500233671430325
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       41,
+       8,
+       0,
+       0
+      ],
+      "n": 49,
+      "tasksWithObservations": 44,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 8,
+        "den": 8,
+        "descriptiveWilson95": [
+         0.6755924351161198,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 41,
+        "descriptiveWilson95": [
+         0.0,
+         0.08566757018443186
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.16326530612244897,
+        "definedDraws": 10000,
+        "definedDeletions": 44,
+        "percentile95": [
+         0.043478260869565216,
+         0.28846153846153844
+        ],
+        "bca95": [
+         0.06521739130434782,
+         0.32075471698113206
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 8,
+        "den": 49,
+        "descriptiveWilson95": [
+         0.08512698370728837,
+         0.2903633843391683
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 9944,
+        "definedDeletions": 44,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 44
+     }
+    }
+   }
+  }
+ },
+ "public73": {
+  "A": {
+   "pilot": {
+    "firstInRun": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 8,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 8,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 0,
+     "pilotUnusableToUsable": 4
+    },
+    "sv0-ef0": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 8,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 8,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 0,
+     "pilotUnusableToUsable": 4
+    },
+    "sv0-ef1": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 17,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 17,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 3
+    },
+    "sv1-ef0": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 19,
+     "differentUsability": 5,
+     "differentSourceSamePrompt": 19,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 4
+    },
+    "sv1-ef1": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 19,
+     "differentUsability": 6,
+     "differentSourceSamePrompt": 19,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 5
+    }
+   },
+   "uniqueRequests": 371,
+   "singletons": 55,
+   "changedVerdict": 0,
+   "cells": {
+    "sv1-ef0": {
+     "observed": {
+      "tpFpFnTn": [
+       209,
+       114,
+       601,
+       757
+      ],
+      "n": 1681,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.13088404133180254,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.07010260751412674,
+         0.21746598639455775
+        ],
+        "bca95": [
+         0.07091302192420483,
+         0.22005489669324593
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 114,
+        "den": 871,
+        "descriptiveWilson95": [
+         0.11009676075311249,
+         0.15491292355382655
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7419753086419754,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.6126753604631743,
+         0.8358994708994709
+        ],
+        "bca95": [
+         0.6158510698340093,
+         0.8370408991108584
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 601,
+        "den": 810,
+        "descriptiveWilson95": [
+         0.7107504486426831,
+         0.7709158461268558
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.35294117647058826,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2114258760107817,
+         0.5027090996321765
+        ],
+        "bca95": [
+         0.21476794541058436,
+         0.5073815100267383
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 114,
+        "den": 323,
+        "descriptiveWilson95": [
+         0.3028320915576749,
+         0.4065071081179783
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.4425625920471281,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3274119424503056,
+         0.5618677577776431
+        ],
+        "bca95": [
+         0.33016798431472044,
+         0.5659463544195136
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 601,
+        "den": 1358,
+        "descriptiveWilson95": [
+         0.4163443905516396,
+         0.46910483043544177
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.6110912673101728,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.4425626940994595,
+         0.7311433636182179
+        ],
+        "bca95": [
+         0.4549917802652886,
+         0.7364782044402914
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.13088404133180254,
+         "archive": 0.48148148148148145,
+         "difference": -0.3505974401496789,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8984463110902255,
+          0.025429641107409817
+         ]
+        },
+        "falseFail": {
+         "current": 0.7419753086419754,
+         "archive": 0.10743801652892562,
+         "difference": 0.6345372921130498,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.4331613504792599,
+          0.7932347574994582
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.35294117647058826,
+         "archive": 0.07428571428571429,
+         "difference": 0.27865546218487397,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.11841822039658516,
+          0.44143852051416
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4425625920471281,
+         "archive": 0.582089552238806,
+         "difference": -0.13952696019167787,
+         "definedDraws": 9845,
+         "independentPercentile95": [
+          -0.6042628205128205,
+          0.3826933366259202
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6110912673101728,
+         "archive": -0.3740434649525558,
+         "difference": 0.9851347322627286,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.49144489427607185,
+          1.6445578237022664
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.13088404133180254,
+         "archive": 0.7,
+         "difference": -0.5691159586681974,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.9175068744271311,
+          -0.11419639019785446
+         ]
+        },
+        "falseFail": {
+         "current": 0.7419753086419754,
+         "archive": 0.0029411764705882353,
+         "difference": 0.7390341321713871,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.6088946586912881,
+          0.8332135876579954
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.35294117647058826,
+         "archive": 0.058333333333333334,
+         "difference": 0.2946078431372549,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.1383882353149134,
+          0.454384546255831
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4425625920471281,
+         "archive": 0.1,
+         "difference": 0.34256259204712813,
+         "definedDraws": 8734,
+         "independentPercentile95": [
+          -0.6370773793698616,
+          0.5244838971523843
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6110912673101728,
+         "archive": -0.6970588235294117,
+         "difference": 1.3081500908395847,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          0.8307475886180236,
+          1.701286564286914
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.13088404133180254,
+         "archive": 0.48148148148148145,
+         "difference": -0.3505974401496789,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8984463110902255,
+          0.025429641107409817
+         ]
+        },
+        "falseFail": {
+         "current": 0.7419753086419754,
+         "archive": 0.09497206703910614,
+         "difference": 0.6470032416028693,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.44172635726692977,
+          0.8051265499027179
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.35294117647058826,
+         "archive": 0.07428571428571429,
+         "difference": 0.27865546218487397,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.11841822039658516,
+          0.44143852051416
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4425625920471281,
+         "archive": 0.5483870967741935,
+         "difference": -0.1058245047270654,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.5910484828183823,
+          0.47912229291485725
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6110912673101728,
+         "archive": -0.3865094144423753,
+         "difference": 0.9976006817525481,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.5030773499498981,
+          1.659157130452761
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       30,
+       18,
+       72,
+       112
+      ],
+      "n": 232,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.13846153846153847,
+       "falseFail": 0.7058823529411765,
+       "falseDiscovery": 0.375,
+       "falseOmission": 0.391304347826087,
+       "falseFailMinusFalsePass": 0.567420814479638
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       179,
+       96,
+       529,
+       645
+      ],
+      "n": 1449,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.12955465587044535,
+       "falseFail": 0.7471751412429378,
+       "falseDiscovery": 0.3490909090909091,
+       "falseOmission": 0.4505962521294719,
+       "falseFailMinusFalsePass": 0.6176204853724925
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       209,
+       114,
+       601,
+       757
+      ],
+      "n": 1681,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.13088404133180254,
+       "falseFail": 0.7419753086419754,
+       "falseDiscovery": 0.35294117647058826,
+       "falseOmission": 0.4425625920471281,
+       "falseFailMinusFalsePass": 0.6110912673101728
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       209,
+       114,
+       601,
+       757
+      ],
+      "n": 1681,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.13088404133180254,
+       "falseFail": 0.7419753086419754,
+       "falseDiscovery": 0.35294117647058826,
+       "falseOmission": 0.4425625920471281,
+       "falseFailMinusFalsePass": 0.6110912673101728
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       30,
+       18,
+       72,
+       112
+      ],
+      "n": 232,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.13846153846153847,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.07462686567164178,
+         0.23529411764705882
+        ],
+        "bca95": [
+         0.07453416149068323,
+         0.23497115939715849
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 18,
+        "den": 130,
+        "descriptiveWilson95": [
+         0.08941196778600569,
+         0.20826454569304476
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7058823529411765,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.5656455862977602,
+         0.8130081300813008
+        ],
+        "bca95": [
+         0.5697674418604651,
+         0.8157894736842105
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 72,
+        "den": 102,
+        "descriptiveWilson95": [
+         0.6112835092896618,
+         0.7855364180617945
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.375,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.23076923076923078,
+         0.5277777777777778
+        ],
+        "bca95": [
+         0.23529411764705882,
+         0.5319148936170213
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 18,
+        "den": 48,
+        "descriptiveWilson95": [
+         0.25215266760868205,
+         0.5163723648078473
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.391304347826087,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2872340425531915,
+         0.5128205128205128
+        ],
+        "bca95": [
+         0.2857142857142857,
+         0.5092664459041324
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 72,
+        "den": 184,
+        "descriptiveWilson95": [
+         0.32369917396262493,
+         0.46335529073793735
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.567420814479638,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.37872760201459055,
+         0.7023013284822125
+        ],
+        "bca95": [
+         0.3908545932098041,
+         0.7101961900230616
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.13846153846153847,
+         "archive": 0.7142857142857143,
+         "difference": -0.5758241758241758,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8919210577483959,
+          -0.1586601307189544
+         ]
+        },
+        "falseFail": {
+         "current": 0.7058823529411765,
+         "archive": 0.07142857142857142,
+         "difference": 0.6344537815126051,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.4769490763648359,
+          0.7639948286307772
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.375,
+         "archive": 0.11363636363636363,
+         "difference": 0.26136363636363635,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0860295954045954,
+          0.4396830550401979
+         ]
+        },
+        "falseOmission": {
+         "current": 0.391304347826087,
+         "archive": 0.6,
+         "difference": -0.208695652173913,
+         "definedDraws": 9845,
+         "independentPercentile95": [
+          -0.651407884151247,
+          0.32232977303070726
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.567420814479638,
+         "archive": -0.6428571428571429,
+         "difference": 1.210277957336781,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.7488884820596056,
+          1.592108590798374
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.13846153846153847,
+         "archive": 0.8333333333333334,
+         "difference": -0.6948717948717948,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.9124498175182482,
+          -0.44426095820591277
+         ]
+        },
+        "falseFail": {
+         "current": 0.7058823529411765,
+         "archive": 0.024390243902439025,
+         "difference": 0.6814921090387375,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.5340889764996908,
+          0.7964601769911505
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.375,
+         "archive": 0.1111111111111111,
+         "difference": 0.2638888888888889,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.09090909090909091,
+          0.44192176870748295
+         ]
+        },
+        "falseOmission": {
+         "current": 0.391304347826087,
+         "archive": 0.5,
+         "difference": -0.10869565217391303,
+         "definedDraws": 8734,
+         "independentPercentile95": [
+          -0.6832579185520362,
+          0.4681340584868588
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.567420814479638,
+         "archive": -0.8089430894308943,
+         "difference": 1.3763639039105322,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          1.074065947042316,
+          1.6529252292605952
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.13846153846153847,
+         "archive": 0.7142857142857143,
+         "difference": -0.5758241758241758,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8919210577483959,
+          -0.1586601307189544
+         ]
+        },
+        "falseFail": {
+         "current": 0.7058823529411765,
+         "archive": 0.05,
+         "difference": 0.6558823529411765,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.49889122977608513,
+          0.7804878048780488
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.375,
+         "archive": 0.11627906976744186,
+         "difference": 0.25872093023255816,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.082996037217473,
+          0.43859748803827747
+         ]
+        },
+        "falseOmission": {
+         "current": 0.391304347826087,
+         "archive": 0.5,
+         "difference": -0.10869565217391303,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.6378561895228562,
+          0.42773957100076604
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.567420814479638,
+         "archive": -0.6642857142857143,
+         "difference": 1.2317065287653524,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.7698982481405908,
+          1.615552442250613
+         ]
+        }
+       }
+      }
+     }
+    },
+    "sv1-ef1": {
+     "observed": {
+      "tpFpFnTn": [
+       226,
+       185,
+       638,
+       748
+      ],
+      "n": 1797,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.1982851018220793,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.10337507757229739,
+         0.3200601676265393
+        ],
+        "bca95": [
+         0.10629308824241814,
+         0.32613726336747256
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 185,
+        "den": 933,
+        "descriptiveWilson95": [
+         0.1739611762051841,
+         0.22508335294203113
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7384259259259259,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.6096859588047577,
+         0.8310148242962316
+        ],
+        "bca95": [
+         0.612456858444441,
+         0.8328324812212046
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 638,
+        "den": 864,
+        "descriptiveWilson95": [
+         0.7081114144903174,
+         0.7666296753855512
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.45012165450121655,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.28160780046869766,
+         0.5990813424083189
+        ],
+        "bca95": [
+         0.29237994395971767,
+         0.6104401798563309
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 185,
+        "den": 411,
+        "descriptiveWilson95": [
+         0.402706690238842,
+         0.4984603721937455
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.4603174603174603,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3419838745848761,
+         0.5783498230142765
+        ],
+        "bca95": [
+         0.34148670828037864,
+         0.5778200093299443
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 638,
+        "den": 1386,
+        "descriptiveWilson95": [
+         0.4342231663152677,
+         0.48663111580311347
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.5401408241038466,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3462391627017469,
+         0.6844945522203058
+        ],
+        "bca95": [
+         0.3533879317208537,
+         0.6887236522707797
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.1982851018220793,
+         "archive": 0.38823529411764707,
+         "difference": -0.18995019229556775,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.6504217353768879,
+          0.09483639847270578
+         ]
+        },
+        "falseFail": {
+         "current": 0.7384259259259259,
+         "archive": 0.10569105691056911,
+         "difference": 0.6327348690153568,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.43171313967334485,
+          0.789552615737513
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45012165450121655,
+         "archive": 0.09090909090909091,
+         "difference": 0.3592125635921256,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.17002096068301606,
+          0.5280963526338668
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4603174603174603,
+         "archive": 0.42857142857142855,
+         "difference": 0.031746031746031744,
+         "definedDraws": 9952,
+         "independentPercentile95": [
+          -0.2543675786922876,
+          0.45331732110823225
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5401408241038466,
+         "archive": -0.28254423720707794,
+         "difference": 0.8226850613109244,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.4151322621635721,
+          1.3792685497520563
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.1982851018220793,
+         "archive": 0.8208955223880597,
+         "difference": -0.6226104205659804,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.8496650140694091,
+          -0.4319014214659522
+         ]
+        },
+        "falseFail": {
+         "current": 0.7384259259259259,
+         "archive": 0.0,
+         "difference": 0.7384259259259259,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.6096859588047577,
+          0.8310148242962316
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45012165450121655,
+         "archive": 0.14175257731958762,
+         "difference": 0.3083690771816289,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.09440665002324619,
+          0.5018163756532078
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4603174603174603,
+         "archive": 0.0,
+         "difference": 0.4603174603174603,
+         "definedDraws": 8665,
+         "independentPercentile95": [
+          0.3433099064416491,
+          0.5783166382057285
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5401408241038466,
+         "archive": -0.8208955223880597,
+         "difference": 1.3610363464919062,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          1.1181122137301538,
+          1.6190130550030974
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.1982851018220793,
+         "archive": 0.5789473684210527,
+         "difference": -0.38066226659897334,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8046829041605161,
+          0.05073282479378233
+         ]
+        },
+        "falseFail": {
+         "current": 0.7384259259259259,
+         "archive": 0.09340659340659341,
+         "difference": 0.6450193325193325,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.44175386606717076,
+          0.8039247769665966
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45012165450121655,
+         "archive": 0.11764705882352941,
+         "difference": 0.3324745956776871,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.1299816704656932,
+          0.5143264746963815
+         ]
+        },
+        "falseOmission": {
+         "current": 0.4603174603174603,
+         "archive": 0.5151515151515151,
+         "difference": -0.054834054834054846,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.21336668242319357,
+          0.494223207040759
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5401408241038466,
+         "archive": -0.48554077501445925,
+         "difference": 1.0256815991183057,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.4888678348819373,
+          1.555640529323981
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       3,
+       12,
+       47,
+       77
+      ],
+      "n": 139,
+      "tasksWithObservations": 45,
+      "rates": {
+       "falsePass": 0.1348314606741573,
+       "falseFail": 0.94,
+       "falseDiscovery": 0.8,
+       "falseOmission": 0.3790322580645161,
+       "falseFailMinusFalsePass": 0.8051685393258426
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       223,
+       173,
+       591,
+       671
+      ],
+      "n": 1658,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.20497630331753555,
+       "falseFail": 0.726044226044226,
+       "falseDiscovery": 0.43686868686868685,
+       "falseOmission": 0.4683042789223455,
+       "falseFailMinusFalsePass": 0.5210679227266904
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       226,
+       185,
+       638,
+       748
+      ],
+      "n": 1797,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.1982851018220793,
+       "falseFail": 0.7384259259259259,
+       "falseDiscovery": 0.45012165450121655,
+       "falseOmission": 0.4603174603174603,
+       "falseFailMinusFalsePass": 0.5401408241038466
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       226,
+       185,
+       638,
+       748
+      ],
+      "n": 1797,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.1982851018220793,
+       "falseFail": 0.7384259259259259,
+       "falseDiscovery": 0.45012165450121655,
+       "falseOmission": 0.4603174603174603,
+       "falseFailMinusFalsePass": 0.5401408241038466
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       33,
+       27,
+       83,
+       99
+      ],
+      "n": 242,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.21428571428571427,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.11278195488721804,
+         0.3469495166487646
+        ],
+        "bca95": [
+         0.11538461538461539,
+         0.35294117647058826
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 27,
+        "den": 126,
+        "descriptiveWilson95": [
+         0.1516562240602009,
+         0.29382135564391243
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7155172413793104,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.57,
+         0.8187510486577181
+        ],
+        "bca95": [
+         0.5806451612903226,
+         0.8226950354609929
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 83,
+        "den": 116,
+        "descriptiveWilson95": [
+         0.6275380247564369,
+         0.7896798603730292
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.45,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2857142857142857,
+         0.5942028985507246
+        ],
+        "bca95": [
+         0.2962317206767745,
+         0.603154754010943
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 27,
+        "den": 60,
+        "descriptiveWilson95": [
+         0.3309365440675524,
+         0.5750806411466566
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.45604395604395603,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3356121033466274,
+         0.5824754779301371
+        ],
+        "bca95": [
+         0.3374233128834356,
+         0.5839942025793065
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 83,
+        "den": 182,
+        "descriptiveWilson95": [
+         0.3853387083853313,
+         0.5285664013704132
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.5012315270935961,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.28231106986850146,
+         0.6625421210056035
+        ],
+        "bca95": [
+         0.2934199534255117,
+         0.6682919146178805
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.21428571428571427,
+         "archive": 0.5833333333333334,
+         "difference": -0.36904761904761907,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.7064849322202262,
+          0.0024478769387235523
+         ]
+        },
+        "falseFail": {
+         "current": 0.7155172413793104,
+         "archive": 0.09090909090909091,
+         "difference": 0.6246081504702194,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.44965901916087525,
+          0.7663819556501178
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45,
+         "archive": 0.14893617021276595,
+         "difference": 0.30106382978723406,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.09820990896358542,
+          0.49131059048178605
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45604395604395603,
+         "archive": 0.4444444444444444,
+         "difference": 0.011599511599511614,
+         "definedDraws": 9952,
+         "independentPercentile95": [
+          -0.3216821298910851,
+          0.438868587975731
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5012315270935961,
+         "archive": -0.49242424242424243,
+         "difference": 0.9936557695178385,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.5586729762772076,
+          1.3948311042455388
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.21428571428571427,
+         "archive": 0.8461538461538461,
+         "difference": -0.6318681318681318,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.836593505326659,
+          -0.45901162790697697
+         ]
+        },
+        "falseFail": {
+         "current": 0.7155172413793104,
+         "archive": 0.0,
+         "difference": 0.7155172413793104,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.57,
+          0.8187510486577181
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45,
+         "archive": 0.21568627450980393,
+         "difference": 0.23431372549019608,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.45567884548308335
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45604395604395603,
+         "archive": 0.0,
+         "difference": 0.45604395604395603,
+         "definedDraws": 8665,
+         "independentPercentile95": [
+          0.33658536585365856,
+          0.5825854292485283
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5012315270935961,
+         "archive": -0.8461538461538461,
+         "difference": 1.3473853732474423,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          1.1028114406340752,
+          1.585364176983487
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.21428571428571427,
+         "archive": 0.75,
+         "difference": -0.5357142857142857,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.7914676966292135,
+          -0.17239206027238488
+         ]
+        },
+        "falseFail": {
+         "current": 0.7155172413793104,
+         "archive": 0.07142857142857142,
+         "difference": 0.644088669950739,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.4674883540372671,
+          0.7825497135153354
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.45,
+         "archive": 0.1875,
+         "difference": 0.2625,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0503104951606482,
+          0.4683537143974718
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45604395604395603,
+         "archive": 0.5,
+         "difference": -0.043956043956043966,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.2649872291021672,
+          0.4909090909090909
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.5012315270935961,
+         "archive": -0.6785714285714286,
+         "difference": 1.1798029556650247,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.7359532273990218,
+          1.517948216155841
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pooled-verification-cells": {
+     "observed": {
+      "tpFpFnTn": [
+       435,
+       299,
+       1239,
+       1505
+      ],
+      "n": 3478,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.16574279379157428,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.08792519106720882,
+         0.26959317090591645
+        ],
+        "bca95": [
+         0.09102259232825664,
+         0.27429886314463353
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 299,
+        "den": 1804,
+        "descriptiveWilson95": [
+         0.14929738009651644,
+         0.18360872507339826
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7401433691756273,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.6129517248240356,
+         0.8324875921233641
+        ],
+        "bca95": [
+         0.6150247131999216,
+         0.8332354504650044
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1239,
+        "den": 1674,
+        "descriptiveWilson95": [
+         0.7186019098859017,
+         0.7605852002985781
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.40735694822888285,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2513948006266442,
+         0.5561098829219511
+        ],
+        "bca95": [
+         0.2587051978892927,
+         0.564415023259758
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 299,
+        "den": 734,
+        "descriptiveWilson95": [
+         0.37238318406091553,
+         0.4432953761851143
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.45153061224489793,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.34021265442613585,
+         0.5656308507405629
+        ],
+        "bca95": [
+         0.3428584673585433,
+         0.5678884297728255
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 1239,
+        "den": 2744,
+        "descriptiveWilson95": [
+         0.4329914331576115,
+         0.4702053109099443
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.574400575384053,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3934879017075858,
+         0.7053037766464962
+        ],
+        "bca95": [
+         0.4022955093056597,
+         0.7104313603644145
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.16574279379157428,
+         "archive": 0.4244604316546763,
+         "difference": -0.258717637863102,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.7333228191458986,
+          0.055476814704057915
+         ]
+        },
+        "falseFail": {
+         "current": 0.7401433691756273,
+         "archive": 0.10655737704918032,
+         "difference": 0.633585992126447,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.4329438164708968,
+          0.7905706118958222
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.40735694822888285,
+         "archive": 0.08274894810659186,
+         "difference": 0.32460800012229096,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.14975231603334876,
+          0.489746997820362
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45153061224489793,
+         "archive": 0.4936708860759494,
+         "difference": -0.042140273831051456,
+         "definedDraws": 9952,
+         "independentPercentile95": [
+          -0.31882722410297437,
+          0.4374247885142381
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.574400575384053,
+         "archive": -0.31790305460549595,
+         "difference": 0.8923036299895489,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.4532035123737791,
+          1.4561904536034362
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.16574279379157428,
+         "archive": 0.7835051546391752,
+         "difference": -0.6177623608476009,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.8747276694041709,
+          -0.37141868780941684
+         ]
+        },
+        "falseFail": {
+         "current": 0.7401433691756273,
+         "archive": 0.0014858841010401188,
+         "difference": 0.7386574850745872,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.611895793095163,
+          0.8310178906214178
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.40735694822888285,
+         "archive": 0.10160427807486631,
+         "difference": 0.3057526701540165,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.12290460902848811,
+          0.4806268325557295
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45153061224489793,
+         "archive": 0.045454545454545456,
+         "difference": 0.40607606679035246,
+         "definedDraws": 9558,
+         "independentPercentile95": [
+          -0.5820709613079245,
+          0.5401757831339828
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.574400575384053,
+         "archive": -0.7820192705381351,
+         "difference": 1.3564198459221881,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          1.0730609193234846,
+          1.6489199899947307
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.16574279379157428,
+         "archive": 0.5384615384615384,
+         "difference": -0.37271874466996413,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8410527258758544,
+          0.037319838206036314
+         ]
+        },
+        "falseFail": {
+         "current": 0.7401433691756273,
+         "archive": 0.09418282548476455,
+         "difference": 0.6459605436908628,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.4436705957385252,
+          0.8048033279280798
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.40735694822888285,
+         "archive": 0.09668508287292818,
+         "difference": 0.3106718653559547,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.12937054761589484,
+          0.48268712348448495
+         ]
+        },
+        "falseOmission": {
+         "current": 0.45153061224489793,
+         "archive": 0.53125,
+         "difference": -0.07971938775510207,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.26330485254791225,
+          0.4857381194291783
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.574400575384053,
+         "archive": -0.4442787129767739,
+         "difference": 1.0186792883608269,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.5011057502883802,
+          1.5942991948667948
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       33,
+       30,
+       119,
+       189
+      ],
+      "n": 371,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.136986301369863,
+       "falseFail": 0.7828947368421053,
+       "falseDiscovery": 0.47619047619047616,
+       "falseOmission": 0.38636363636363635,
+       "falseFailMinusFalsePass": 0.6459084354722423
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       402,
+       269,
+       1120,
+       1316
+      ],
+      "n": 3107,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.16971608832807572,
+       "falseFail": 0.735873850197109,
+       "falseDiscovery": 0.4008941877794337,
+       "falseOmission": 0.45977011494252873,
+       "falseFailMinusFalsePass": 0.5661577618690333
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       435,
+       299,
+       1239,
+       1505
+      ],
+      "n": 3478,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.16574279379157428,
+       "falseFail": 0.7401433691756273,
+       "falseDiscovery": 0.40735694822888285,
+       "falseOmission": 0.45153061224489793,
+       "falseFailMinusFalsePass": 0.574400575384053
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       435,
+       299,
+       1239,
+       1505
+      ],
+      "n": 3478,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 0.16574279379157428,
+       "falseFail": 0.7401433691756273,
+       "falseDiscovery": 0.40735694822888285,
+       "falseOmission": 0.45153061224489793,
+       "falseFailMinusFalsePass": 0.574400575384053
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       33,
+       30,
+       119,
+       189
+      ],
+      "n": 371,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 0.136986301369863,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.07376731477951455,
+         0.22758962103106858
+        ],
+        "bca95": [
+         0.07534246575342465,
+         0.23076923076923078
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 30,
+        "den": 219,
+        "descriptiveWilson95": [
+         0.09766872047728281,
+         0.18881952618270315
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.7828947368421053,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.6545421122994652,
+         0.8663671274961596
+        ],
+        "bca95": [
+         0.6638185777240809,
+         0.870506442928152
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 119,
+        "den": 152,
+        "descriptiveWilson95": [
+         0.7108187136913712,
+         0.8410241697800206
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.47619047619047616,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.3181818181818182,
+         0.6176470588235294
+        ],
+        "bca95": [
+         0.32507979723666747,
+         0.6216216216216216
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 30,
+        "den": 63,
+        "descriptiveWilson95": [
+         0.35782124053827,
+         0.5972964356326276
+        ]
+       },
+       "falseOmission": {
+        "estimate": 0.38636363636363635,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.27850710471535883,
+         0.5030864197530864
+        ],
+        "bca95": [
+         0.282312925170068,
+         0.507286553642073
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 119,
+        "den": 308,
+        "descriptiveWilson95": [
+         0.3337029283377478,
+         0.44182403249445706
+        ]
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": 0.6459084354722423,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.4667641623563907,
+         0.76370994794679
+        ],
+        "bca95": [
+         0.4816589026043126,
+         0.7700238457234057
+        ],
+        "constantOnDefinedDraws": false
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B": {
+        "falsePass": {
+         "current": 0.136986301369863,
+         "archive": 0.5384615384615384,
+         "difference": -0.40147523709167543,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.7575746585908875,
+          -0.04641284510728894
+         ]
+        },
+        "falseFail": {
+         "current": 0.7828947368421053,
+         "archive": 0.09090909090909091,
+         "difference": 0.6919856459330144,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.5285528888730949,
+          0.81865532017519
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.47619047619047616,
+         "archive": 0.14893617021276595,
+         "difference": 0.3272543059777102,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.12787179626707298,
+          0.513978494623656
+         ]
+        },
+        "falseOmission": {
+         "current": 0.38636363636363635,
+         "archive": 0.4,
+         "difference": -0.013636363636363669,
+         "definedDraws": 9952,
+         "independentPercentile95": [
+          -0.3159074538228785,
+          0.36905638397017726
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6459084354722423,
+         "archive": -0.4475524475524475,
+         "difference": 1.0934608830246897,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.6705078342407412,
+          1.51637221410444
+         ]
+        }
+       },
+       "8B": {
+        "falsePass": {
+         "current": 0.136986301369863,
+         "archive": 0.8571428571428571,
+         "difference": -0.7201565557729941,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          -0.8945221848628692,
+          -0.5988185553975028
+         ]
+        },
+        "falseFail": {
+         "current": 0.7828947368421053,
+         "archive": 0.023809523809523808,
+         "difference": 0.7590852130325815,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.6239316239316239,
+          0.8525336147592245
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.47619047619047616,
+         "archive": 0.22641509433962265,
+         "difference": 0.24977538185085352,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.02502711345939932,
+          0.4733360923121865
+         ]
+        },
+        "falseOmission": {
+         "current": 0.38636363636363635,
+         "archive": 0.3333333333333333,
+         "difference": 0.05303030303030304,
+         "definedDraws": 9558,
+         "independentPercentile95": [
+          -0.6495283483168186,
+          0.4694845020609955
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6459084354722423,
+         "archive": -0.8333333333333333,
+         "difference": 1.4792417688055757,
+         "definedDraws": 9943,
+         "independentPercentile95": [
+          1.2835703821900906,
+          1.6830348456113446
+         ]
+        }
+       },
+       "7B-control-A": {
+        "falsePass": {
+         "current": 0.136986301369863,
+         "archive": 0.6923076923076923,
+         "difference": -0.5553213909378293,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          -0.8619070299104591,
+          -0.17327672955974854
+         ]
+        },
+        "falseFail": {
+         "current": 0.7828947368421053,
+         "archive": 0.07142857142857142,
+         "difference": 0.7114661654135339,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.5466055985762083,
+          0.8342857142857143
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.47619047619047616,
+         "archive": 0.1875,
+         "difference": 0.28869047619047616,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.08020621753487463,
+          0.491171875
+         ]
+        },
+        "falseOmission": {
+         "current": 0.38636363636363635,
+         "archive": 0.42857142857142855,
+         "difference": -0.042207792207792194,
+         "definedDraws": 9528,
+         "independentPercentile95": [
+          -0.1959162815499467,
+          0.41848242480716463
+         ]
+        },
+        "falseFailMinusFalsePass": {
+         "current": 0.6459084354722423,
+         "archive": -0.6208791208791209,
+         "difference": 1.266787556351363,
+         "definedDraws": 9995,
+         "independentPercentile95": [
+          0.8033213699679351,
+          1.6445053847504107
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "B": {
+   "pilot": {
+    "firstInRun": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 8,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 8,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 0,
+     "pilotUnusableToUsable": 4
+    },
+    "sv0-ef0": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 8,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 8,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 0,
+     "pilotUnusableToUsable": 4
+    },
+    "sv0-ef1": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 17,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 17,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 3
+    },
+    "sv1-ef0": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 19,
+     "differentUsability": 4,
+     "differentSourceSamePrompt": 19,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 3
+    },
+    "sv1-ef1": {
+     "tasks": 73,
+     "differentPrompt": 0,
+     "differentSource": 18,
+     "differentUsability": 5,
+     "differentSourceSamePrompt": 18,
+     "differentUsabilitySameSource": 0,
+     "pilotUsableToUnusable": 1,
+     "pilotUnusableToUsable": 4
+    }
+   },
+   "uniqueRequests": 109,
+   "singletons": 10,
+   "changedVerdict": 0,
+   "cells": {
+    "sv1-ef0": {
+     "observed": {
+      "tpFpFnTn": [
+       395,
+       193,
+       0,
+       0
+      ],
+      "n": 588,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 193,
+        "den": 193,
+        "descriptiveWilson95": [
+         0.9804845033982735,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 395,
+        "descriptiveWilson95": [
+         0.0,
+         0.009631543400860735
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.3282312925170068,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2305084745762712,
+         0.4380305602716469
+        ],
+        "bca95": [
+         0.23129251700680273,
+         0.4397283531409168
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 193,
+        "den": 588,
+        "descriptiveWilson95": [
+         0.2914989867699709,
+         0.36719339276946505
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.3282312925170068,
+         "archive": 0.08333333333333333,
+         "difference": 0.24489795918367346,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.11084726223184552,
+          0.37372807572797995
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       50,
+       24,
+       0,
+       0
+      ],
+      "n": 74,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.32432432432432434,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       345,
+       169,
+       0,
+       0
+      ],
+      "n": 514,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.32879377431906615,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       395,
+       193,
+       0,
+       0
+      ],
+      "n": 588,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3282312925170068,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       395,
+       193,
+       0,
+       0
+      ],
+      "n": 588,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3282312925170068,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       50,
+       24,
+       0,
+       0
+      ],
+      "n": 74,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 24,
+        "den": 24,
+        "descriptiveWilson95": [
+         0.8620237953250198,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 50,
+        "descriptiveWilson95": [
+         0.0,
+         0.07134759913335872
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.32432432432432434,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2236842105263158,
+         0.4342105263157895
+        ],
+        "bca95": [
+         0.2236842105263158,
+         0.4383561643835616
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 24,
+        "den": 74,
+        "descriptiveWilson95": [
+         0.22864074907764337,
+         0.4373470112508166
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.32432432432432434,
+         "archive": 0.11363636363636363,
+         "difference": 0.2106879606879607,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.06816666666666668,
+          0.35073710073710074
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    },
+    "sv1-ef1": {
+     "observed": {
+      "tpFpFnTn": [
+       457,
+       321,
+       0,
+       0
+      ],
+      "n": 778,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 321,
+        "den": 321,
+        "descriptiveWilson95": [
+         0.9881743579325122,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 457,
+        "descriptiveWilson95": [
+         0.0,
+         0.008335749197835897
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.41259640102827766,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2987520604785994,
+         0.518656758973729
+        ],
+        "bca95": [
+         0.3038601670830419,
+         0.5247560268234969
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 321,
+        "den": 778,
+        "descriptiveWilson95": [
+         0.37851517537982693,
+         0.4475365151954743
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.41259640102827766,
+         "archive": 0.11794871794871795,
+         "difference": 0.2946476830795597,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.13539025647674793,
+          0.4386531785512474
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       16,
+       19,
+       0,
+       0
+      ],
+      "n": 35,
+      "tasksWithObservations": 29,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.5428571428571428,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       441,
+       302,
+       0,
+       0
+      ],
+      "n": 743,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.4064602960969044,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       457,
+       321,
+       0,
+       0
+      ],
+      "n": 778,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.41259640102827766,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       457,
+       321,
+       0,
+       0
+      ],
+      "n": 778,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.41259640102827766,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       66,
+       43,
+       0,
+       0
+      ],
+      "n": 109,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 43,
+        "den": 43,
+        "descriptiveWilson95": [
+         0.9179901967742088,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 66,
+        "descriptiveWilson95": [
+         0.0,
+         0.05500255701354129
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.3944954128440367,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2857142857142857,
+         0.49572649572649574
+        ],
+        "bca95": [
+         0.29020813987334665,
+         0.5000593412867425
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 43,
+        "den": 109,
+        "descriptiveWilson95": [
+         0.30783908937791143,
+         0.4883351160925517
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.3944954128440367,
+         "archive": 0.16326530612244897,
+         "difference": 0.23123010672158775,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.06350013622454309,
+          0.39276972321596687
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pooled-verification-cells": {
+     "observed": {
+      "tpFpFnTn": [
+       852,
+       514,
+       0,
+       0
+      ],
+      "n": 1366,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 514,
+        "den": 514,
+        "descriptiveWilson95": [
+         0.9925817858820294,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 852,
+        "descriptiveWilson95": [
+         0.0,
+         0.004488516863844689
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.3762811127379209,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2689640683859751,
+         0.48407923065560776
+        ],
+        "bca95": [
+         0.27180769143962424,
+         0.4881272558699322
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 514,
+        "den": 1366,
+        "descriptiveWilson95": [
+         0.35097121042703666,
+         0.40228490704294667
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.3762811127379209,
+         "archive": 0.10133333333333333,
+         "difference": 0.2749477794045876,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.12745190354643757,
+          0.40957154676494134
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     "first": {
+      "tpFpFnTn": [
+       66,
+       43,
+       0,
+       0
+      ],
+      "n": 109,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3944954128440367,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "later": {
+      "tpFpFnTn": [
+       786,
+       471,
+       0,
+       0
+      ],
+      "n": 1257,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3747016706443914,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allFirst": {
+      "tpFpFnTn": [
+       852,
+       514,
+       0,
+       0
+      ],
+      "n": 1366,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3762811127379209,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "allLaterKeepSingleton": {
+      "tpFpFnTn": [
+       852,
+       514,
+       0,
+       0
+      ],
+      "n": 1366,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": 1.0,
+       "falseFail": 0.0,
+       "falseDiscovery": 0.3762811127379209,
+       "falseOmission": null,
+       "falseFailMinusFalsePass": -1.0
+      }
+     },
+     "distinct": {
+      "tpFpFnTn": [
+       66,
+       43,
+       0,
+       0
+      ],
+      "n": 109,
+      "tasksWithObservations": 73,
+      "rates": {
+       "falsePass": {
+        "estimate": 1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         1.0,
+         1.0
+        ],
+        "bca95": [
+         1.0,
+         1.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 43,
+        "den": 43,
+        "descriptiveWilson95": [
+         0.9179901967742088,
+         1.0
+        ]
+       },
+       "falseFail": {
+        "estimate": 0.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.0,
+         0.0
+        ],
+        "bca95": [
+         0.0,
+         0.0
+        ],
+        "constantOnDefinedDraws": true,
+        "num": 0,
+        "den": 66,
+        "descriptiveWilson95": [
+         0.0,
+         0.05500255701354129
+        ]
+       },
+       "falseDiscovery": {
+        "estimate": 0.3944954128440367,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         0.2857142857142857,
+         0.49572649572649574
+        ],
+        "bca95": [
+         0.29020813987334665,
+         0.5000593412867425
+        ],
+        "constantOnDefinedDraws": false,
+        "num": 43,
+        "den": 109,
+        "descriptiveWilson95": [
+         0.30783908937791143,
+         0.4883351160925517
+        ]
+       },
+       "falseOmission": {
+        "estimate": null,
+        "definedDraws": 0,
+        "definedDeletions": 0,
+        "percentile95": null,
+        "bca95": null,
+        "constantOnDefinedDraws": false,
+        "num": 0,
+        "den": 0,
+        "descriptiveWilson95": null
+       },
+       "falseFailMinusFalsePass": {
+        "estimate": -1.0,
+        "definedDraws": 10000,
+        "definedDeletions": 73,
+        "percentile95": [
+         -1.0,
+         -1.0
+        ],
+        "bca95": [
+         -1.0,
+         -1.0
+        ],
+        "constantOnDefinedDraws": true
+       }
+      },
+      "clustersSampled": 73,
+      "minusArchive": {
+       "7B-control-B": {
+        "falsePass": {
+         "current": 1.0,
+         "archive": 1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseFail": {
+         "current": 0.0,
+         "archive": 0.0,
+         "difference": 0.0,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        },
+        "falseDiscovery": {
+         "current": 0.3944954128440367,
+         "archive": 0.16326530612244897,
+         "difference": 0.23123010672158775,
+         "definedDraws": 10000,
+         "independentPercentile95": [
+          0.06350013622454309,
+          0.39276972321596687
+         ]
+        },
+        "falseOmission": {
+         "current": null,
+         "archive": null,
+         "difference": null,
+         "definedDraws": 0,
+         "independentPercentile95": null
+        },
+        "falseFailMinusFalsePass": {
+         "current": -1.0,
+         "archive": -1.0,
+         "difference": 0.0,
+         "definedDraws": 9944,
+         "independentPercentile95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

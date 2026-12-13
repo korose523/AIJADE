@@ -103,6 +103,7 @@
     [Parameter] public string? ChatId { get; set; }
 
     private StagePanel? stage;
+    private bool disposed;
     private IReadOnlyList<ChatSummary> chats = [];
     private List<StoredMessage> messages = [];
     private Character? character;
@@ -624,12 +625,17 @@
     /// </summary>
     private async Task PerformAsync(TurnCompleted done, StageState? home, StageAction? action)
     {
+        if (disposed)
+            return;
+        var targetChat = ChatId;
         var saidOnStage = false;
         if (home is not null)
         {
             try
             {
                 await new CompanionStage(State.Api, home.CharacterId).SendAsync(Stage.CommandLine(done.Intent.Expression, done.Reply.Content, action));
+                if (disposed || targetChat != ChatId)
+                    return;
                 saidOnStage = home.StateKind != "virtual"; // logical speech state does not mean audio was played
                 stageWatch?.Cancel(); // stop following the preceding command
                 stageWatch?.Dispose();
@@ -641,14 +647,18 @@
                 error = State.Text.Format("chat.error", e.Message); // the reply stands and is spoken here instead
             }
         }
-        if (stage is not null)
+        if (disposed || targetChat != ChatId)
+            return;
+        if (stage is { } target)
         {
-            var applied = await stage.ApplyAsync(done.Intent);
+            var applied = await target.ApplyAsync(done.Intent);
+            if (disposed || targetChat != ChatId || !ReferenceEquals(target, stage))
+                return;
             if (applied.Count > 0)
             {
                 try
                 {
-                    await new RenderReporter(State.Api, State.MemorySessionId, State.DeviceId).ReportAsync(done.Intent, applied, stage.AssetVersionHash);
+                    await new RenderReporter(State.Api, State.MemorySessionId, State.DeviceId).ReportAsync(done.Intent, applied, target.AssetVersionHash);
                 }
                 catch (Exception e) when (e is AijadeApiException or HttpRequestException)
                 {
@@ -656,15 +666,20 @@
                 }
             }
         }
+        if (disposed || targetChat != ChatId)
+            return;
         var voice = State.Settings.Current.Voice;
         if (!saidOnStage && voice.SpeakReplies && State.Settings.Current.Modules.Speech && done.Reply.Content.Length > 0)
         {
             try
             {
                 var audio = await State.Api.SpeechAsync(done.Reply.Content, voice.TtsVoice, done.Expressions.FirstOrDefault());
-                var sink = voice.LipSync && stage is not null ? DotNetObjectReference.Create(new LipSyncSink((v, vowels, lips) => stage.MouthAsync(v, vowels, lips))) : null;
-                await Audio.PlayAsync(audio, sink, sink is null ? null : await LipSyncPlanAsync(done.Reply.Content, audio));
-                sink?.Dispose();
+                if (disposed || targetChat != ChatId)
+                    return;
+                using var sink = voice.LipSync && stage is not null ? DotNetObjectReference.Create(new LipSyncSink((v, vowels, lips) => stage.MouthAsync(v, vowels, lips))) : null;
+                var plan = sink is null ? null : await LipSyncPlanAsync(done.Reply.Content, audio);
+                if (!disposed && targetChat == ChatId)
+                    await Audio.PlayAsync(audio, sink, plan);
             }
             catch (Exception e) when (e is AijadeApiException or HttpRequestException or JSException)
             {
@@ -731,6 +746,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        disposed = true;
         Voice.Transcript -= OnTranscript;
         Voice.Level -= OnLevel;
         Voice.Failed -= OnVoiceFailed;

@@ -272,19 +272,27 @@ export async function fitImage(bytes, mime, maxSide) {
   return canvas.toDataURL('image/jpeg', 0.85);
 }
 
-export function apply(params) { return current ? current.apply(params) : {}; }
-export function mouth(level, vowels, lips) { current?.mouth(level, vowels, lips); }
-export function beat(strength) { current?.beat?.(strength); }
+// Keep the single-argument diagnostic API. The panel always supplies its canvas id.
+function owns(owner) { return owner === undefined || owner === canvasOwner; }
+export function apply(params, owner) { return owns(owner) && current ? current.apply(params) : {}; }
+export function mouth(level, vowels, lips, owner) { if (owns(owner)) current?.mouth(level, vowels, lips); }
+export function beat(strength, owner) { if (owns(owner)) current?.beat?.(strength); }
 /**
  * A selfie from the stage (ADR-003): {dataUrl, renderer}, or null when the renderer cannot take one, or not within 20 s
  * (a picture drawn off screen may never come back in some browsers; the chat page asks again later).
  */
-export async function selfie() {
-  if (!current?.selfie) return null;
+export async function selfie(owner) {
+  if (!owns(owner) || !current?.selfie) return null;
+  const source = current;
   const renderer = current.kind;
-  const late = new Promise(resolve => setTimeout(() => resolve(null), 20000));
-  const dataUrl = await Promise.race([current.selfie().catch(() => null), late]);
-  return dataUrl ? { dataUrl, renderer } : null;
+  let timeout;
+  const late = new Promise(resolve => { timeout = setTimeout(() => resolve(null), 20000); });
+  try {
+    const dataUrl = await Promise.race([source.selfie().catch(() => null), late]);
+    return dataUrl && owns(owner) && current === source ? { dataUrl, renderer } : null;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 export function look(x, y) { current?.look?.(x, y); }
 export function rendererDiagnostics() { return current?.diagnostics ?? null; }

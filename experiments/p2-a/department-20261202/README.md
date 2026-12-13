@@ -267,7 +267,8 @@ with the prespecified target and retain the trial-count deviation and stopped wa
 **What stopped the first main run.** Not the end of the session alone. The run's artifacts stop at 15:54 and the System
 log has an `nvlddmkm` 153 at 15:54:05, then a power-off initiated by `RuntimeBroker` on behalf of the logged-in user at
 15:54:32, a suspend at 15:54:38 and a resume at 15:54:42. The boot did not change: the machine has been up since
-13:13:05 on 2 December. The run had reached 4,400 of its 11,760 steps. Its three artifacts are kept at
+13:13:05 on 2 December. The last progress log reports 4,400 of 11,760 steps. A December 13 [recount](../audit-20261213/rejected.json)
+finds 4,448 execution and candidate rows and 994 calls on disk. All are excluded. The three artifacts are kept at
 `.research/runs/p2a-department-20261202/templateA-interrupted-20261202-1554/`, and they are evidence of the
 interruption, not of a result: there is no `summary.json`.
 
@@ -440,11 +441,12 @@ finding to report from it — not a false-pass rate.
 happen when the verifier is off, since the template is only the verification prompt, and it confirms the run compared
 the two templates and nothing else.
 
-**One difference worth reporting without explaining.** Template A's miss rate in this run is 1,239/1,674 = 0.740 against
-0.094 (68/722) in the archived run, and its pooled false-pass rate is 0.166 against 0.538 (70/130). The verifier rejects
-far more on this task set than on the archived one. Both runs are template A on the same model, so the difference is not
-the template; the task set differs by the stage-4 selection rule, and the calling rule and sandbox changed on 4 November.
-Which of those accounts for it cannot be told from these two runs, and I do not claim one.
+**Correction on 13 December 2026.** Template A's pooled miss rate is 1,239/1,674 (0.740) and its false-pass
+rate is 299/1,804 (0.166). The earlier comparison used 68/722 (0.094) and 70/130 (0.538) from the archived
+Qwen 7B template-A control. Its description as the same model was wrong. The archived Llama 3.1 8B with
+the matching model digest missed 1/673 and falsely passed 76/97. Differences in selection, tasks, calling
+rules, sandbox and serving conditions prevent attributing the change to any one factor.
+See the [task-level audit and separate archive rows](../audit-20261213/README.md).
 
 The numbers above come from `Aijade.Experiments p2-models --run <template B>`, output at
 `.research/runs/p2a-department-20261202/p2-models-templateB.json` (SHA-256
@@ -492,8 +494,9 @@ The reverse half of item (c), test-failing candidates against the statement, is 
 re-scoring rules in `oracle_audit.py` are written for the archived bench — its task ids, its `TEST_AUDIT`, its bench hash
 — and one of them, the entry rule, cannot arise here by (a). The other, dropping one test case the statement does not
 determine, is a reading of this bank's cases, which is the author review that is still pending. Inventing that reading
-would be worse than reporting its absence. What can be given is the size of the job: 234 distinct test-failing candidates
-in template A and 64 in template B.
+would be worse than reporting its absence. What can be given is the size of the job: 234 distinct test-failing source texts
+in template A and 64 in template B. The December 13 task-aware recount finds 235 pairs in A because the same
+source fails on both Mbpp/597 and Mbpp/805. Retain both tasks for the review.
 
 **The artifacts, and why they are not in the repository.** Both runs are 176 MB together, almost all of it `calls.jsonl`
 (121 MB for A), which holds every prompt and every reply. They are archived at

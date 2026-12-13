@@ -21,7 +21,7 @@ No host name, allocation name or personal name of a department member appears in
 ## 1 Qualification: repeating one request sequence
 
 1. **Sequence.** The first part of the same runner command and settings as the run it qualifies (temperature, seed, context and output limits), one sequence per configuration: model × verifier template for the main run, model × temperature for the difficulty pilot. Length: the first 5 trials.
-2. **The first reply is not discarded.** Unload the model (`keep_alive` 0) and confirm with `/api/ps` that no model is resident. No discard warm-up is sent; the first request of the sequence is the first call after loading. The runner's built-in warm-up (a fixed short prompt) is kept; it is therefore the first call, its reply is recorded in full, and it takes part in the comparison of item 3.
+2. **Historical rule of 1 December.** Unload the model (`keep_alive` 0) and confirm with `/api/ps` that no model is resident. No discard warm-up is sent; the first request of the sequence is the first call after loading. The runner's built-in warm-up (a fixed short prompt) is kept; it is therefore the first call, its reply is recorded in full, and it takes part in the comparison of item 3.
 3. **Five passes, compared position by position.** After loading, the sequence is sent five times in a row without unloading. Generated replies, code, self-assessment replies, verdicts and execution outcomes are compared, first call included. Where they differ, the first differing position and the number of identical positions before it are reported.
 4. **A first call that differs from later ones is the object of measurement, not a device defect.** Differences between pass 1 and later passes, and between the first and later occurrence of the same request within one pass, are recorded per request and counted per configuration.
 5. **Reproduce across loads.** Items 2 and 3 are repeated twice, unloading before each. Replies at the same pass and position, first call included, must be identical across loads.
@@ -59,3 +59,11 @@ Approval, entry and signature are the author's (supervisor's review of 27 Novemb
 3. Its PDF is sent to the supervisor (`_工具/build_advisor_package.py plan`).
 4. Only then is code written: the discarding warm-up added to `Aijade.Substrate` on 24 November is removed (the runner's built-in warm-up stays, per section 1, item 2); the qualification's unload, repetition and position-by-position comparison are rewritten as section 1 fixes them, including the first call and the per-load call index; the open-sampling control becomes the only passing condition for divergence; every self-assessment call is recorded as section 3 requires; the exclusivity check is repaired. Every code change is listed in the run record.
 5. Then the qualification, then the difficulty pilot, then the main run, in that order, each reported before the next starts.
+
+## Dated clarification of §1 item 2 · 13 December 2026
+
+For a main command with `--no-warmup`, qualification starts on a confirmed cold load. Retain and compare the first real request. There is no fixed preface or discarded response. Compare the complete first five trials of that command, with its selected task list, caller settings and execution order. Five calls cannot stand in for five trials. The historical table above records the rule in force on 1 December.
+
+The completed P2-A run departs from this requirement (deviation 7). Its check used a 30-trial setup without the selected task list, a built-in warm-up, the first five requests of the first trial and a reference-based verification request. The main run used 49 trials, the 73-task list and no warm-up. The original qualification and the observations on these tasks are retained. This clarification supplies no retrospective qualification.
+
+The first condition in the historical runner has verification and execution feedback disabled. Its first five trials therefore do not test the verifier prompt. An additional check would require a prospective definition and separate reporting. This note does not register or authorize a new run.

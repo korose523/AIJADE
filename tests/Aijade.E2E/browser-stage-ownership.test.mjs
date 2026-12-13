@@ -123,3 +123,33 @@ test('a mount whose canvas no longer exists leaves the running stage active', as
     assert.deepEqual(stage.rendererDiagnostics(), { owner: 'current' });
     assert.equal(current.renderer.releases, 0);
 });
+
+test('late expression, level, beat and snapshot callbacks never cross canvas owners', async t => {
+    const { stage, model } = await fixture(t);
+    const old = model('old');
+    const next = model('next');
+    const picture = deferred();
+    old.renderer.selfie = () => picture.promise;
+    const hits = [];
+    next.renderer.apply = p => { hits.push('apply'); return p; };
+    next.renderer.mouth = () => hits.push('mouth');
+    next.renderer.beat = () => hits.push('beat');
+    next.renderer.selfie = async () => { hits.push('selfie'); return 'data:image/jpeg;base64,AA=='; };
+    old.resolve();
+    await old.mount();
+    const previous = stage.selfie('old');
+    next.resolve();
+    await next.mount();
+    picture.resolve('data:image/jpeg;base64,AQ==');
+    assert.equal(await previous, null);
+    assert.deepEqual(stage.apply({ happy: 1 }, 'old'), {});
+    stage.mouth(1, null, 0, 'old');
+    stage.beat(1, 'old');
+    assert.equal(await stage.selfie('old'), null);
+    assert.deepEqual(hits, []);
+    assert.deepEqual(stage.apply({ happy: 1 }, 'next'), { happy: 1 });
+    stage.mouth(1, null, 0, 'next');
+    stage.beat(1, 'next');
+    assert.equal((await stage.selfie('next')).renderer, 'live2d');
+    assert.deepEqual(hits, ['apply', 'mouth', 'beat', 'selfie']);
+});

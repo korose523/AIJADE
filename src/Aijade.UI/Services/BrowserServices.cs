@@ -161,27 +161,46 @@ public sealed class StageHost(IJSRuntime js, IClientHost host) : IAsyncDisposabl
     public async Task<string> FitImageAsync(byte[] bytes, string mime, int maxSide = 1600) =>
         await (await ModuleAsync()).InvokeAsync<string>("fitImage", bytes, mime, maxSide);
 
+    // An import for image settings does not own a canvas. Ignore callbacks after panel disposal.
+    private async ValueTask<IJSObjectReference?> ActiveCanvasAsync()
+    {
+        if (disposed || canvasOwner is null || module is null)
+            return null;
+        var browser = await module;
+        return disposed ? null : browser;
+    }
+
     /// <summary>Apply an expression vector; returns the parameter map the renderer actually applied (the receipt's content).</summary>
     public async Task<JsonObject> ApplyAsync(Aijade.Memory.Contracts.PerformanceIntent intent) =>
-        await (await ModuleAsync()).InvokeAsync<JsonObject>("apply", new
+        await ActiveCanvasAsync() is { } browser ? await browser.InvokeAsync<JsonObject>("apply", new
         {
             expression = intent.Expression, face = intent.Face, gaze = intent.Gaze, gesture = intent.Gesture, posture = intent.Posture, duration = intent.Duration,
-        });
+        }, canvasOwner) : new JsonObject();
 
     /// <summary>The speech level, with the vowel shape (a, i, u, e, o) and lip closure of the aligned text when there is one.</summary>
-    public async Task MouthAsync(double open, double[]? vowels = null, double lips = 0) => await (await ModuleAsync()).InvokeVoidAsync("mouth", open, vowels, lips);
+    public async Task MouthAsync(double open, double[]? vowels = null, double lips = 0)
+    {
+        if (await ActiveCanvasAsync() is { } browser)
+            await browser.InvokeVoidAsync("mouth", open, vowels, lips, canvasOwner);
+    }
 
     /// <summary>A selfie from the stage (ADR-003): the JPEG and the renderer that took it, or null when it cannot take one.</summary>
     public async Task<(byte[] Picture, string Renderer)?> SelfieAsync()
     {
-        var shot = await (await ModuleAsync()).InvokeAsync<JsonObject?>("selfie");
-        if (shot?["dataUrl"]?.GetValue<string>() is not { } url || url.IndexOf(',', StringComparison.Ordinal) is var comma && comma < 0)
+        if (await ActiveCanvasAsync() is not { } browser)
+            return null;
+        var shot = await browser.InvokeAsync<JsonObject?>("selfie", canvasOwner);
+        if (disposed || shot?["dataUrl"]?.GetValue<string>() is not { } url || url.IndexOf(',', StringComparison.Ordinal) is var comma && comma < 0)
             return null;
         return (Convert.FromBase64String(url[(comma + 1)..]), shot["renderer"]?.GetValue<string>() ?? "avatar");
     }
 
     /// <summary>A beat from the music (strength 0–1): the stage nods with it.</summary>
-    public async Task BeatAsync(double strength) => await (await ModuleAsync()).InvokeVoidAsync("beat", strength);
+    public async Task BeatAsync(double strength)
+    {
+        if (await ActiveCanvasAsync() is { } browser)
+            await browser.InvokeVoidAsync("beat", strength, canvasOwner);
+    }
 
     public async ValueTask DisposeAsync()
     {
