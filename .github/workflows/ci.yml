@@ -43,6 +43,10 @@ jobs:
           python3 -B experiments/p2-a/audit-20261213/report.py --check
           python3 -B experiments/p2-a/audit-20261213/task_overlap.py --check
           python3 -B experiments/p2-a/audit-20261213/supplement.py --check
+      - name: Recompute the P1 promotion denominators and recovery cases
+        run: |
+          python3 -B -m unittest discover -s experiments/p1 -p 'test_recount_promotion.py' -v
+          python3 -B experiments/p1/recount_promotion.py --check
       - name: Verify offline P2-R qualification worklist and captured records
         run: python3 -B -m unittest discover -s experiments/rq-c -p test_prepare_department_regeneration.py -v
       - name: Verify offline Chapter 7 worklist and repeat delivery

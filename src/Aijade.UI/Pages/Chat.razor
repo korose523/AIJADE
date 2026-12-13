@@ -22,7 +22,7 @@
     </aside>
     <section class="conversation">
         <StagePanel @ref="stage" />
-        <div class="messages" aria-live="polite">
+        <div class="messages" aria-live="polite" aria-busy="@((busy || drawing) ? "true" : "false")">
             @if (messages.Count == 0 && streaming.Length == 0)
             {
                 <p class="empty">@(character?.Greeting is { Length: > 0 } g ? g : State.Text["chat.empty"])</p>

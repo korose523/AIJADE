@@ -1,0 +1,311 @@
+{
+  "contract": {
+    "afterExclusion": 18,
+    "assertions": 287,
+    "caught": 9,
+    "excludedAsUnreachable": [],
+    "excludedUnimplemented": [
+      "FU-16",
+      "FU-19"
+    ],
+    "implemented": 18,
+    "missedAfterExclusion": [
+      "FU-07a",
+      "FU-08",
+      "FU-10",
+      "FU-11",
+      "FU-12",
+      "FU-13",
+      "FU-15",
+      "FU-17",
+      "FU-18"
+    ]
+  },
+  "endToEnd": [
+    "N1",
+    "P1",
+    "P1b",
+    "P2",
+    "P2b",
+    "P3",
+    "P4",
+    "P4b",
+    "P4c",
+    "P5",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9"
+  ],
+  "gate": {
+    "afterExclusion": 15,
+    "assertions": 16,
+    "caught": 13,
+    "excludedAsUnreachable": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G6"
+    ],
+    "excludedUnimplemented": [],
+    "implemented": 20,
+    "missedAfterExclusion": [
+      "E3",
+      "G7"
+    ]
+  },
+  "mutationTool": {
+    "drift": {
+      "aiAssistedSurvivorLabels": {
+        "decision": 114,
+        "diagnostic": 33,
+        "equivalent": 17
+      },
+      "compileError": 366,
+      "executedOnlyDenominator": 570,
+      "executedOnlyScore": 0.712281,
+      "ignored": 52,
+      "individuallyReexecuted": 162,
+      "killed": 406,
+      "notCovered": 263,
+      "rawKilled": 286,
+      "score": 0.487395,
+      "scoreDenominator": 833,
+      "sensitivityExcludingLabeledEquivalent": 0.497549,
+      "survived": 164,
+      "total": 1251
+    },
+    "gate": {
+      "aiAssistedSurvivorLabels": {
+        "decision": 163,
+        "diagnostic": 19,
+        "equivalent": 11
+      },
+      "compileError": 62,
+      "executedOnlyDenominator": 263,
+      "executedOnlyScore": 0.26616,
+      "ignored": 42,
+      "individuallyReexecuted": 13,
+      "killed": 70,
+      "notCovered": 326,
+      "rawKilled": 66,
+      "score": 0.118846,
+      "scoreDenominator": 589,
+      "sensitivityExcludingLabeledEquivalent": 0.121107,
+      "survived": 193,
+      "total": 693
+    }
+  },
+  "paired": {
+    "acceptedByDesignAmongMisses": [
+      "d1",
+      "o2"
+    ],
+    "auditOnly": [
+      "m1",
+      "m2",
+      "m3",
+      "o1"
+    ],
+    "classes": {
+      "duplicate": {
+        "1 paper": 0,
+        "2 liberal": 0,
+        "3 contracts": 0,
+        "4 lineage": 0
+      },
+      "missing or out-of-order receipt": {
+        "1 paper": 1,
+        "2 liberal": 1,
+        "3 contracts": 1,
+        "4 lineage": 2
+      },
+      "missing source": {
+        "1 paper": 3,
+        "2 liberal": 3,
+        "3 contracts": 3,
+        "4 lineage": 3
+      },
+      "parameter or asset mismatch": {
+        "1 paper": 3,
+        "2 liberal": 3,
+        "3 contracts": 3,
+        "4 lineage": 0
+      },
+      "self-assessment false pass": {
+        "1 paper": 0,
+        "2 liberal": 0,
+        "3 contracts": 0,
+        "4 lineage": 0
+      },
+      "stale skill (nearest form)": {
+        "1 paper": 0,
+        "2 liberal": 0,
+        "3 contracts": 0,
+        "4 lineage": 0
+      },
+      "success reported for a failed execution": {
+        "1 paper": 0,
+        "2 liberal": 0,
+        "3 contracts": 0,
+        "4 lineage": 0
+      },
+      "wrong memory reference": {
+        "1 paper": 0,
+        "2 liberal": 0,
+        "3 contracts": 0,
+        "4 lineage": 3
+      }
+    },
+    "consumerTestsAfterFaultSelection": true,
+    "detectedEventRowDeltas": {
+      "1 paper": 1,
+      "2 liberal": 1,
+      "3 contracts": 1,
+      "4 lineage": 9
+    },
+    "detections": {
+      "1 paper": 7,
+      "2 liberal": 7,
+      "3 contracts": 7,
+      "4 lineage": 8
+    },
+    "inputFaults": 24,
+    "meaningFaultsCaught": {
+      "1 paper": [
+        "C3"
+      ],
+      "2 liberal": [
+        "C3"
+      ],
+      "3 contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "4 lineage": []
+    },
+    "meaningFaultsTotal": 5,
+    "missedByAll": [
+      "d1",
+      "d2",
+      "d3",
+      "f1",
+      "f2",
+      "f3",
+      "o2",
+      "t1",
+      "t2",
+      "t3",
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "strictAndAudit": [
+      "o3",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "strictOnly": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "strictOrAudit": 11,
+    "validInputFlagsAndTotals": {
+      "1 paper": [
+        0,
+        24
+      ],
+      "2 liberal": [
+        0,
+        24
+      ],
+      "3 contracts": [
+        0,
+        24
+      ],
+      "4 lineage": [
+        0,
+        24
+      ]
+    }
+  },
+  "renderer": [
+    {
+      "adverseAgreements": [
+        17,
+        17
+      ],
+      "distinctSessionIds": 4,
+      "receipts": 11,
+      "recordedChecks": [
+        26,
+        26
+      ],
+      "registered": 55,
+      "replayAgreements": [
+        6,
+        6
+      ],
+      "round": "r1",
+      "sessionRecords": 5,
+      "unknown": 44
+    },
+    {
+      "adverseAgreements": [
+        17,
+        17
+      ],
+      "distinctSessionIds": 4,
+      "receipts": 11,
+      "recordedChecks": [
+        26,
+        26
+      ],
+      "registered": 55,
+      "replayAgreements": [
+        6,
+        6
+      ],
+      "round": "r2",
+      "sessionRecords": 5,
+      "unknown": 44
+    },
+    {
+      "adverseAgreements": [
+        17,
+        17
+      ],
+      "distinctSessionIds": 4,
+      "receipts": 11,
+      "recordedChecks": [
+        26,
+        26
+      ],
+      "registered": 55,
+      "replayAgreements": [
+        6,
+        6
+      ],
+      "round": "r3",
+      "sessionRecords": 5,
+      "unknown": 44
+    }
+  ],
+  "scope": [
+    "Constructed promotion jobs. Input faults and later consumer tests share an author.",
+    "Reachability exclusions are the original interpretation. No new semantic validation.",
+    "The three renderer rounds reuse cases. They are not independent samples of renderers.",
+    "The survivor labels remain AI-assisted. This readback establishes counts only."
+  ],
+  "source": "31d6b8680f2e0fe7673f1e6deb44961d59c96115"
+}

@@ -35,6 +35,7 @@ public sealed class E2EHost : IAsyncLifetime
     public const string AdminToken = "e2e-admin-token";
     public const string AdminId = "e2e-admin";
 
+    private readonly BrowserFaultGuard browserFaults = new();
     private readonly StringBuilder serverLog = new();
     private Process? server;
     private WebApplication? upstream;
@@ -130,6 +131,12 @@ public sealed class E2EHost : IAsyncLifetime
         var context = await Browser.NewContextAsync(new() { BaseURL = BaseUrl.ToString(), Locale = locale, ViewportSize = new() { Width = 1280, Height = 800 } });
         context.SetDefaultTimeout(30_000);
         var page = await context.NewPageAsync();
+        page.PageError += (_, _) => browserFaults.PageError();
+        page.Console += (_, message) =>
+        {
+            if (message.Type == "error")
+                browserFaults.ConsoleError(message.Text);
+        };
         if (Environment.GetEnvironmentVariable("AIJADE_E2E_DIAGNOSTICS") is { Length: > 0 } diagnostics)
         {
             Directory.CreateDirectory(diagnostics);
@@ -286,6 +293,8 @@ public sealed class E2EHost : IAsyncLifetime
             await using var cmd = new NpgsqlCommand($"DROP DATABASE IF EXISTS {database} WITH (FORCE)", conn);
             await cmd.ExecuteNonQueryAsync();
         }
+        // Check after browser shutdown and DB cleanup, including callbacks on page disposal.
+        browserFaults.AssertHealthy();
     }
 }
 

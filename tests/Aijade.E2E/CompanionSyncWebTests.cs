@@ -126,11 +126,49 @@ public sealed partial class CompanionExperienceWebTests
 
             // A Web turn contributes to the same relationship, and the response persists across reloads.
             await page.GetByRole(AriaRole.Link, new() { Name = "Chat" }).ClickAsync();
-            await page.GetByPlaceholder("Say something…").FillAsync("谢谢你，网页也来聊聊");
-            await page.GetByRole(AriaRole.Button, new() { Name = "Send", Exact = true }).ClickAsync();
-            await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+            const string webText = "谢谢你，网页也来聊聊";
+            const string messageRoute = "**/api/v1/chats/*/messages";
+            var savedReply = page.Locator(".messages[aria-busy='false'] .bubble.assistant:not(.streaming)");
+            var pendingWrite = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var allowWrite = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            await page.RouteAsync(messageRoute, async route =>
+            {
+                if (route.Request.Method == "POST" && route.Request.PostData is { } body &&
+                    JsonNode.Parse(body)?["role"]?.GetValue<string>() == "assistant")
+                {
+                    pendingWrite.TrySetResult();
+                    await allowWrite.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
+                }
+                await route.ContinueAsync();
+            });
+            try
+            {
+                await page.GetByPlaceholder("Say something…").FillAsync(webText);
+                await page.GetByRole(AriaRole.Button, new() { Name = "Send", Exact = true }).ClickAsync();
+                await pendingWrite.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
+                // The last token has arrived, but the assistant POST has deliberately not reached the server.
+                await Expect(page.Locator(".messages[aria-busy='true'] .bubble.assistant.streaming")).ToHaveTextAsync(FakeUpstream.Reply);
+                await Expect(page.Locator(".bubble.assistant:not(.streaming)")).ToHaveCountAsync(0);
+                var pendingChat = new Uri(page.Url).Segments[^1];
+                var inFlight = Assert.Single(await ownerApi.MessagesAsync(pendingChat, ct: ct));
+                Assert.Equal("user", inFlight.Role);
+                Assert.Equal(webText, inFlight.Content);
+            }
+            finally
+            {
+                allowWrite.TrySetResult();
+            }
+            await Expect(savedReply).ToHaveTextAsync(FakeUpstream.Reply);
+            await page.UnrouteAsync(messageRoute);
+            var storedChat = new Uri(page.Url).Segments[^1];
+            var saved = await ownerApi.MessagesAsync(storedChat, ct: ct);
+            Assert.Equal(["user", "assistant"], saved.Select(m => m.Role).ToArray());
+            Assert.Equal(FakeUpstream.Reply, saved[1].Content);
             await page.ReloadAsync();
-            await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+            await Expect(page.Locator(".bubble.user")).ToHaveTextAsync(webText);
+            await Expect(savedReply).ToHaveTextAsync(FakeUpstream.Reply);
+            var reloaded = await ownerApi.MessagesAsync(storedChat, ct: ct);
+            Assert.Equal(saved.Select(m => m.Id), reloaded.Select(m => m.Id));
             Assert.Equal(3, (await sync.CurrentAsync(ct)).Notebook.Relationship.Interactions);
 
             var second = await ownerApi.CreateCharacterAsync(new { name = "Separate role", persona = "SYNC-SEPARATE-ROLE" }, ct);
@@ -144,7 +182,8 @@ public sealed partial class CompanionExperienceWebTests
             await page.GetByPlaceholder("Say something…").FillAsync("Web new role hello");
             await page.GetByRole(AriaRole.Button, new() { Name = "Send", Exact = true }).ClickAsync();
             await Expect(page.Locator(".bubble.user")).ToHaveTextAsync("Web new role hello");
-            await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+            await Expect(savedReply).ToHaveTextAsync(FakeUpstream.Reply);
+            Assert.NotEqual(storedChat, new Uri(page.Url).Segments[^1]);
             Assert.Contains("SYNC-SEPARATE-ROLE", host.Llm.ChatRequests[^1]["messages"]![0]!["content"]!.GetValue<string>(), StringComparison.Ordinal);
             Assert.DoesNotContain("谢谢你，网页也来聊聊", host.Llm.ChatRequests[^1].ToJsonString(), StringComparison.Ordinal);
             Assert.Equal(2, (await sync.CurrentAsync(ct)).Notebook.Relationship.Interactions);

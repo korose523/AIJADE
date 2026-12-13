@@ -13,6 +13,61 @@ namespace Aijade.E2E;
 /// </summary>
 public sealed class WebAppTests(E2EHost host)
 {
+    // The last token can be visible before the assistant POST. Only settled rows can be
+    // counted as history before deliberately taking the next turn offline.
+    private static ILocator SettledReplies(IPage page) =>
+        page.Locator(".messages[aria-busy='false'] .bubble.assistant:not(.streaming)");
+
+    [Fact]
+    public async Task A_lost_assistant_write_keeps_the_user_turn_once_and_does_not_invent_a_reply()
+    {
+        host.RequireEnabled();
+        var ct = TestContext.Current.CancellationToken;
+        var (page, email) = await host.SignUpAsync();
+        const string routePattern = "**/api/v1/chats/*/messages";
+        const string text = "Keep just this user turn";
+        var posting = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var failWrite = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var attempts = 0;
+        await page.RouteAsync(routePattern, async route =>
+        {
+            if (route.Request.Method == "POST" && route.Request.PostData is { } body &&
+                JsonNode.Parse(body)?["role"]?.GetValue<string>() == "assistant")
+            {
+                Interlocked.Increment(ref attempts);
+                posting.TrySetResult();
+                await failWrite.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
+                await route.AbortAsync();
+                return;
+            }
+            await route.ContinueAsync();
+        });
+        try
+        {
+            await page.GetByPlaceholder("Say something…").FillAsync(text);
+            await page.GetByRole(AriaRole.Button, new() { Name = "Send", Exact = true }).ClickAsync();
+            await posting.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
+            await Expect(page.Locator(".bubble.assistant.streaming")).ToHaveTextAsync(FakeUpstream.Reply);
+            await Expect(SettledReplies(page)).ToHaveCountAsync(0);
+        }
+        finally
+        {
+            failWrite.TrySetResult();
+        }
+        await Expect(page.Locator("p.error[role=alert]")).ToContainTextAsync("Cannot reach the server");
+        await Expect(page.Locator(".messages[aria-busy='false']")).ToBeVisibleAsync();
+        await Expect(page.Locator(".bubble.assistant")).ToHaveCountAsync(0);
+        await Expect(page.Locator(".bubble.user")).ToHaveTextAsync(text);
+        await page.UnrouteAsync(routePattern);
+        await page.ReloadAsync();
+        await Expect(page.Locator(".bubble.user")).ToHaveTextAsync(text);
+        await Expect(page.Locator(".bubble.assistant")).ToHaveCountAsync(0);
+        Assert.Equal(1, Volatile.Read(ref attempts));
+        Assert.Equal(1, await host.CountAsync(
+            "SELECT count(*) FROM chat_messages m JOIN chats c ON c.id = m.chat_id JOIN users u ON u.id = c.owner_id WHERE u.email = $1", email));
+        await page.Context.CloseAsync();
+    }
+
     [Fact]
     public async Task A_sign_up_chat_streams_lifts_the_expression_marker_and_pairs_the_render_receipt()
     {
@@ -59,7 +114,7 @@ public sealed class WebAppTests(E2EHost host)
         var before = DateTime.Now;
         await page.GetByPlaceholder("Say something…").FillAsync("十分钟后提醒我喝水");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
-        await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+        await Expect(SettledReplies(page)).ToHaveTextAsync(FakeUpstream.Reply);
         var after = DateTime.Now;
 
         // Fixed words decide it before the reply (ADR-003) and she is told when: ten minutes after it was asked, in the local
@@ -86,7 +141,7 @@ public sealed class WebAppTests(E2EHost host)
         var (page, _) = await host.SignUpAsync();
         await page.GetByPlaceholder("Say something…").FillAsync("十分钟后提醒我喝水");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
-        await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+        await Expect(SettledReplies(page)).ToHaveTextAsync(FakeUpstream.Reply);
         const string books = "Object.keys(localStorage).filter(k => k.startsWith('aijade.reminders.'))";
         Task<string> StatusAsync() => page.EvaluateAsync<string>($"() => {books}.flatMap(k => JSON.parse(localStorage.getItem(k)))[0].status");
 
@@ -111,11 +166,14 @@ public sealed class WebAppTests(E2EHost host)
         await page.UnrouteAsync("**/api/v1/**");
 
         // The looks go on: the minute after, her line comes into the chat and the reminder is done.
-        await Expect(page.Locator(".bubble.assistant")).ToHaveCountAsync(2, new() { Timeout = 90_000 });
+        await Expect(SettledReplies(page)).ToHaveCountAsync(2, new() { Timeout = 90_000 });
         Assert.Equal("（约好的提醒时间到了）", host.Llm.ChatRequests[^1]["messages"]!.AsArray()[^1]!["content"]!.GetValue<string>()); // Reminders.DueCue
         // Her turn ends just after the line is shown: it is performed, then the reminder is marked done.
         for (var i = 0; i < 40 && await StatusAsync() != "done"; i++)
             await Task.Delay(250, TestContext.Current.CancellationToken);
+        Assert.Equal("done", await StatusAsync());
+        await page.ReloadAsync();
+        await Expect(SettledReplies(page)).ToHaveCountAsync(2);
         Assert.Equal("done", await StatusAsync());
         await page.Context.CloseAsync();
     }
@@ -127,7 +185,7 @@ public sealed class WebAppTests(E2EHost host)
         var (page, _) = await host.SignUpAsync();
         await page.GetByPlaceholder("Say something…").FillAsync("Hello");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
-        await Expect(page.Locator(".bubble.assistant").Last).ToHaveTextAsync(FakeUpstream.Reply);
+        await Expect(SettledReplies(page)).ToHaveTextAsync(FakeUpstream.Reply);
 
         // Every request fails, as when the network is down: the chat says so, not the page's generic error bar, and the
         // identity sync fails before sending, so the message remains in the composer and is not shown as a stored turn.
@@ -143,9 +201,12 @@ public sealed class WebAppTests(E2EHost host)
         await page.UnrouteAsync("**/api/v1/**");
         await page.GetByPlaceholder("Say something…").FillAsync("Hello again");
         await page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
-        await Expect(page.Locator(".bubble.assistant")).ToHaveCountAsync(2);
+        await Expect(SettledReplies(page)).ToHaveCountAsync(2);
         await Expect(page.Locator(".bubble.user")).ToHaveTextAsync(["Hello", "Hello again"]);
         await Expect(page.Locator("p.error[role=alert]")).ToHaveCountAsync(0);
+        await page.ReloadAsync();
+        await Expect(SettledReplies(page)).ToHaveCountAsync(2);
+        await Expect(page.Locator(".bubble.user")).ToHaveTextAsync(["Hello", "Hello again"]);
         await page.Context.CloseAsync();
     }
 

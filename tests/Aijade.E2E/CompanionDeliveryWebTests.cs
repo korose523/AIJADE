@@ -27,8 +27,10 @@ public sealed partial class CompanionExperienceWebTests
         var zone = offset == 0 ? "Etc/UTC" : "Etc/GMT" + (offset > 0 ? "-" : "+") + Math.Abs(offset).ToString(CultureInfo.InvariantCulture);
         // Finish the Web client's first notebook import before changing its revision through the API.
         await page.GetByRole(AriaRole.Link, new() { Name = "Companion life" }).ClickAsync();
-        await Expect(page.GetByLabel("Home", new() { Exact = true })).ToBeVisibleAsync();
+        // The field is already visible while the initial import is still updating the revision.
+        await Expect(page.GetByLabel("Home", new() { Exact = true })).ToBeEnabledAsync();
         var shared = await sync.CurrentAsync(ct);
+        Assert.True(shared.ProfileRevision > 0, "The first notebook import must be complete.");
         await sync.SaveProfileAsync(shared.CharacterId, shared.Profile with { TimeZone = zone, NaturalPacing = false, Weather = false }, shared.ProfileRevision, ct);
         await using var qq = new LocalQqHarness(new AijadeApi(relayHttp, relayTokens), ct, time, speakFirst: true);
         try
