@@ -267,7 +267,7 @@ public sealed class Sandbox
                     passed++;
                 else
                     failures.Add(new BenchFailure(i, argsLiteral, expectedLiteral,
-                        Actual: publicTask && actual.IsBigInt() ? TypeConverter.ToString(actual) + "n" : JsLiteral.Of(engine, host, actual)));
+                        Actual: JsLiteral.Of(engine, host, actual, preserveBigInt: publicTask)));
             }
 #pragma warning disable CA1031 // A failing case is recorded; only a timeout ends the evaluation.
             catch (Exception e)
@@ -391,14 +391,14 @@ internal static class JintStrict
 /// <summary>Serializes a value as JavaScript literal source, keeping undefined, ±Infinity, NaN and -0.</summary>
 internal static class JsLiteral
 {
-    public static string Of(Engine engine, object hostRealm, JsValue v)
+    public static string Of(Engine engine, object hostRealm, JsValue v, bool preserveBigInt = false)
     {
         var sb = new StringBuilder();
-        Write(engine, hostRealm, v, sb, 0);
+        Write(engine, hostRealm, v, sb, 0, preserveBigInt);
         return sb.ToString();
     }
 
-    private static void Write(Engine engine, object hostRealm, JsValue v, StringBuilder sb, int depth)
+    private static void Write(Engine engine, object hostRealm, JsValue v, StringBuilder sb, int depth, bool preserveBigInt)
     {
         if (depth > 64)
         {
@@ -408,6 +408,13 @@ internal static class JsLiteral
         if (v.IsUndefined())
         {
             sb.Append("undefined");
+            return;
+        }
+        // Public differential tests reuse the captured reference value as an expected literal.
+        // Preserve integer leaves at every nesting level, without changing legacy benchmark traces.
+        if (preserveBigInt && v.IsBigInt())
+        {
+            sb.Append(TypeConverter.ToString(v)).Append('n');
             return;
         }
         if (v.IsNumber())
@@ -440,7 +447,7 @@ internal static class JsLiteral
             {
                 if (i > 0)
                     sb.Append(',');
-                Write(engine, hostRealm, arr.Get(i), sb, depth + 1);
+                Write(engine, hostRealm, arr.Get(i), sb, depth + 1, preserveBigInt);
             }
             sb.Append(']');
             return;
@@ -458,7 +465,7 @@ internal static class JsLiteral
                     sb.Append(',');
                 first = false;
                 sb.Append(JsFormat.JsonString(k.AsString())).Append(':');
-                Write(engine, hostRealm, o.Get(k), sb, depth + 1);
+                Write(engine, hostRealm, o.Get(k), sb, depth + 1, preserveBigInt);
             }
             sb.Append('}');
             return;

@@ -75,3 +75,13 @@ Within each template the unit is an exact source string on one task under any of
 | B | 85 | 5 | 80 | 30 | 19 / 59 |
 
 The same four tasks had no additional suite. In A, 52 of the 56 disagreements came from 19 tasks where every compared program disagreed. On two more tasks the summaries give 3 of 9 and 1 of 6. They do not identify the four programs. All 30 disagreements in B arose on 19 tasks with disagreement for every program. The inputs were derived by perturbation. Some can exceed the stated domain, and a finite test set can miss a defect. Disagreement does not bound the semantic error rate. The negative controls and the original test labels are unchanged.
+
+### What an archived disagreement can establish
+
+The counts above are **flags raised by the historical checker**. It recorded at most two first-failure strings per task. A stored string identifies neither a specific source nor all failed inputs. Template A has 32 strings covering 23 distinct task-and-text combinations. B has 26 covering 21. Duplicate text can represent different programs.
+
+For MBPP task 785, each template flagged all three eligible programs. Each report retained only two examples. All four display the same placeholder, `/*bigint*/null`, in both output arrays. In the [archived sandbox](https://github.com/korose523/AIJADE/blob/24bd72f560fc0845eb5ec846b29328b978ef548f/src/Aijade.Research/SkillBench/Sandbox.cs#L259-L270) the direct BigInt conversion covered a scalar. The [recursive writer](https://github.com/korose523/AIJADE/blob/24bd72f560fc0845eb5ec846b29328b978ef548f/src/Aijade.Research/SkillBench/Sandbox.cs#L435-L466) lost integers inside arrays or records. The [suite builder](https://github.com/korose523/AIJADE/blob/24bd72f560fc0845eb5ec846b29328b978ef548f/src/Aijade.Research/SkillBench/DifferentialTesting.cs#L105-L121) reused this text as an expected JavaScript literal. An integer could therefore be compared to null even when repeated displays agreed. Neither its value nor semantic correctness can be inferred from these strings.
+
+    python3 -B experiments/p2-a/audit-20261213/example_audit.py
+
+Omitting this entire task from both counts solely as a diagnostic leaves 53 flags among 161 eligible pairs in A and 27 among 77 in B. This post hoc calculation does not recover the missing values or correct the labels. Other tasks may have unlogged issues. The original 73-task selection, verifier estimates, logs and candidate decisions remain fixed. The updated writer preserves nested BigInts for future public-bank diagnostics. Its regression tests use synthetic constants only. No historical program was re-executed to obtain these counts.
