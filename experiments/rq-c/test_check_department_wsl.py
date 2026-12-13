@@ -15,11 +15,14 @@ COMMIT = "c" * 40
 TOOLS = {name: Path("/fixture-commands") / name for name in (*wsl.LINUX_TOOLS, "wslpath", "powershell.exe", "python3")}
 SNAPSHOT = {"runtime": "node", "runtimeVersion": "v24.22.1", "platform": "linux", "architecture": "x64",
             "osRelease": "6.6.87.2-microsoft-standard-WSL2", "locale": "en-US", "timeZone": "UTC"}
+# The preflight reads the current checkout's SDK floor. Keep the positive fixture in sync
+# while separately testing the floor and latestFeature roll-forward below.
+REQUESTED_SDK = json.loads((prep.REPO / "global.json").read_bytes())["sdk"]["version"]
 RESPONSES = {
     (TOOLS["git"], ("rev-parse", "HEAD")): COMMIT,
     (TOOLS["git"], ("status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none")): "",
     (TOOLS["findmnt"], ("-n", "-o", "FSTYPE", "-T", str(prep.REPO))): "ext4",
-    (TOOLS["dotnet"], ("--version",)): "10.0.404",
+    (TOOLS["dotnet"], ("--version",)): REQUESTED_SDK,
     (TOOLS["node"], ("--version",)): SNAPSHOT["runtimeVersion"],
     (TOOLS["node"], ("-e", wsl.NODE_SNAPSHOT)): json.dumps(SNAPSHOT),
     (TOOLS["wslpath"], ("-w", str(prep.REPO))): r"\\wsl.localhost\Ubuntu\home\student\AIJADE",
@@ -115,6 +118,23 @@ class DepartmentWslTests(unittest.TestCase):
                             ("formalRunsStarted", "hostLogsQueried", "modelRequests", "candidateExecutions")))
         self.assertTrue(all(call.kwargs["env"] == wsl.NODE_ENV for call in probe.call_args_list if
                             call.args[0] == TOOLS["node"]))
+
+    def test_current_sdk_floor_and_same_line_roll_forward(self):
+        major, minor, patch_number = map(int, REQUESTED_SDK.split("."))
+        key = TOOLS["dotnet"], ("--version",)
+        for value in (REQUESTED_SDK, f"{major}.{minor}.{patch_number + 1}"):
+            with self.subTest(version=value):
+                result, _ = self.inspect({**RESPONSES, key: value})
+                self.assertEqual("WSL_OFFLINE_DEPENDENCIES_VERIFIED", result["status"])
+                self.assertEqual(value, result["dotnetSdk"])
+                self.assertEqual(0, result["formalRunsStarted"])
+        previous = (f"{major}.{minor}.{patch_number - 1}" if patch_number
+                    else f"{major - 1}.{minor}.999")
+        for value in (previous, f"{major + 1}.{minor}.{patch_number}"):
+            with self.subTest(version=value):
+                result, _ = self.inspect({**RESPONSES, key: value})
+                self.assertEqual("WSL_OFFLINE_DEPENDENCIES_INCOMPLETE", result["status"])
+                self.assertIn("does not satisfy global.json", result["diagnostic"])
 
     def test_checkout_mount_is_reported(self):
         responses = {**RESPONSES, (TOOLS["findmnt"], ("-n", "-o", "FSTYPE", "-T", str(prep.REPO))): "9p"}
