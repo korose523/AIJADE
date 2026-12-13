@@ -62,10 +62,27 @@ public sealed partial class CompanionExperienceWebTests
             await page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload { Name = "smile.png", MimeType = "image/png", Buffer = Convert.FromBase64String(FakeUpstream.PngBase64) });
             await Expect(page.Locator(".companion-asset")).ToHaveCountAsync(1);
             await page.GetByRole(AriaRole.Button, new() { Name = "Generate QQ pairing code" }).ClickAsync();
+            // Earlier scenarios legitimately left messages under the relay's shared identity.
+            // Compare complete histories on both sides without printing message bodies or a pairing code.
+            static async Task<string> ConversationDigestAsync(AijadeApi api, CancellationToken ct)
+            {
+                using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+                foreach (var chat in (await api.ChatsAsync(ct)).OrderBy(c => c.Id, StringComparer.Ordinal))
+                {
+                    hash.AppendData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(chat));
+                    hash.AppendData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(await api.MessagesAsync(chat.Id, ct: ct)));
+                }
+                return Convert.ToHexString(hash.GetHashAndReset());
+            }
+            var beforeRelay = await ConversationDigestAsync(relayApi, ct);
+            var beforeOwner = await ConversationDigestAsync(ownerApi, ct);
+            var beforeCalls = host.Llm.ChatRequests.Count;
             var command = await page.Locator("code").InnerTextAsync();
             await qq.SendAsync(command, ct);
             await LocalQqHarness.WaitAsync(() => qq.Texts.Any(t => t.Contains("同步绑定完成", StringComparison.Ordinal)), ct);
-            Assert.Empty(await relayApi.ChatsAsync(ct)); // binding secrets never enter a conversation
+            Assert.Equal(beforeRelay, await ConversationDigestAsync(relayApi, ct));
+            Assert.Equal(beforeOwner, await ConversationDigestAsync(ownerApi, ct));
+            Assert.Equal(beforeCalls, host.Llm.ChatRequests.Count);
             await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Unlink QQ" })).ToBeVisibleAsync();
 
             var before = qq.Texts.Count;
